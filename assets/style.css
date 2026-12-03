@@ -62,7 +62,7 @@ button{cursor:pointer}
 .top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:14px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{border-radius:50%;box-shadow:0 0 0 2px rgba(212,176,106,.5)}
+.brand img{border-radius:50%;box-shadow:0 0 0 2px rgba(212,176,106,.6),0 4px 12px rgba(20,10,40,.3)}
 .brand span{display:flex;flex-direction:column;line-height:1}
 .brand b{font:800 18px Outfit;letter-spacing:.08em}
 .brand small{font:600 10px Inter;letter-spacing:.32em;color:var(--goldd);margin-top:3px}
@@ -173,18 +173,16 @@ button{cursor:pointer}
 
 /* historia */
 .story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center}
-.story-art{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:auto;display:grid;place-items:center}
-.year{font:800 clamp(90px,14vw,170px) Outfit;color:transparent;-webkit-text-stroke:2px rgba(107,75,255,.3);position:absolute;top:2%}
-.ring{position:absolute;border-radius:50%;border:1px solid var(--line)}
-.r1{inset:10%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,0) 70%)}.r2{inset:24%;border-color:rgba(212,176,106,.5)}
-.sv{position:absolute;filter:drop-shadow(0 18px 26px rgba(60,30,150,.25))}
-.s1{height:62%;left:16%;bottom:8%}.s2{height:50%;right:6%;bottom:8%}
+.story-art{position:relative;margin:0;border-radius:28px;overflow:visible}
+.story-art img{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 30px 60px -24px rgba(20,10,40,.55),0 0 0 1px rgba(212,176,106,.35)}
+.story-art figcaption{position:absolute;right:-14px;top:-26px;display:flex;flex-direction:column;padding:14px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.story-art figcaption b{font:800 34px Outfit;line-height:1}.story-art figcaption span{font-size:13px;color:var(--mut)}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 .pillars article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .pillars h3{font-size:17px;margin:12px 0 6px}.pillars p{font-size:14px;color:var(--mut)}
 .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--iris),var(--iris2));color:#fff}
 .ic svg{width:24px;height:24px}
-@media(max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.story-art{max-width:340px}}
+@media(max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.story-art figcaption{right:12px}}
 @media(max-width:640px){.pillars{grid-template-columns:minmax(0,1fr)}}
 
 /* envíos */

@@ -1,0 +1,369 @@
+/* Zynthera Performance — lógica del sitio */
+(() => {
+'use strict';
+const C = window.ZYN_CONFIG || {};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = new Intl.NumberFormat('es-CO', {style:'currency', currency:'COP', maximumFractionDigits:0});
+const cop = n => fmt.format(Number(n) || 0);
+const tel = () => String(C.whatsapp || '').replace(/\D/g, '');
+const waLink = msg => tel() ? `https://wa.me/${tel()}?text=${encodeURIComponent(msg)}` : '';
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+let toastT;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); };
+
+const S = { prods: [], niveles: {}, cat: 'Todas', ev: 0, q: '', cart: {}, sb: null, session: null, dist: null, dprices: {}, dcart: {} };
+try { S.cart = JSON.parse(localStorage.getItem('zyn-cart') || '{}') || {}; } catch (e) { S.cart = {}; }
+const saveCart = () => { try { localStorage.setItem('zyn-cart', JSON.stringify(S.cart)); } catch (e) {} };
+const byId = id => S.prods.find(p => p.id === id);
+const dots = n => `<span class="dots" aria-hidden="true">${[1,2,3,4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+const evTag = n => n && S.niveles[n] ? `<span class="ev">${dots(n)}${esc(S.niveles[n][0])}</span>` : '';
+
+/* ---------------- Catálogo ---------------- */
+function renderFilters() {
+  const cats = ['Todas', ...new Set(S.prods.map(p => p.categoria))];
+  $('#cats').innerHTML = cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === S.cat}">${esc(c)}</button>`).join('');
+  $('#evs').innerHTML = [0,4,3,2,1].map(n => `<button class="chip ev" data-ev="${n}" aria-pressed="${n === S.ev}">${n ? dots(n) + esc(S.niveles[n][0]) : 'Toda la evidencia'}</button>`).join('');
+}
+function addCtl(p) {
+  if (!p.disponible) return `<button class="btn" disabled>Agotado</button>`;
+  const c = S.cart[p.id] || 0;
+  if (c) return `<div class="qty"><button data-act="dec" data-id="${esc(p.id)}" aria-label="Quitar uno">−</button><span>${c}</span><button data-act="inc" data-id="${esc(p.id)}" aria-label="Agregar uno">+</button></div>`;
+  return `<button class="btn pri" data-act="inc" data-id="${esc(p.id)}">Agregar</button>`;
+}
+const priceHtml = p => p.precio ? `<span class="price">${cop(p.precio)}</span>` : `<span class="price ask">Consultar precio</span>`;
+function card(p) {
+  return `<article class="pc reveal"><button class="pic" data-open="${esc(p.id)}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy"><span class="tag">${esc(p.categoria)}</span><span class="stock ${p.disponible ? '' : 'out'}">${p.disponible ? 'Disponible' : 'Agotado'}</span></button>
+  <div class="pb"><h3>${esc(p.nombre)}</h3><div class="pres">${esc(p.presentacion)}</div>${evTag(p.evidencia)}
+  <p class="que">${esc(p.que)}</p>
+  <div class="prow">${priceHtml(p)}${p.precioKit ? `<span class="kit">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
+  <div class="acts"><button class="btn" data-open="${esc(p.id)}">Ver ficha</button>${addCtl(p)}</div></div></article>`;
+}
+function renderGrid() {
+  const q = S.q.trim().toLowerCase();
+  const list = S.prods.filter(p => (S.cat === 'Todas' || p.categoria === S.cat) && (!S.ev || p.evidencia === S.ev) &&
+    (!q || [p.nombre, p.categoria, p.presentacion, p.que, ...(p.estudiado || [])].join(' ').toLowerCase().includes(q)));
+  $('#grid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">No encontramos productos con ese filtro. Prueba otra búsqueda o pregúntale a Zyn, nuestro asistente.</div>`;
+  observe();
+}
+function renderAll() { renderFilters(); renderGrid(); renderCart(); }
+
+/* ---------------- Ficha ---------------- */
+function openSheet(id) {
+  const p = byId(id); if (!p) return;
+  $('#sbox').innerHTML = `<div class="shero"><button class="iconbtn sclose" data-act="closesheet" aria-label="Cerrar ficha">✕</button>
+    <img src="${esc(p.img)}" alt="${esc(p.nombre)}">
+    <div><span class="tag" style="position:static">${esc(p.categoria)}</span><h2 style="margin-top:12px">${esc(p.nombre)}</h2>
+    <p class="pres" style="margin:8px 0 12px">${esc(p.presentacion)}</p>${evTag(p.evidencia)}
+    <div class="prow" style="margin:16px 0 14px">${priceHtml(p)}${p.precioKit ? `<span class="kit" style="color:#5E5478">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
+    <div style="display:grid">${addCtl(p)}</div></div></div>
+    <div class="sbody">
+      <div class="sec"><h3>QUÉ ES</h3><p>${esc(p.que)}</p></div>
+      <div class="sec"><h3>QUÉ SE HA ESTUDIADO</h3><ul class="goals">${(p.estudiado || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
+      ${p.dato ? `<div class="fact"><b class="grad">${esc(p.dato.valor)}</b>${esc(p.dato.texto)}</div>` : ''}
+      <div class="sec"><h3>ESTADO REGULATORIO</h3><div class="status">${dots(p.evidencia)}<span>${esc(p.estado)}</span></div></div>
+      <div class="sec"><h3>FUENTES</h3><ol class="src">${(p.fuentes || []).map(s => safeUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titulo)}</a></li>` : '').join('')}</ol></div>
+      <p class="note">${esc(C.aviso)}</p>
+    </div>`;
+  $('#sheet').classList.add('on'); $('#sbox').scrollTop = 0; S.sheet = id;
+  document.body.style.overflow = 'hidden';
+  if (location.hash !== '#p-' + id) history.replaceState(null, '', '#p-' + id);
+}
+function closeSheet() {
+  $('#sheet').classList.remove('on'); S.sheet = null; document.body.style.overflow = '';
+  if (location.hash.startsWith('#p-')) history.replaceState(null, '', '#catalogo');
+}
+
+/* ---------------- Carrito ---------------- */
+const lines = () => Object.entries(S.cart).map(([id, c]) => ({ p: byId(id), c })).filter(l => l.p && l.c > 0);
+function pedidoTexto() {
+  const ls = lines(), c = S.cli || {}, tot = ls.reduce((a, l) => a + l.c * (l.p.precio || 0), 0);
+  const out = [`Hola ${C.marca || 'Zynthera'}, quiero hacer este pedido:`, ''];
+  ls.forEach(l => out.push(`• ${l.c} x ${l.p.nombre} (${l.p.presentacion})${l.p.precio ? ' — ' + cop(l.p.precio * l.c) : ''}`));
+  out.push('', `Total estimado: ${cop(tot)}${ls.some(l => !l.p.precio) ? ' (+ productos por cotizar)' : ''}`);
+  if (c.nom) out.push(`Nombre: ${c.nom}`); if (c.ciu) out.push(`Ciudad: ${c.ciu}`); if (c.dir) out.push(`Dirección: ${c.dir}`); if (c.not) out.push(`Notas: ${c.not}`);
+  return out.join('\n');
+}
+function renderCart() {
+  const ls = lines(), n = ls.reduce((a, l) => a + l.c, 0), tot = ls.reduce((a, l) => a + l.c * (l.p.precio || 0), 0), c = S.cli || {};
+  $('#cc').textContent = n;
+  const wl = waLink(pedidoTexto());
+  $('#cartBody').innerHTML = ls.length ? `${ls.map(l => `<div class="line"><img src="${esc(l.p.img)}" alt=""><div><b>${esc(l.p.nombre)}</b><div class="note">${l.p.precio ? cop(l.p.precio) : 'Por cotizar'}</div></div>
+    <div class="qty"><button data-act="dec" data-id="${esc(l.p.id)}" aria-label="Quitar uno">−</button><span>${l.c}</span><button data-act="inc" data-id="${esc(l.p.id)}" aria-label="Agregar uno">+</button></div></div>`).join('')}
+    <div class="tot"><span>Total estimado</span><span>${cop(tot)}</span></div>
+    <p class="note">El envío con Inter Rapidísimo y la forma de pago se confirman por WhatsApp.</p>
+    <label>Tu nombre<input id="cNom" value="${esc(c.nom || '')}" autocomplete="name"></label>
+    <label>Ciudad<input id="cCiu" value="${esc(c.ciu || '')}" autocomplete="address-level2"></label>
+    <label>Dirección de envío<input id="cDir" value="${esc(c.dir || '')}" autocomplete="street-address"></label>
+    <label>Notas<textarea id="cNot">${esc(c.not || '')}</textarea></label>
+    ${wl ? `<a class="btn wa big w" id="waLink" href="${esc(wl)}" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>` : `<p class="note">El WhatsApp de la tienda aún no está configurado. Copia tu pedido y envíalo a nuestro asesor.</p>`}
+    <button class="btn w" data-act="copy">Copiar pedido</button>
+    <button class="btn w" data-act="vaciar" style="color:var(--bad)">Vaciar pedido</button>`
+    : `<div class="empty">Tu pedido está vacío.<br>Agrega productos desde el catálogo.</div>`;
+}
+const openCart = o => { $('#drawer').classList.toggle('open', o); $('#shade').classList.toggle('on', o); document.body.style.overflow = o ? 'hidden' : ''; };
+function addToCart(id, d) {
+  const p = byId(id); if (!p || (!p.disponible && d > 0)) return;
+  const v = (S.cart[id] || 0) + d;
+  if (v <= 0) delete S.cart[id]; else S.cart[id] = v;
+  saveCart(); renderGrid(); renderCart(); if (S.sheet) openSheet(S.sheet);
+  if (d > 0) toast(`${p.nombre} agregado a tu pedido`);
+}
+
+/* ---------------- Hero ---------------- */
+function renderHero() {
+  const pick = ['bpc-157', 'ghk-cu', 'retatrutide', 'kit-ghk-cu', 'tirzepatide', 'nad'].map(byId).filter(Boolean);
+  const hs = [230, 280, 320, 270, 290, 230];
+  $('#vials').innerHTML = pick.map((p, i) => `<button data-open="${esc(p.id)}" style="--h:${hs[i]}px;z-index:${[1,3,5,4,2,1][i]}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt=""></button>`).join('');
+  $('#stN').textContent = S.prods.length;
+  const st = $('#stage'), v = $('#vials');
+  if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; v.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
+    st.addEventListener('mouseleave', () => v.style.transform = '');
+  }
+  const words = ['Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores', 'Medidor de evidencia en cada producto'];
+  $('#mtrack').innerHTML = [...words, ...words].map(w => `<span>${esc(w)}</span>`).join('');
+  $('#legend').innerHTML = [4,3,2,1].map(n => `<div class="lg reveal"><span class="n">0${n}</span>${dots(n)}<h3>${esc(S.niveles[n][0])}</h3><p>${esc(S.niveles[n][1])}</p></div>`).join('');
+}
+
+/* ---------------- FAQ y pie ---------------- */
+const FAQ = [
+  ['¿Cómo hago un pedido?', 'Agrega productos al pedido desde el catálogo y toca "Enviar pedido por WhatsApp". Un asesor confirma disponibilidad, valor final, envío y forma de pago.'],
+  ['¿A dónde envían?', 'Despachamos a toda Colombia con Inter Rapidísimo, que tiene cobertura en más de 1.100 municipios. Te compartimos la guía para que rastrees tu envío.'],
+  ['¿Qué significa el medidor de evidencia?', 'Indica qué tan probado está cada producto en personas: desde evidencia limitada (estudios en animales o laboratorio) hasta aprobado (principio activo aprobado por una agencia sanitaria para una indicación específica).'],
+  ['¿Me acompañan durante el proceso?', 'Sí. Nuestro personal está certificado en el uso de péptidos y te acompaña en todo el proceso, cada tratamiento y cada protocolo.'],
+  ['¿Cómo me vuelvo distribuidor?', 'Llena la solicitud de distribuidor. Revisamos tu información y, si es aprobada, te damos acceso a la zona de distribuidores con precios especiales.'],
+  ['¿La información reemplaza una consulta?', 'No. Las fichas son educativas y se basan en fuentes científicas públicas. Siempre consulta a un profesional de la salud.']
+];
+function renderFaq() {
+  $('#faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('#lema').textContent = C.lema || '';
+  $('#legal').textContent = `© ${new Date().getFullYear()} ${C.marca || 'Zynthera Performance'}. ${C.aviso || ''}`;
+  const fc = $('#fContact'); let h = '<h4>Contacto</h4>';
+  if (tel()) h += `<a href="${esc(waLink('Hola, quiero información de Zynthera'))}" target="_blank" rel="noopener">WhatsApp +${esc(tel())}</a>`;
+  if (C.correo) h += `<a href="mailto:${esc(C.correo)}">${esc(C.correo)}</a>`;
+  [['Instagram', C.instagram], ['Facebook', C.facebook], ['TikTok', C.tiktok]].forEach(([n, u]) => { if (safeUrl(u)) h += `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`; });
+  if (h === '<h4>Contacto</h4>') h += '<a href="#" data-chat="1">Escríbele a Zyn, nuestro asistente</a>';
+  fc.innerHTML = h;
+}
+
+/* ---------------- Formulario distribuidores ---------------- */
+async function submitDist(e) {
+  e.preventDefault();
+  const f = e.target, msg = $('#distMsg'); msg.className = 'formmsg'; msg.textContent = '';
+  let ok = true;
+  $$('#distForm [required]').forEach(i => { const bad = i.type === 'checkbox' ? !i.checked : !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)); i.classList.toggle('invalid', bad); if (bad) ok = false; });
+  if (!ok) { msg.classList.add('err'); msg.textContent = 'Revisa los campos marcados.'; return; }
+  const d = Object.fromEntries(new FormData(f)); delete d.acepto;
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
+  let saved = false;
+  if (S.sb) { const { error } = await S.sb.from('solicitudes_distribuidor').insert(d); saved = !error; }
+  btn.disabled = false; btn.textContent = 'Enviar solicitud';
+  const txt = `Hola, quiero ser distribuidor de ${C.marca}.\nNombre: ${d.nombre}\nEmpresa: ${d.empresa || '—'}\nCiudad: ${d.ciudad}\nCelular: ${d.telefono}\nCorreo: ${d.email}\nTipo: ${d.tipo}\nVolumen: ${d.volumen}${d.mensaje ? '\nMensaje: ' + d.mensaje : ''}`;
+  const wl = waLink(txt);
+  if (saved) { f.reset(); msg.classList.add('ok'); msg.innerHTML = `¡Gracias! Recibimos tu solicitud y te contactaremos pronto.${wl ? ` <a href="${esc(wl)}" target="_blank" rel="noopener">Avísanos también por WhatsApp</a>.` : ''}`; }
+  else if (wl) { msg.classList.add('ok'); msg.innerHTML = `Tu solicitud está lista. <a href="${esc(wl)}" target="_blank" rel="noopener">Envíala por WhatsApp aquí</a>.`; window.open(wl, '_blank', 'noopener'); }
+  else { msg.classList.add('err'); msg.textContent = 'El formulario aún no está conectado. Escríbenos por el asistente Zyn.'; }
+}
+
+/* ---------------- Zona distribuidores ---------------- */
+function renderZona() {
+  const box = $('#zonaBox');
+  if (!S.sb) {
+    box.innerHTML = `<div class="zcard"><div><div class="lock">${lockSvg}</div><span class="eyebrow">Zona distribuidores</span><h2>Tu espacio con precios especiales</h2>
+    <p class="sub">Los distribuidores aprobados ingresan aquí para ver su lista de precios y enviar pedidos al por mayor.</p></div>
+    <div class="card"><h3>Ingreso</h3><p class="note" style="margin:10px 0 16px">La zona de distribuidores se está configurando. Mientras tanto, solicita tu acceso con el formulario de distribuidores.</p>
+    <a class="btn pri big w" href="#distribuidores">Solicitar acceso</a></div></div>`;
+    return;
+  }
+  if (!S.session) {
+    box.innerHTML = `<div class="zcard"><div><div class="lock">${lockSvg}</div><span class="eyebrow">Zona distribuidores</span><h2>Tu espacio con precios especiales</h2>
+    <p class="sub">Ingresa con el correo y la contraseña que te asignamos al aprobar tu solicitud.</p></div>
+    <form class="card form" id="loginForm"><h3>Ingreso de distribuidores</h3>
+    <label>Correo<input name="email" type="email" required autocomplete="username"></label>
+    <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn pri big w" type="submit">Ingresar</button>
+    <button class="btn w" type="button" data-act="reset">Olvidé mi contraseña</button>
+    <p class="formmsg" id="loginMsg" role="status"></p>
+    <p class="note">¿Aún no eres distribuidor? <a href="#distribuidores">Solicita tu acceso</a>.</p></form></div>`;
+    return;
+  }
+  if (!S.dist) {
+    box.innerHTML = `<div class="card"><h3>Tu cuenta está en revisión</h3><p class="note" style="margin:10px 0 16px">Ingresaste como ${esc(S.session.user.email)}, pero tu cuenta aún no está activa como distribuidor. Te avisaremos cuando quede aprobada.</p><button class="btn" data-act="logout">Cerrar sesión</button></div>`;
+    return;
+  }
+  const rows = S.prods.filter(p => S.dprices[p.id]);
+  const ls = rows.filter(p => (S.dcart[p.id] || 0) > 0), tot = ls.reduce((a, p) => a + S.dcart[p.id] * (Number(S.dprices[p.id].precio_unidad) || 0), 0);
+  box.innerHTML = `<div class="zdash"><div class="zhead"><div><span class="eyebrow">Zona distribuidores</span><h2>Hola, ${esc(S.dist.nombre || 'distribuidor')}</h2><p class="sub" style="margin-top:6px">${esc(S.dist.empresa || '')}${S.dist.ciudad ? ' · ' + esc(S.dist.ciudad) : ''}</p></div><button class="btn" data-act="logout">Cerrar sesión</button></div>
+    <div style="overflow-x:auto"><table class="ztable"><thead><tr><th>Producto</th><th class="n">Precio público</th><th class="n">Tu precio</th><th class="n">Kit x10</th><th class="n">Cantidad</th></tr></thead><tbody>
+    ${rows.map(p => { const dp = S.dprices[p.id], u = Number(dp.precio_unidad) || 0, save = p.precio && u ? Math.round((1 - u / p.precio) * 100) : 0;
+      return `<tr><td><img src="${esc(p.img)}" alt=""><b>${esc(p.nombre)}</b><div class="note">${esc(p.presentacion)}${dp.minimo ? ' · mínimo ' + esc(dp.minimo) : ''}</div></td>
+      <td class="n" data-l="Público:">${p.precio ? cop(p.precio) : '—'}</td><td class="n" data-l="Tu precio:"><b>${u ? cop(u) : 'Consultar'}</b>${save > 0 ? `<span class="save">−${save}%</span>` : ''}</td>
+      <td class="n" data-l="Kit x10:">${dp.precio_kit ? cop(dp.precio_kit) : '—'}</td>
+      <td class="n"><div class="qty"><button data-act="ddec" data-id="${esc(p.id)}" aria-label="Quitar">−</button><span>${S.dcart[p.id] || 0}</span><button data-act="dinc" data-id="${esc(p.id)}" aria-label="Agregar">+</button></div></td></tr>`; }).join('') || '<tr><td colspan="5" class="note">Aún no hay precios cargados para tu cuenta.</td></tr>'}
+    </tbody></table></div>
+    <div class="zfoot"><span class="price">Total: ${cop(tot)}</span>${ls.length ? (waLink('x') ? `<a class="btn wa big" href="${esc(waLink(dPedido(ls, tot)))}" target="_blank" rel="noopener">Enviar pedido mayorista</a>` : `<button class="btn big" data-act="dcopy">Copiar pedido</button>`) : ''}</div></div>`;
+}
+const dPedido = (ls, tot) => [`Pedido de distribuidor — ${S.dist.nombre || ''} (${S.dist.empresa || ''}, ${S.dist.ciudad || ''})`, '', ...ls.map(p => `• ${S.dcart[p.id]} x ${p.nombre} — ${cop(S.dcart[p.id] * (Number(S.dprices[p.id].precio_unidad) || 0))}`), '', `Total: ${cop(tot)}`].join('\n');
+const lockSvg = '<svg width="38" height="38" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>';
+async function loadDist() {
+  if (!S.sb || !S.session) { S.dist = null; S.dprices = {}; renderZona(); return; }
+  const uid = S.session.user.id;
+  const [{ data: d }, { data: pr }] = await Promise.all([
+    S.sb.from('distribuidores').select('nombre,empresa,ciudad,activo').eq('user_id', uid).maybeSingle(),
+    S.sb.from('precios_distribuidor').select('producto_id,precio_unidad,precio_kit,minimo')
+  ]);
+  S.dist = d && d.activo ? d : null;
+  S.dprices = {}; (pr || []).forEach(r => S.dprices[r.producto_id] = r);
+  renderZona();
+}
+async function login(e) {
+  e.preventDefault(); const f = e.target, m = $('#loginMsg'); m.className = 'formmsg'; m.textContent = 'Ingresando…';
+  const { error } = await S.sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
+  if (error) { m.classList.add('err'); m.textContent = 'Correo o contraseña incorrectos.'; }
+}
+
+/* ---------------- Asistente Zyn ---------------- */
+const chat = { open: false, started: false };
+const cb = () => $('#cbody');
+function say(html, who = 'bot', delay = 450) {
+  return new Promise(res => {
+    if (who === 'me') { cb().insertAdjacentHTML('beforeend', `<div class="msg me">${html}</div>`); cb().scrollTop = 1e6; return res(); }
+    const t = document.createElement('div'); t.className = 'msg bot'; t.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; cb().appendChild(t); cb().scrollTop = 1e6;
+    setTimeout(() => { t.innerHTML = html; cb().scrollTop = 1e6; res(); }, delay);
+  });
+}
+function opts(list, input) {
+  $('#copts').innerHTML = list.map((o, i) => `<button data-co="${i}" class="${o.wa ? 'wa' : ''}">${esc(o.t)}</button>`).join('') + (input ? `<input id="cin" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta">` : '');
+  chat.opts = list;
+}
+const asesorOpt = (m = 'Hola, quiero hablar con un asesor de Zynthera') => ({ t: 'Hablar con un asesor', wa: 1, go: () => asesor(m) });
+const menuOpts = () => [
+  { t: 'Ver productos', go: productos }, { t: '¿Cómo pido?', go: comoPido }, { t: 'Envíos', go: envios },
+  { t: 'Ser distribuidor', go: distribuidor }, { t: 'Acompañamiento', go: acompana }, asesorOpt()
+];
+async function menu(text = '¿En qué más te ayudo?') { await say(text); opts(menuOpts(), true); }
+async function start() {
+  chat.started = true;
+  await say(`¡Hola! Soy <b>Zyn</b>, el asistente de ${esc(C.marca || 'Zynthera')}. Te ayudo a conocer los productos, hacer tu pedido o hablar con un asesor.`, 'bot', 600);
+  await menu('¿Qué necesitas hoy?');
+}
+async function productos() {
+  const cats = [...new Set(S.prods.map(p => p.categoria))];
+  await say('Tenemos estas líneas. ¿Cuál te interesa?');
+  opts([...cats.map(c => ({ t: c, go: () => porCat(c) })), { t: 'Volver al menú', go: () => menu() }]);
+}
+async function porCat(c) {
+  const ps = S.prods.filter(p => p.categoria === c);
+  await say(`En <b>${esc(c)}</b> tenemos: ${ps.map(p => esc(p.nombre)).join(', ')}.`);
+  opts([...ps.map(p => ({ t: p.nombre, go: () => producto(p.id) })), { t: 'Volver', go: productos }]);
+}
+async function producto(id) {
+  const p = byId(id); if (!p) return menu();
+  await say(`<b>${esc(p.nombre)}</b> · ${esc(p.presentacion)}<br>${esc(p.que)}<br><br>Evidencia: <b>${esc(S.niveles[p.evidencia][0])}</b>. ${p.precio ? 'Precio: <b>' + cop(p.precio) + '</b>.' : 'El precio te lo confirma un asesor.'}`, 'bot', 650);
+  opts([{ t: 'Ver ficha completa', go: () => { openSheet(id); } }, { t: 'Agregar al pedido', go: async () => { addToCart(id, 1); await say(`Listo, agregué ${esc(p.nombre)} a tu pedido.`); opts([{ t: 'Ver mi pedido', go: () => openCart(true) }, { t: 'Seguir viendo', go: productos }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`)]); } }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`), { t: 'Menú', go: () => menu() }]);
+}
+async function comoPido() {
+  await say('Es muy fácil:<br>1. Agrega productos con el botón <b>Agregar</b>.<br>2. Abre tu pedido (arriba a la derecha).<br>3. Toca <b>Enviar pedido por WhatsApp</b>.<br>Un asesor te confirma disponibilidad, valor, envío y forma de pago.');
+  opts([{ t: 'Ver mi pedido', go: () => openCart(true) }, { t: 'Ver productos', go: productos }, { t: 'Menú', go: () => menu() }]);
+}
+async function envios() {
+  await say('Enviamos a toda Colombia con <b>Inter Rapidísimo</b>, que llega a más de 1.100 municipios. Cuando despachamos te compartimos la guía para que rastrees tu pedido.');
+  opts([{ t: '¿Cuánto cuesta el envío?', go: async () => { await say('El valor depende de tu ciudad y del tamaño del pedido. Un asesor te lo confirma con tu pedido.'); opts([asesorOpt('Hola, quiero saber el valor del envío a mi ciudad'), { t: 'Menú', go: () => menu() }]); } }, { t: 'Menú', go: () => menu() }]);
+}
+async function distribuidor() {
+  await say('¡Qué bien! Nuestro programa es para estéticas, centros de bienestar y emprendedores. Tendrás precios especiales en tu zona privada, material de marca y capacitación.');
+  opts([{ t: 'Llenar solicitud', go: () => { toggleChat(false); location.hash = '#distribuidores'; } }, { t: 'Ya soy distribuidor', go: () => { toggleChat(false); location.hash = '#zona'; } }, asesorOpt('Hola, quiero ser distribuidor de Zynthera'), { t: 'Menú', go: () => menu() }]);
+}
+async function acompana() {
+  await say('Nuestro personal está certificado en el uso de péptidos y te acompaña en todo el proceso, cada tratamiento y cada protocolo. Escríbenos y un asesor te orienta según tu caso.');
+  opts([asesorOpt('Hola, quiero acompañamiento con mi proceso'), { t: 'Menú', go: () => menu() }]);
+}
+async function asesor(m) {
+  const l = waLink(m);
+  if (l) { await say(`Te conecto con un asesor por WhatsApp. <a href="${esc(l)}" target="_blank" rel="noopener">Abrir WhatsApp</a>`); window.open(l, '_blank', 'noopener'); }
+  else await say('Nuestro WhatsApp de atención se está configurando. Mientras tanto puedes dejar tu pedido listo o llenar la solicitud de distribuidor.');
+  opts([{ t: 'Menú', go: () => menu() }]);
+}
+const KW = [[/env[ií]o|inter|rapid|domicil|lleg/, envios], [/distribu|mayor|est[ée]tica|revend/, distribuidor], [/pedid|compr|pag|precio|cu[aá]nto/, comoPido], [/acompa|protocolo|tratamiento|asesor|certific/, acompana], [/producto|cat[aá]logo|p[ée]ptido/, productos]];
+async function free(text) {
+  await say(esc(text), 'me');
+  const t = text.toLowerCase();
+  const p = S.prods.find(p => t.includes(p.nombre.toLowerCase().split(' ')[0].replace('+', '')) || t.includes(p.id));
+  if (p) return producto(p.id);
+  for (const [re, fn] of KW) if (re.test(t)) return fn();
+  await say('No estoy seguro de haber entendido. Puedo mostrarte opciones o conectarte con un asesor.');
+  opts(menuOpts(), true);
+}
+function toggleChat(o) {
+  chat.open = o ?? !chat.open; $('#chat').hidden = !chat.open; $('#chatfab').setAttribute('aria-expanded', chat.open);
+  if (chat.open && !chat.started) start();
+}
+
+/* ---------------- Eventos ---------------- */
+document.addEventListener('click', async e => {
+  const co = e.target.closest('[data-co]');
+  if (co) { const o = chat.opts[+co.dataset.co]; await say(esc(o.t), 'me'); o.go(); return; }
+  if (e.target.id === 'sheet') return closeSheet();
+  if (e.target.closest('[data-chat]')) { e.preventDefault(); return toggleChat(true); }
+  const b = e.target.closest('[data-act],[data-cat],[data-ev],[data-open]'); if (!b) return;
+  if (b.dataset.open) { openCart(false); return openSheet(b.dataset.open); }
+  if (b.dataset.cat) { S.cat = b.dataset.cat; renderFilters(); return renderGrid(); }
+  if (b.dataset.ev !== undefined && !b.dataset.act) { S.ev = +b.dataset.ev; renderFilters(); return renderGrid(); }
+  const a = b.dataset.act, id = b.dataset.id;
+  if (a === 'inc') addToCart(id, 1);
+  else if (a === 'dec') addToCart(id, -1);
+  else if (a === 'cart') { closeSheet(); openCart(true); }
+  else if (a === 'close') openCart(false);
+  else if (a === 'closesheet') closeSheet();
+  else if (a === 'vaciar') { S.cart = {}; saveCart(); renderAll(); }
+  else if (a === 'copy') { try { await navigator.clipboard.writeText(pedidoTexto()); toast('Pedido copiado'); } catch (x) { toast('No se pudo copiar'); } }
+  else if (a === 'dinc') { S.dcart[id] = (S.dcart[id] || 0) + 1; renderZona(); }
+  else if (a === 'ddec') { S.dcart[id] = Math.max(0, (S.dcart[id] || 0) - 1); renderZona(); }
+  else if (a === 'dcopy') { const ls = S.prods.filter(p => (S.dcart[p.id] || 0) > 0); try { await navigator.clipboard.writeText(dPedido(ls, ls.reduce((x, p) => x + S.dcart[p.id] * (Number(S.dprices[p.id].precio_unidad) || 0), 0))); toast('Pedido copiado'); } catch (x) { toast('No se pudo copiar'); } }
+  else if (a === 'logout') { await S.sb.auth.signOut(); }
+  else if (a === 'reset') { const em = $('#loginForm').email.value.trim(), m = $('#loginMsg'); if (!em) { m.className = 'formmsg err'; m.textContent = 'Escribe tu correo primero.'; return; } await S.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname + '#zona' }); m.className = 'formmsg ok'; m.textContent = 'Si el correo está registrado, te enviamos un enlace para cambiar la contraseña.'; }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q') { S.q = t.value; renderGrid(); }
+  else if (['cNom', 'cCiu', 'cDir', 'cNot'].includes(t.id)) { S.cli = { nom: $('#cNom').value, ciu: $('#cCiu').value, dir: $('#cDir').value, not: $('#cNot').value }; const w = $('#waLink'); if (w) w.href = waLink(pedidoTexto()); }
+});
+document.addEventListener('submit', e => { if (e.target.id === 'distForm') submitDist(e); else if (e.target.id === 'loginForm') login(e); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { openCart(false); closeSheet(); if (chat.open) toggleChat(false); }
+  if (e.key === 'Enter' && e.target.id === 'cin' && e.target.value.trim()) { const v = e.target.value.trim(); e.target.value = ''; free(v); }
+});
+$('#chatfab').addEventListener('click', () => toggleChat());
+$('#chatClose').addEventListener('click', () => toggleChat(false));
+$('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); });
+$('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false); } });
+window.addEventListener('hashchange', () => { const h = location.hash; if (h.startsWith('#p-')) openSheet(h.slice(3)); });
+
+/* ---------------- Animaciones al hacer scroll ---------------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -40px' }) : null;
+function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
+
+/* ---------------- Inicio ---------------- */
+async function init() {
+  try {
+    const r = await fetch('data/productos.json', { cache: 'no-cache' });
+    const d = await r.json(); S.prods = d.productos; S.niveles = d.niveles;
+  } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
+  for (const k in S.cart) if (!byId(k)) delete S.cart[k];
+  if (C.supabaseUrl && C.supabaseAnonKey && window.supabase) {
+    try {
+      S.sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+      const { data: pub } = await S.sb.from('productos_publicos').select('id,precio,precio_kit,disponible');
+      (pub || []).forEach(r => { const p = byId(r.id); if (p) { p.precio = Number(r.precio) || 0; p.precioKit = Number(r.precio_kit) || 0; p.disponible = r.disponible !== false; } });
+      const { data: { session } } = await S.sb.auth.getSession(); S.session = session;
+      S.sb.auth.onAuthStateChange((_ev, sess) => { S.session = sess; S.dcart = {}; loadDist(); });
+    } catch (e) { S.sb = null; }
+  }
+  renderHero(); renderAll(); renderFaq(); loadDist(); observe();
+  $$('section h2, .pillars article, .carrier, #distForm').forEach(el => { el.classList.add('reveal'); }); observe();
+  if (location.hash.startsWith('#p-')) openSheet(location.hash.slice(3));
+}
+init();
+})();

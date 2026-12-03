@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zynthera Performance · Péptidos explicados claro</title>
+<meta name="description" content="Zynthera Performance: catálogo de péptidos con fichas basadas en investigación, envíos a toda Colombia y programa de distribuidores.">
+<meta property="og:title" content="Zynthera Performance">
+<meta property="og:description" content="Péptidos de investigación, explicados claro. Fichas con fuentes, envíos nacionales y zona de distribuidores.">
+<meta property="og:image" content="img/logo-180.png">
+<meta name="theme-color" content="#6B4BFF">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#catalogo">Saltar al catálogo</a>
+
+<header class="top" id="top">
+  <div class="bar wrap">
+    <a class="brand" href="#inicio"><img src="img/logo-180.png" alt="" width="36" height="36"><span><b>ZYNTHERA</b><small>PERFORMANCE</small></span></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#historia">Nosotros</a>
+      <a href="#envios">Envíos</a>
+      <a href="#distribuidores">Distribuidores</a>
+      <a href="#zona" class="nav-zona">Zona distribuidores</a>
+    </nav>
+    <button class="cartbtn" data-act="cart" aria-label="Ver pedido"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="18" cy="20" r="1.6" fill="currentColor"/></svg><span id="cc">0</span></button>
+    <button class="menu" id="menu" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="mol" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M300 60 508 180v240L300 540 92 420V180Z"/><path d="M300 60v480M92 180l416 240M508 180 92 420"/><circle cx="300" cy="300" r="120"/></g><g fill="currentColor"><circle cx="300" cy="60" r="7"/><circle cx="508" cy="180" r="7"/><circle cx="508" cy="420" r="7"/><circle cx="300" cy="540" r="7"/><circle cx="92" cy="420" r="7"/><circle cx="92" cy="180" r="7"/><circle cx="300" cy="300" r="10"/></g></svg>
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <span class="pill-tag"><i></i>Ciencia de péptidos · desde 2024</span>
+      <h1>Tu evolución, <span class="grad">explicada con ciencia</span></h1>
+      <p class="lead">Cada producto Zynthera trae su ficha: qué es, qué se ha investigado, qué tan sólida es la evidencia y de dónde sale la información. Y te acompañamos en todo el proceso.</p>
+      <div class="hcta">
+        <a class="btn pri big" href="#catalogo">Explorar catálogo</a>
+        <a class="btn ghost big" href="#distribuidores">Quiero ser distribuidor</a>
+      </div>
+      <ul class="hstats">
+        <li><b id="stN">11</b><span>productos con ficha</span></li>
+        <li><b>4</b><span>niveles de evidencia</span></li>
+        <li><b>+1.100</b><span>municipios con envío</span></li>
+      </ul>
+    </div>
+    <div class="stage" id="stage" aria-label="Productos destacados">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="vials" id="vials"></div>
+      <div class="glass-card gc1"><b>Ficha con fuentes</b><span>PubMed · NEJM · FDA</span></div>
+      <div class="glass-card gc2"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>Medidor de evidencia</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+<!-- CATÁLOGO -->
+<section class="band" id="catalogo">
+  <div class="wrap">
+    <div class="shead2">
+      <div><span class="eyebrow">Catálogo</span><h2>Encuentra tu producto</h2></div>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Busca: piel, metabolismo, GHK-Cu…" aria-label="Buscar producto"></label>
+    </div>
+    <div class="filters">
+      <div class="chips" id="cats" role="group" aria-label="Categoría"></div>
+      <div class="chips" id="evs" role="group" aria-label="Nivel de evidencia"></div>
+    </div>
+    <div class="grid" id="grid"><div class="empty">Cargando catálogo…</div></div>
+  </div>
+</section>
+
+<!-- EVIDENCIA -->
+<section class="band soft" id="evidencia">
+  <div class="wrap">
+    <span class="eyebrow">Transparencia</span>
+    <h2>Cómo leer el medidor de evidencia</h2>
+    <p class="sub">Así sabes exactamente qué tan probado está cada producto en personas.</p>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="band" id="historia">
+  <div class="wrap story">
+    <div class="story-art" aria-hidden="true">
+      <div class="year">2024</div>
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <img src="img/ghk-cu.webp" alt="" class="sv s1"><img src="img/kit-ghk-cu.webp" alt="" class="sv s2">
+    </div>
+    <div>
+      <span class="eyebrow">Nuestra historia</span>
+      <h2>Nacimos en 2024 para hacer los péptidos <span class="grad">claros y cercanos</span></h2>
+      <p class="sub">Zynthera Performance nació en 2024 con una idea simple: que quien se interese por los péptidos tenga información clara, honesta y respaldada por investigación, y que nunca esté solo en el proceso.</p>
+      <div class="pillars">
+        <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Personal certificado</h3><p>Nuestro equipo está certificado en el uso de péptidos.</p></article>
+        <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0v5a3 3 0 0 1-3 3h-1v-7h4M4 12v5a3 3 0 0 0 3 3h1v-7H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Acompañamiento total</h3><p>Te acompañamos en todo el proceso, cada tratamiento y cada protocolo.</p></article>
+        <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h8M8 15h8M8 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Información con fuentes</h3><p>Cada ficha cita estudios y estado regulatorio, sin promesas exageradas.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENVÍOS -->
+<section class="band ship" id="envios">
+  <div class="wrap shipgrid">
+    <div>
+      <span class="eyebrow light">Envíos a toda Colombia</span>
+      <h2>Despachamos tus pedidos con Inter Rapidísimo</h2>
+      <p class="sub light">Trabajamos con una de las transportadoras de mayor cobertura del país para que tu pedido llegue seguro, con guía de rastreo.</p>
+      <ul class="steps">
+        <li><b>1</b><span>Arma tu pedido y envíalo por WhatsApp</span></li>
+        <li><b>2</b><span>Confirmamos disponibilidad, valor y forma de pago</span></li>
+        <li><b>3</b><span>Despachamos con Inter Rapidísimo y te compartimos la guía</span></li>
+      </ul>
+    </div>
+    <div class="carrier">
+      <div class="carrier-logo" id="interLogo"><img src="img/inter-rapidisimo.png" alt="Inter Rapidísimo" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="fallback">Inter Rapidísimo</span></div>
+      <div class="carrier-stats">
+        <div><b>+1.100</b><span>municipios con cobertura</span></div>
+        <div><b>Guía</b><span>de rastreo en cada envío</span></div>
+        <div><b>Empaque</b><span>discreto y protegido</span></div>
+      </div>
+      <small class="mut-light">Inter Rapidísimo es una marca de su respectivo propietario. Zynthera usa su servicio de mensajería.</small>
+    </div>
+  </div>
+</section>
+
+<!-- DISTRIBUIDORES -->
+<section class="band" id="distribuidores">
+  <div class="wrap distgrid">
+    <div>
+      <span class="eyebrow">Programa de distribuidores</span>
+      <h2>Crece con Zynthera en tu estética o ciudad</h2>
+      <p class="sub">Buscamos estéticas, centros de bienestar y emprendedores en Bogotá, Sabana, Medellín, Cali, Barranquilla y todo el país.</p>
+      <ul class="benefits">
+        <li>Precios especiales de distribuidor en tu zona privada</li>
+        <li>Material de marca y fichas listas para tus clientes</li>
+        <li>Capacitación y acompañamiento de nuestro equipo</li>
+        <li>Despachos nacionales con guía de rastreo</li>
+      </ul>
+    </div>
+    <form class="card form" id="distForm" novalidate>
+      <h3>Solicitud de distribuidor</h3>
+      <div class="frow">
+        <label>Nombre completo*<input name="nombre" required autocomplete="name"></label>
+        <label>Empresa o estética<input name="empresa" autocomplete="organization"></label>
+      </div>
+      <div class="frow">
+        <label>Celular / WhatsApp*<input name="telefono" required inputmode="tel" autocomplete="tel"></label>
+        <label>Correo*<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="frow">
+        <label>Ciudad*<input name="ciudad" required autocomplete="address-level2"></label>
+        <label>NIT o cédula<input name="nit"></label>
+      </div>
+      <div class="frow">
+        <label>Tipo de negocio<select name="tipo"><option>Estética / spa</option><option>Centro médico</option><option>Gimnasio / bienestar</option><option>Distribuidor independiente</option><option>Otro</option></select></label>
+        <label>Volumen mensual estimado<select name="volumen"><option>Menos de 10 unidades</option><option>10 a 50 unidades</option><option>50 a 200 unidades</option><option>Más de 200 unidades</option></select></label>
+      </div>
+      <label>Cuéntanos de tu negocio<textarea name="mensaje" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="acepto" required> Acepto el tratamiento de mis datos para ser contactado por Zynthera.</label>
+      <button class="btn pri big w" type="submit">Enviar solicitud</button>
+      <p class="formmsg" id="distMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ZONA DISTRIBUIDORES -->
+<section class="band zona" id="zona">
+  <div class="wrap" id="zonaBox"></div>
+</section>
+
+<!-- FAQ -->
+<section class="band soft" id="faq">
+  <div class="wrap narrow">
+    <span class="eyebrow">Preguntas frecuentes</span>
+    <h2>Resolvemos tus dudas</h2>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><a class="brand" href="#inicio"><img src="img/logo-180.png" alt="" width="36" height="36"><span><b>ZYNTHERA</b><small>PERFORMANCE</small></span></a><p id="lema" class="mut-light"></p></div>
+    <div><h4>Explora</h4><a href="#catalogo">Catálogo</a><a href="#historia">Nosotros</a><a href="#envios">Envíos</a><a href="#distribuidores">Distribuidores</a></div>
+    <div id="fContact"><h4>Contacto</h4></div>
+  </div>
+  <div class="wrap legal" id="legal"></div>
+</footer>
+
+<!-- FICHA -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ficha de producto"><article class="sbox" id="sbox"></article></div>
+
+<!-- CARRITO -->
+<div class="shade" id="shade" data-act="close"></div>
+<aside class="drawer" id="drawer" aria-label="Tu pedido">
+  <div class="dh"><h3>Tu pedido</h3><button class="iconbtn" data-act="close" aria-label="Cerrar">✕</button></div>
+  <div class="db" id="cartBody"></div>
+</aside>
+
+<!-- CHAT -->
+<button class="chatfab" id="chatfab" aria-label="Abrir asistente" aria-expanded="false">
+  <span class="pulse"></span>
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="#fff"/><circle cx="12" cy="10.5" r="1.2" fill="#fff"/><circle cx="15" cy="10.5" r="1.2" fill="#fff"/></svg>
+</button>
+<section class="chat" id="chat" aria-label="Asistente Zyn" hidden>
+  <header><img src="img/logo-180.png" alt=""><div><b>Zyn · Asistente</b><small><i></i>En línea</small></div><button class="iconbtn" id="chatClose" aria-label="Cerrar chat">✕</button></header>
+  <div class="cbody" id="cbody" aria-live="polite"></div>
+  <div class="copts" id="copts"></div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

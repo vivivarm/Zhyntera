@@ -18,8 +18,8 @@ window.ZYN_CONFIG = {
   tiktok: "",
 
   // Supabase (zona de distribuidores y formulario). Ver README.md
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://sgorojgubokvlundzfeo.supabase.co",
+  supabaseAnonKey: "sb_publishable_I_zDFTHZbJEsUgMwgtMSog_vbPuYoec",
 
   // Aviso legal que aparece en fichas y pie de página
   aviso: "Productos de uso exclusivo en investigación. La información es educativa, proviene de fuentes científicas públicas y no reemplaza la valoración de un profesional de la salud. No incluye indicaciones de uso ni dosificación."

@@ -158,12 +158,12 @@ async function submitDist(e) {
   const d = Object.fromEntries(new FormData(f)); delete d.acepto;
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
   let saved = false;
-  if (S.sb) { const { error } = await S.sb.from('solicitudes_distribuidor').insert(d); saved = !error; }
+  if (S.sb) { try { const { error } = await S.sb.from('solicitudes_distribuidor').insert(d); saved = !error; if (error) console.error('Supabase:', error); } catch (x) { console.error(x); } }
   btn.disabled = false; btn.textContent = 'Enviar solicitud';
   const txt = `Hola, quiero ser distribuidor de ${C.marca}.\nNombre: ${d.nombre}\nEmpresa: ${d.empresa || '—'}\nCiudad: ${d.ciudad}\nCelular: ${d.telefono}\nCorreo: ${d.email}\nTipo: ${d.tipo}\nVolumen: ${d.volumen}${d.mensaje ? '\nMensaje: ' + d.mensaje : ''}`;
   const wl = waLink(txt);
   if (saved) { f.reset(); msg.classList.add('ok'); msg.innerHTML = `¡Gracias! Recibimos tu solicitud y te contactaremos pronto.${wl ? ` <a href="${esc(wl)}" target="_blank" rel="noopener">Avísanos también por WhatsApp</a>.` : ''}`; }
-  else if (wl) { msg.classList.add('ok'); msg.innerHTML = `Tu solicitud está lista. <a href="${esc(wl)}" target="_blank" rel="noopener">Envíala por WhatsApp aquí</a>.`; window.open(wl, '_blank', 'noopener'); }
+  else if (wl) { msg.classList.add('err'); msg.innerHTML = `No pudimos guardar tu solicitud en este momento. <a class="btn wa w" style="margin-top:10px" href="${esc(wl)}" target="_blank" rel="noopener">Enviarla por WhatsApp</a>`; }
   else { msg.classList.add('err'); msg.textContent = 'El formulario aún no está conectado. Escríbenos por el asistente Zyn.'; }
 }
 

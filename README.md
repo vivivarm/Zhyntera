@@ -43,3 +43,17 @@ whatsapp: "573001234567",
 - **Solicitudes de distribuidores**: `Table Editor > solicitudes_distribuidor`.
 
 Mientras Supabase no esté conectado, el sitio funciona igual: el formulario de distribuidores se envía por WhatsApp y la zona de distribuidores muestra "en configuración".
+
+## Testimonios (solo reales)
+
+Edita `data/testimonios.json`. Cada testimonio necesita la autorización de la persona (`"autorizado": true`):
+
+```json
+[
+  { "nombre": "Laura G.", "ciudad": "Medellín", "tipo": "Estética", "texto": "Su texto tal como lo escribió.", "autorizado": true }
+]
+```
+
+## Laboratorios de los COA
+
+En `assets/config.js`, lista `laboratorios`. Agrega solo los laboratorios de los que tengas certificados.

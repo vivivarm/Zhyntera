@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261203c">
+<link rel="stylesheet" href="assets/style.css?v=20261203e">
 </head>
 <body>
 <a class="skip" href="#catalogo">Saltar al catálogo</a>
@@ -51,7 +51,7 @@
       </div>
       <ul class="hstats">
         <li><b id="stN">11</b><span>productos con ficha</span></li>
-        <li><b>4</b><span>niveles de evidencia</span></li>
+        <li><b>99 %</b><span>pureza HPLC garantizada</span></li>
         <li><b>+1.100</b><span>municipios con envío</span></li>
       </ul>
     </div>
@@ -125,6 +125,41 @@
     <h2>Cómo leer el medidor de evidencia</h2>
     <p class="sub">Así sabes exactamente qué tan probado está cada producto en personas.</p>
     <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<!-- CALIDAD -->
+<section class="band" id="calidad">
+  <div class="wrap calgrid">
+    <div>
+      <span class="eyebrow">Calidad verificada</span>
+      <h2>Cada lote con su certificado de análisis (COA)</h2>
+      <p class="sub">Garantizamos pureza HPLC de 99 %. Compartimos el COA del mismo lote que estás comprando, emitido por laboratorios independientes reconocidos a nivel mundial, y puedes verificarlo directamente en la web de cada laboratorio.</p>
+      <div class="labs" id="labs"></div>
+      <ul class="coa-what">
+        <li><b>99 % HPLC</b><span>Pureza garantizada, medida por cromatografía</span></li>
+        <li><b>Polvo liofilizado</b><span>Llega sin reconstituir: ves la calidad y el color del polvo. Te acompañamos en la reconstitución</span></li>
+        <li><b>Verificable</b><span>El COA es del lote que compras y se verifica en la web del laboratorio</span></li>
+      </ul>
+    </div>
+    <form class="card form" id="coaForm" novalidate>
+      <div class="coa-badge"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <h3>Solicita el COA de tu lote</h3>
+      <p class="note">El número de lote está en la etiqueta o en la caja de tu protocolo.</p>
+      <label>Producto<select name="producto" id="coaProd"></select></label>
+      <label>Número de lote<input name="lote" required placeholder="Ej: ZP-2409-07"></label>
+      <button class="btn pri big w" type="submit">Solicitar COA por WhatsApp</button>
+      <p class="formmsg" id="coaMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="band soft" id="testimonios">
+  <div class="wrap">
+    <span class="eyebrow">Testimonios</span>
+    <h2>Lo que dicen quienes trabajan con nosotros</h2>
+    <div class="tgrid" id="tgrid"></div>
   </div>
 </section>
 
@@ -223,7 +258,7 @@
         <label>Volumen mensual estimado<select name="volumen"><option>Menos de 10 unidades</option><option>10 a 50 unidades</option><option>50 a 200 unidades</option><option>Más de 200 unidades</option></select></label>
       </div>
       <label>Cuéntanos de tu negocio<textarea name="mensaje" rows="3"></textarea></label>
-      <label class="check"><input type="checkbox" name="acepto" required> Acepto el tratamiento de mis datos para ser contactado por Zynthera.</label>
+      <label class="check"><input type="checkbox" name="acepto" required> <span>Autorizo el tratamiento de mis datos según la <a href="politicas.html#privacidad" target="_blank">política de privacidad</a>.</span></label>
       <button class="btn pri big w" type="submit">Enviar solicitud</button>
       <p class="formmsg" id="distMsg" role="status"></p>
     </form>
@@ -248,7 +283,7 @@
 <footer class="foot">
   <div class="wrap fgrid">
     <div><a class="brand" href="#inicio"><img src="img/logo-180.png" alt="" width="36" height="36"><span><b>ZYNTHERA</b><small>PERFORMANCE</small></span></a><p id="lema" class="mut-light"></p></div>
-    <div><h4>Explora</h4><a href="#catalogo">Catálogo</a><a href="#historia">Nosotros</a><a href="#envios">Envíos</a><a href="#distribuidores">Distribuidores</a></div>
+    <div><h4>Explora</h4><a href="#catalogo">Catálogo</a><a href="#calidad">Calidad y COA</a><a href="politicas.html">Políticas</a><a href="#historia">Nosotros</a><a href="#envios">Envíos</a><a href="#distribuidores">Distribuidores</a></div>
     <div id="fContact"><h4>Contacto</h4></div>
   </div>
   <div class="wrap legal" id="legal"></div>
@@ -265,10 +300,29 @@
 </aside>
 
 <!-- CHAT -->
-<button class="chatfab" id="chatfab" aria-label="Abrir asistente" aria-expanded="false">
-  <span class="pulse"></span>
-  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="#fff"/><circle cx="12" cy="10.5" r="1.2" fill="#fff"/><circle cx="15" cy="10.5" r="1.2" fill="#fff"/></svg>
-</button>
+<div class="zyn" id="zyn">
+  <div class="zbubble" id="zbubble" hidden><button class="zx" id="zbx" aria-label="Cerrar mensaje">✕</button><b>¡Hola! Soy Zyn</b>¿Te ayudo a armar tu protocolo o a resolver una duda?</div>
+  <button class="chatfab" id="chatfab" aria-label="Abrir asistente Zyn" aria-expanded="false">
+    <svg viewBox="0 0 120 120" width="92" height="92" aria-hidden="true">
+      <defs>
+        <radialGradient id="zb" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#c9b6ff"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#3d24b8"/></radialGradient>
+        <radialGradient id="zg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#c9a24a"/></radialGradient>
+      </defs>
+      <ellipse class="zshadow" cx="60" cy="112" rx="26" ry="5" fill="#2a1b52" opacity=".22"/>
+      <g class="zbody">
+        <g class="zorbit" fill="none" stroke="#d4b06a" stroke-width="2" opacity=".9"><ellipse cx="60" cy="58" rx="54" ry="18"/></g>
+        <circle class="zdot" cx="114" cy="58" r="5" fill="url(#zg)"/>
+        <circle cx="60" cy="58" r="40" fill="url(#zb)"/>
+        <ellipse cx="46" cy="38" rx="14" ry="8" fill="#fff" opacity=".35"/>
+        <g class="zeyes" fill="#fff"><ellipse cx="47" cy="58" rx="7" ry="9"/><ellipse cx="73" cy="58" rx="7" ry="9"/></g>
+        <g fill="#1f1536"><circle cx="49" cy="60" r="3.6"/><circle cx="75" cy="60" r="3.6"/></g>
+        <path d="M50 74 q10 8 20 0" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="70" r="4" fill="#ff9ec7" opacity=".55"/><circle cx="82" cy="70" r="4" fill="#ff9ec7" opacity=".55"/>
+        <g stroke="#d4b06a" stroke-width="2.4"><line x1="60" y1="18" x2="60" y2="8"/></g><circle cx="60" cy="6" r="4.5" fill="url(#zg)"/>
+      </g>
+    </svg>
+  </button>
+</div>
 <section class="chat" id="chat" aria-label="Asistente Zyn" hidden>
   <header><img src="img/logo-180.png" alt=""><div><b>Zyn · Asistente</b><small><i></i>En línea</small></div><button class="iconbtn" id="chatClose" aria-label="Cerrar chat">✕</button></header>
   <div class="cbody" id="cbody" aria-live="polite"></div>
@@ -277,8 +331,8 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/config.js?v=20261203c"></script>
-<script src="assets/vendor/supabase.js?v=20261203c" defer></script>
-<script src="assets/app.js?v=20261203c" defer></script>
+<script src="assets/config.js?v=20261203e"></script>
+<script src="assets/vendor/supabase.js?v=20261203e" defer></script>
+<script src="assets/app.js?v=20261203e" defer></script>
 </body>
 </html>

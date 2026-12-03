@@ -17,6 +17,9 @@ window.ZYN_CONFIG = {
   facebook: "",
   tiktok: "",
 
+  // Laboratorios que emiten los certificados de análisis (COA). Agrega los que correspondan.
+  laboratorios: ["Janoshik Analytical"],
+
   // Supabase (zona de distribuidores y formulario). Ver README.md
   supabaseUrl: "https://sgorojgubokvlundzfeo.supabase.co",
   supabaseAnonKey: "sb_publishable_I_zDFTHZbJEsUgMwgtMSog_vbPuYoec",

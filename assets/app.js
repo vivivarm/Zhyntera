@@ -122,7 +122,7 @@ function renderHero() {
     st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; v.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
     st.addEventListener('mouseleave', () => v.style.transform = '');
   }
-  const words = ['Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores', 'Medidor de evidencia en cada producto'];
+  const words = ['Pureza HPLC 99 % garantizada', 'COA del lote que compras, verificable en el laboratorio', 'Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores', 'Medidor de evidencia en cada producto'];
   $('#mtrack').innerHTML = [...words, ...words].map(w => `<span>${esc(w)}</span>`).join('');
   $('#legend').innerHTML = [4,3,2,1].map(n => `<div class="lg reveal"><span class="n">0${n}</span>${dots(n)}<h3>${esc(S.niveles[n][0])}</h3><p>${esc(S.niveles[n][1])}</p></div>`).join('');
 }
@@ -136,6 +136,8 @@ const FAQ = [
   ['¿Qué significa el medidor de evidencia?', 'Indica qué tan probado está cada producto en personas: desde evidencia limitada (estudios en animales o laboratorio) hasta aprobado (principio activo aprobado por una agencia sanitaria para una indicación específica).'],
   ['¿Me acompañan durante el proceso?', 'Sí. Nuestro personal está certificado en el uso de péptidos y te acompaña en todo el proceso, cada tratamiento y cada protocolo.'],
   ['¿Cómo me vuelvo distribuidor?', 'Llena la solicitud de distribuidor. Revisamos tu información y, si es aprobada, te damos acceso a la zona de distribuidores con precios especiales.'],
+  ['¿Puedo ver el certificado de análisis de mi producto?', 'Sí. Compartimos el certificado de análisis (COA) del mismo lote que compras, emitido por un laboratorio independiente, con la pureza y el número de lote. Puedes verificarlo en la web del laboratorio. Solicítalo en la sección Calidad.'],
+  ['¿Por qué los viales llegan en polvo y no listos?', 'Los péptidos se despachan liofilizados (en polvo), que es la forma estable y no requiere cadena de frío en el envío. Así ves la calidad y el color del polvo, y te acompañamos en el proceso de reconstitución.'],
   ['¿La información reemplaza una consulta?', 'No. Las fichas son educativas y se basan en fuentes científicas públicas. Siempre consulta a un profesional de la salud.']
 ];
 function renderFaq() {
@@ -148,6 +150,30 @@ function renderFaq() {
   [['Instagram', C.instagram], ['Facebook', C.facebook], ['TikTok', C.tiktok]].forEach(([n, u]) => { if (safeUrl(u)) h += `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`; });
   if (h === '<h4>Contacto</h4>') h += '<a href="#" data-chat="1">Escríbele a Zyn, nuestro asistente</a>';
   fc.innerHTML = h;
+}
+
+/* ---------------- Calidad / COA ---------------- */
+function renderCalidad() {
+  const labs = C.laboratorios && C.laboratorios.length ? C.laboratorios : ['Janoshik Analytical'];
+  $('#labs').innerHTML = labs.map(l => `<span>${esc(l)}</span>`).join('');
+  $('#coaProd').innerHTML = S.prods.map(p => `<option>${esc(p.nombre)}</option>`).join('');
+}
+function submitCoa(e) {
+  e.preventDefault();
+  const f = e.target, m = $('#coaMsg'), lote = f.lote.value.trim();
+  if (!lote) { f.lote.classList.add('invalid'); m.className = 'formmsg err'; m.textContent = 'Escribe el número de lote.'; return; }
+  f.lote.classList.remove('invalid');
+  const l = waLink(`Hola ${C.marca}, quiero el certificado de análisis (COA) de mi producto.\nProducto: ${f.producto.value}\nLote: ${lote}`);
+  m.className = 'formmsg ok';
+  m.innerHTML = l ? `<a class="btn wa w" href="${esc(l)}" target="_blank" rel="noopener">Abrir WhatsApp con tu solicitud</a>` : 'Escríbenos por el asistente Zyn con tu número de lote.';
+}
+
+/* ---------------- Testimonios (solo reales, desde data/testimonios.json) ---------------- */
+async function renderTestimonios() {
+  let t = [];
+  try { const r = await fetch('data/testimonios.json?v=' + Date.now()); t = (await r.json()).filter(x => x.autorizado); } catch (e) {}
+  const cta = `<div class="tcta"><div><h3>¿Ya trabajaste con nosotros?</h3><p class="note" style="margin-top:6px">Cuéntanos tu experiencia y, con tu autorización, la publicamos aquí.</p></div>${tel() ? `<a class="btn pri" href="${esc(waLink('Hola, quiero compartir mi experiencia con Zynthera'))}" target="_blank" rel="noopener">Compartir mi experiencia</a>` : ''}</div>`;
+  $('#tgrid').innerHTML = t.map(x => `<figure class="tcard"><q>${esc(x.texto)}</q><figcaption class="who"><span class="av">${esc((x.nombre || '?').charAt(0))}</span><span><b>${esc(x.nombre)}</b>${esc([x.tipo, x.ciudad].filter(Boolean).join(' · '))}</span></figcaption></figure>`).join('') + cta;
 }
 
 /* ---------------- Formulario distribuidores ---------------- */
@@ -333,12 +359,14 @@ document.addEventListener('input', e => {
   if (t.id === 'q') { S.q = t.value; renderGrid(); }
   else if (['cNom', 'cCiu', 'cDir', 'cNot'].includes(t.id)) { S.cli = { nom: $('#cNom').value, ciu: $('#cCiu').value, dir: $('#cDir').value, not: $('#cNot').value }; const w = $('#waLink'); if (w) w.href = waLink(pedidoTexto()); }
 });
-document.addEventListener('submit', e => { if (e.target.id === 'distForm') submitDist(e); else if (e.target.id === 'loginForm') login(e); });
+document.addEventListener('submit', e => { if (e.target.id === 'coaForm') return submitCoa(e); if (e.target.id === 'distForm') submitDist(e); else if (e.target.id === 'loginForm') login(e); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { openCart(false); closeSheet(); if (chat.open) toggleChat(false); }
   if (e.key === 'Enter' && e.target.id === 'cin' && e.target.value.trim()) { const v = e.target.value.trim(); e.target.value = ''; free(v); }
 });
-$('#chatfab').addEventListener('click', () => toggleChat());
+$('#chatfab').addEventListener('click', () => { $('#zbubble').hidden = true; toggleChat(); });
+$('#zbubble').addEventListener('click', e => { $('#zbubble').hidden = true; if (!e.target.closest('#zbx')) toggleChat(true); });
+setTimeout(() => { let seen = false; try { seen = sessionStorage.getItem('zyn-hi') === '1'; sessionStorage.setItem('zyn-hi', '1'); } catch (x) {} if (!seen && !chat.open) $('#zbubble').hidden = false; }, 3500);
 $('#chatClose').addEventListener('click', () => toggleChat(false));
 $('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); });
 $('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false); } });
@@ -351,11 +379,11 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203c', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261203e', { cache: 'no-cache' });
     const d = await r.json(); S.prods = d.productos; S.niveles = d.niveles;
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
   for (const k in S.cart) if (!byId(k)) delete S.cart[k];
-  renderHero(); renderAll(); renderFaq(); renderZona();
+  renderHero(); renderAll(); renderFaq(); renderZona(); renderCalidad(); renderTestimonios();
   $$('section h2, .pillars article, .carrier, #distForm, .mode').forEach(el => el.classList.add('reveal')); observe();
   if (C.supabaseUrl && C.supabaseAnonKey && window.supabase) {
     try {

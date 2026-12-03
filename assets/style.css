@@ -194,9 +194,9 @@ button{cursor:pointer}
 .steps li{display:flex;gap:14px;align-items:center;font-size:17px}
 .steps b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#2a1d05;font:800 17px Outfit}
 .carrier{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:20px;backdrop-filter:blur(10px)}
-.carrier-logo{background:#fff;border-radius:20px;min-height:130px;display:grid;place-items:center;padding:20px}
-.carrier-logo img{max-height:90px;width:auto}
-.carrier-logo .fallback{display:none;font:800 28px Outfit;color:#1F1536}
+.carrier-logo{background:#061019;border:1px solid rgba(255,255,255,.12);border-radius:20px;min-height:130px;display:grid;place-items:center;padding:18px 22px}
+.carrier-logo img{width:100%;max-width:380px;height:auto}
+.carrier-logo .fallback{display:none;font:800 28px Outfit;color:#fff}
 .carrier-logo.nologo .fallback{display:block}
 .carrier-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .carrier-stats div{background:rgba(255,255,255,.06);border-radius:16px;padding:12px}

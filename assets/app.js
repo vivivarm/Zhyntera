@@ -30,7 +30,7 @@ function addCtl(p) {
   if (!p.disponible) return `<button class="btn" disabled>Agotado</button>`;
   const c = S.cart[p.id] || 0;
   if (c) return `<div class="qty"><button data-act="dec" data-id="${esc(p.id)}" aria-label="Quitar uno">−</button><span>${c}</span><button data-act="inc" data-id="${esc(p.id)}" aria-label="Agregar uno">+</button></div>`;
-  return `<button class="btn pri" data-act="inc" data-id="${esc(p.id)}">Agregar</button>`;
+  return `<button class="btn pri" data-act="inc" data-id="${esc(p.id)}">Al protocolo</button>`;
 }
 const priceHtml = p => p.precio ? `<span class="price">${cop(p.precio)}</span>` : `<span class="price ask">Consultar precio</span>`;
 function card(p) {
@@ -79,9 +79,9 @@ function closeSheet() {
 const lines = () => Object.entries(S.cart).map(([id, c]) => ({ p: byId(id), c })).filter(l => l.p && l.c > 0);
 function pedidoTexto() {
   const ls = lines(), c = S.cli || {}, tot = ls.reduce((a, l) => a + l.c * (l.p.precio || 0), 0);
-  const out = [`Hola ${C.marca || 'Zynthera'}, quiero hacer este pedido:`, ''];
+  const out = [`Hola ${C.marca || 'Zynthera'}, quiero iniciar un protocolo personalizado con:`, ''];
   ls.forEach(l => out.push(`• ${l.c} x ${l.p.nombre} (${l.p.presentacion})${l.p.precio ? ' — ' + cop(l.p.precio * l.c) : ''}`));
-  out.push('', `Total estimado: ${cop(tot)}${ls.some(l => !l.p.precio) ? ' (+ productos por cotizar)' : ''}`);
+  out.push('', 'Cada vial con su agua bacteriostática, jeringas y toallitas con alcohol.', 'Quiero asesoría y acompañamiento para mi protocolo.', '', `Total estimado: ${cop(tot)}${ls.some(l => !l.p.precio) ? ' (+ productos por cotizar)' : ''}`);
   if (c.nom) out.push(`Nombre: ${c.nom}`); if (c.ciu) out.push(`Ciudad: ${c.ciu}`); if (c.dir) out.push(`Dirección: ${c.dir}`); if (c.not) out.push(`Notas: ${c.not}`);
   return out.join('\n');
 }
@@ -92,15 +92,15 @@ function renderCart() {
   $('#cartBody').innerHTML = ls.length ? `${ls.map(l => `<div class="line"><img src="${esc(l.p.img)}" alt=""><div><b>${esc(l.p.nombre)}</b><div class="note">${l.p.precio ? cop(l.p.precio) : 'Por cotizar'}</div></div>
     <div class="qty"><button data-act="dec" data-id="${esc(l.p.id)}" aria-label="Quitar uno">−</button><span>${l.c}</span><button data-act="inc" data-id="${esc(l.p.id)}" aria-label="Agregar uno">+</button></div></div>`).join('')}
     <div class="tot"><span>Total estimado</span><span>${cop(tot)}</span></div>
-    <p class="note">El envío con Inter Rapidísimo y la forma de pago se confirman por WhatsApp.</p>
+    <p class="note">Tu protocolo incluye por cada vial su agua bacteriostática, jeringas y toallitas con alcohol, en caja Zynthera, con asesoría y acompañamiento. El envío y la forma de pago se confirman por WhatsApp.</p>
     <label>Tu nombre<input id="cNom" value="${esc(c.nom || '')}" autocomplete="name"></label>
     <label>Ciudad<input id="cCiu" value="${esc(c.ciu || '')}" autocomplete="address-level2"></label>
     <label>Dirección de envío<input id="cDir" value="${esc(c.dir || '')}" autocomplete="street-address"></label>
     <label>Notas<textarea id="cNot">${esc(c.not || '')}</textarea></label>
-    ${wl ? `<a class="btn wa big w" id="waLink" href="${esc(wl)}" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>` : `<p class="note">El WhatsApp de la tienda aún no está configurado. Copia tu pedido y envíalo a nuestro asesor.</p>`}
-    <button class="btn w" data-act="copy">Copiar pedido</button>
-    <button class="btn w" data-act="vaciar" style="color:var(--bad)">Vaciar pedido</button>`
-    : `<div class="empty">Tu pedido está vacío.<br>Agrega productos desde el catálogo.</div>`;
+    ${wl ? `<a class="btn wa big w" id="waLink" href="${esc(wl)}" target="_blank" rel="noopener">Solicitar protocolo por WhatsApp</a>` : `<p class="note">El WhatsApp de la tienda aún no está configurado. Copia tu solicitud y envíala a nuestro asesor.</p>`}
+    <button class="btn w" data-act="copy">Copiar solicitud</button>
+    <button class="btn w" data-act="vaciar" style="color:var(--bad)">Vaciar protocolo</button>`
+    : `<div class="empty">Tu protocolo está vacío.<br>Elige productos desde el catálogo con el botón "Al protocolo".</div>`;
 }
 const openCart = o => { $('#drawer').classList.toggle('open', o); $('#shade').classList.toggle('on', o); document.body.style.overflow = o ? 'hidden' : ''; };
 function addToCart(id, d) {
@@ -108,12 +108,12 @@ function addToCart(id, d) {
   const v = (S.cart[id] || 0) + d;
   if (v <= 0) delete S.cart[id]; else S.cart[id] = v;
   saveCart(); renderGrid(); renderCart(); if (S.sheet) openSheet(S.sheet);
-  if (d > 0) toast(`${p.nombre} agregado a tu pedido`);
+  if (d > 0) toast(`${p.nombre} agregado a tu protocolo`);
 }
 
 /* ---------------- Hero ---------------- */
 function renderHero() {
-  const pick = ['bpc-157', 'ghk-cu', 'retatrutide', 'kit-ghk-cu', 'tirzepatide', 'nad'].map(byId).filter(Boolean);
+  const pick = ['bpc-157', 'ghk-cu', 'retatrutide', 'tesamorelin', 'tirzepatide', 'nad'].map(byId).filter(Boolean);
   const hs = [230, 280, 320, 270, 290, 230];
   $('#vials').innerHTML = pick.map((p, i) => `<button data-open="${esc(p.id)}" style="--h:${hs[i]}px;z-index:${[1,3,5,4,2,1][i]}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt=""></button>`).join('');
   $('#stN').textContent = S.prods.length;
@@ -122,14 +122,16 @@ function renderHero() {
     st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; v.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
     st.addEventListener('mouseleave', () => v.style.transform = '');
   }
-  const words = ['Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores', 'Medidor de evidencia en cada producto'];
+  const words = ['Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores', 'Medidor de evidencia en cada producto'];
   $('#mtrack').innerHTML = [...words, ...words].map(w => `<span>${esc(w)}</span>`).join('');
   $('#legend').innerHTML = [4,3,2,1].map(n => `<div class="lg reveal"><span class="n">0${n}</span>${dots(n)}<h3>${esc(S.niveles[n][0])}</h3><p>${esc(S.niveles[n][1])}</p></div>`).join('');
 }
 
 /* ---------------- FAQ y pie ---------------- */
 const FAQ = [
-  ['¿Cómo hago un pedido?', 'Agrega productos al pedido desde el catálogo y toca "Enviar pedido por WhatsApp". Un asesor confirma disponibilidad, valor final, envío y forma de pago.'],
+  ['¿Cómo funciona un protocolo?', 'Eliges los productos con el botón "Al protocolo" y nos envías la solicitud por WhatsApp. Un asesor revisa tu caso, diseña tu protocolo personalizado y te acompaña hasta alcanzar tus objetivos.'],
+  ['¿Qué incluye la caja del protocolo?', 'Cada vial de producto (polvo liofilizado) viene con su vial de agua bacteriostática, jeringas y toallitas con alcohol, en caja Zynthera.'],
+  ['¿Cuál es la diferencia con la compra al por mayor?', 'El protocolo es para clientes finales e incluye caja, accesorios y acompañamiento. La compra al por mayor es para distribuidores: solo los viales, con precios especiales en la zona de distribuidores.'],
   ['¿A dónde envían?', 'Despachamos a toda Colombia con Inter Rapidísimo, que tiene cobertura en más de 1.100 municipios. Te compartimos la guía para que rastrees tu envío.'],
   ['¿Qué significa el medidor de evidencia?', 'Indica qué tan probado está cada producto en personas: desde evidencia limitada (estudios en animales o laboratorio) hasta aprobado (principio activo aprobado por una agencia sanitaria para una indicación específica).'],
   ['¿Me acompañan durante el proceso?', 'Sí. Nuestro personal está certificado en el uso de péptidos y te acompaña en todo el proceso, cada tratamiento y cada protocolo.'],
@@ -203,7 +205,7 @@ function renderZona() {
       <td class="n" data-l="Kit x10:">${dp.precio_kit ? cop(dp.precio_kit) : '—'}</td>
       <td class="n"><div class="qty"><button data-act="ddec" data-id="${esc(p.id)}" aria-label="Quitar">−</button><span>${S.dcart[p.id] || 0}</span><button data-act="dinc" data-id="${esc(p.id)}" aria-label="Agregar">+</button></div></td></tr>`; }).join('') || '<tr><td colspan="5" class="note">Aún no hay precios cargados para tu cuenta.</td></tr>'}
     </tbody></table></div>
-    <div class="zfoot"><span class="price">Total: ${cop(tot)}</span>${ls.length ? (waLink('x') ? `<a class="btn wa big" href="${esc(waLink(dPedido(ls, tot)))}" target="_blank" rel="noopener">Enviar pedido mayorista</a>` : `<button class="btn big" data-act="dcopy">Copiar pedido</button>`) : ''}</div></div>`;
+    <div class="zfoot"><span class="price">Total: ${cop(tot)}</span>${ls.length ? (waLink('x') ? `<a class="btn wa big" href="${esc(waLink(dPedido(ls, tot)))}" target="_blank" rel="noopener">Enviar pedido al por mayor (solo viales)</a>` : `<button class="btn big" data-act="dcopy">Copiar pedido</button>`) : ''}</div></div>`;
 }
 const dPedido = (ls, tot) => [`Pedido de distribuidor — ${S.dist.nombre || ''} (${S.dist.empresa || ''}, ${S.dist.ciudad || ''})`, '', ...ls.map(p => `• ${S.dcart[p.id]} x ${p.nombre} — ${cop(S.dcart[p.id] * (Number(S.dprices[p.id].precio_unidad) || 0))}`), '', `Total: ${cop(tot)}`].join('\n');
 const lockSvg = '<svg width="38" height="38" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>';
@@ -240,7 +242,7 @@ function opts(list, input) {
 }
 const asesorOpt = (m = 'Hola, quiero hablar con un asesor de Zynthera') => ({ t: 'Hablar con un asesor', wa: 1, go: () => asesor(m) });
 const menuOpts = () => [
-  { t: 'Ver productos', go: productos }, { t: '¿Cómo pido?', go: comoPido }, { t: 'Envíos', go: envios },
+  { t: 'Ver productos', go: productos }, { t: 'Protocolos', go: comoPido }, { t: 'Envíos', go: envios },
   { t: 'Ser distribuidor', go: distribuidor }, { t: 'Acompañamiento', go: acompana }, asesorOpt()
 ];
 async function menu(text = '¿En qué más te ayudo?') { await say(text); opts(menuOpts(), true); }
@@ -262,18 +264,18 @@ async function porCat(c) {
 async function producto(id) {
   const p = byId(id); if (!p) return menu();
   await say(`<b>${esc(p.nombre)}</b> · ${esc(p.presentacion)}<br>${esc(p.que)}<br><br>Evidencia: <b>${esc(S.niveles[p.evidencia][0])}</b>. ${p.precio ? 'Precio: <b>' + cop(p.precio) + '</b>.' : 'El precio te lo confirma un asesor.'}`, 'bot', 650);
-  opts([{ t: 'Ver ficha completa', go: () => { openSheet(id); } }, { t: 'Agregar al pedido', go: async () => { addToCart(id, 1); await say(`Listo, agregué ${esc(p.nombre)} a tu pedido.`); opts([{ t: 'Ver mi pedido', go: () => openCart(true) }, { t: 'Seguir viendo', go: productos }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`)]); } }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`), { t: 'Menú', go: () => menu() }]);
+  opts([{ t: 'Ver ficha completa', go: () => { openSheet(id); } }, { t: 'Agregar al protocolo', go: async () => { addToCart(id, 1); await say(`Listo, agregué ${esc(p.nombre)} a tu protocolo.`); opts([{ t: 'Ver mi protocolo', go: () => openCart(true) }, { t: 'Seguir viendo', go: productos }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`)]); } }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`), { t: 'Menú', go: () => menu() }]);
 }
 async function comoPido() {
-  await say('Es muy fácil:<br>1. Agrega productos con el botón <b>Agregar</b>.<br>2. Abre tu pedido (arriba a la derecha).<br>3. Toca <b>Enviar pedido por WhatsApp</b>.<br>Un asesor te confirma disponibilidad, valor, envío y forma de pago.');
-  opts([{ t: 'Ver mi pedido', go: () => openCart(true) }, { t: 'Ver productos', go: productos }, { t: 'Menú', go: () => menu() }]);
+  await say('Nuestros <b>protocolos</b> son personalizados: incluyen cada vial con su agua bacteriostática, jeringas y toallitas con alcohol en caja Zynthera, más asesoría y acompañamiento hasta alcanzar tus objetivos.<br><br>Para pedirlo:<br>1. Elige productos con <b>Al protocolo</b>.<br>2. Abre tu protocolo (arriba a la derecha).<br>3. Toca <b>Solicitar protocolo por WhatsApp</b>.');
+  opts([{ t: 'Ver mi protocolo', go: () => openCart(true) }, { t: 'Ver productos', go: productos }, asesorOpt('Hola, quiero asesoría para iniciar un protocolo'), { t: 'Menú', go: () => menu() }]);
 }
 async function envios() {
   await say('Enviamos a toda Colombia con <b>Inter Rapidísimo</b>, que llega a más de 1.100 municipios. Cuando despachamos te compartimos la guía para que rastrees tu pedido.');
   opts([{ t: '¿Cuánto cuesta el envío?', go: async () => { await say('El valor depende de tu ciudad y del tamaño del pedido. Un asesor te lo confirma con tu pedido.'); opts([asesorOpt('Hola, quiero saber el valor del envío a mi ciudad'), { t: 'Menú', go: () => menu() }]); } }, { t: 'Menú', go: () => menu() }]);
 }
 async function distribuidor() {
-  await say('¡Qué bien! Nuestro programa es para estéticas, centros de bienestar y emprendedores. Tendrás precios especiales en tu zona privada, material de marca y capacitación.');
+  await say('¡Qué bien! La compra <b>al por mayor</b> es para estéticas, centros de bienestar y emprendedores: solo los viales, con precios especiales en tu zona privada, material de marca y capacitación.');
   opts([{ t: 'Llenar solicitud', go: () => { toggleChat(false); location.hash = '#distribuidores'; } }, { t: 'Ya soy distribuidor', go: () => { toggleChat(false); location.hash = '#zona'; } }, asesorOpt('Hola, quiero ser distribuidor de Zynthera'), { t: 'Menú', go: () => menu() }]);
 }
 async function acompana() {
@@ -305,6 +307,7 @@ function toggleChat(o) {
 document.addEventListener('click', async e => {
   const co = e.target.closest('[data-co]');
   if (co) { const o = chat.opts[+co.dataset.co]; await say(esc(o.t), 'me'); o.go(); return; }
+  const gb = e.target.closest('[data-g]'); if (gb) { const g = $('#gallery'); g.scrollBy({ left: +gb.dataset.g * g.clientWidth * 0.8, behavior: 'smooth' }); return; }
   if (e.target.id === 'sheet') return closeSheet();
   if (e.target.closest('[data-chat]')) { e.preventDefault(); return toggleChat(true); }
   const b = e.target.closest('[data-act],[data-cat],[data-ev],[data-open]'); if (!b) return;
@@ -348,21 +351,23 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203b', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261203c', { cache: 'no-cache' });
     const d = await r.json(); S.prods = d.productos; S.niveles = d.niveles;
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
   for (const k in S.cart) if (!byId(k)) delete S.cart[k];
+  renderHero(); renderAll(); renderFaq(); renderZona();
+  $$('section h2, .pillars article, .carrier, #distForm, .mode').forEach(el => el.classList.add('reveal')); observe();
   if (C.supabaseUrl && C.supabaseAnonKey && window.supabase) {
     try {
       S.sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
-      const { data: pub } = await S.sb.from('productos_publicos').select('id,precio,precio_kit,disponible');
-      (pub || []).forEach(r => { const p = byId(r.id); if (p) { p.precio = Number(r.precio) || 0; p.precioKit = Number(r.precio_kit) || 0; p.disponible = r.disponible !== false; } });
-      const { data: { session } } = await S.sb.auth.getSession(); S.session = session;
+      renderZona();
       S.sb.auth.onAuthStateChange((_ev, sess) => { S.session = sess; S.dcart = {}; loadDist(); });
-    } catch (e) { S.sb = null; }
+      const timeout = new Promise(r => setTimeout(() => r({ data: null }), 8000));
+      const { data: pub } = await Promise.race([S.sb.from('productos_publicos').select('id,precio,precio_kit,disponible'), timeout]);
+      (pub || []).forEach(r => { const p = byId(r.id); if (p) { p.precio = Number(r.precio) || 0; p.precioKit = Number(r.precio_kit) || 0; p.disponible = r.disponible !== false; } });
+      if (pub) renderAll();
+    } catch (e) { console.error(e); }
   }
-  renderHero(); renderAll(); renderFaq(); loadDist(); observe();
-  $$('section h2, .pillars article, .carrier, #distForm').forEach(el => { el.classList.add('reveal'); }); observe();
   if (location.hash.startsWith('#p-')) openSheet(location.hash.slice(3));
 }
 init();

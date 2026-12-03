@@ -127,6 +127,19 @@ button{cursor:pointer}
 .mtrack span::before{content:"✦";color:var(--gold);margin-right:44px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* modalidades */
+.modes{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:28px}
+.mode{background:var(--solid);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.mode.feat{background:linear-gradient(160deg,var(--solid),color-mix(in srgb,var(--iris) 8%,var(--solid)));border-color:color-mix(in srgb,var(--iris) 35%,transparent);box-shadow:var(--shadow)}
+.mode h3{font-size:clamp(24px,3vw,32px)}.mode p{color:var(--mut)}
+.mtag{align-self:flex-start;font:700 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--iris);padding:5px 12px;border-radius:99px}
+.mtag.gold{background:var(--gold);color:#2a1d05}
+.incl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.incl li{display:flex;gap:10px;align-items:flex-start}
+.incl li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3 6.8 11 12 5.5' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.mode img{width:100%;height:220px;object-fit:cover;border-radius:18px}
+.mode .btn{margin-top:auto}.mbtns{display:grid;gap:10px;margin-top:auto}
+@media(max-width:860px){.modes{grid-template-columns:minmax(0,1fr)}}
 /* catálogo */
 .shead2{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .search{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:16px;background:var(--solid);border:1px solid var(--line);flex:0 1 380px;color:var(--mut)}
@@ -185,6 +198,12 @@ button{cursor:pointer}
 @media(max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.story-art figcaption{right:12px}}
 @media(max-width:640px){.pillars{grid-template-columns:minmax(0,1fr)}}
 
+/* galería producto real */
+.gnav{display:flex;gap:8px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 2px 8px;scrollbar-width:thin}
+.gallery figure{flex:0 0 auto;margin:0;scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);height:clamp(300px,42vw,460px);min-width:0}
+.gallery img{height:100%;width:auto;display:block;object-fit:cover}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;background:rgba(18,12,34,.7);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;backdrop-filter:blur(6px)}
 /* envíos */
 .ship{background:radial-gradient(60% 80% at 85% 20%,rgba(157,123,255,.35),transparent 60%),linear-gradient(160deg,#2a1b52,#160f2c);color:#fff}
 .shipgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:center}

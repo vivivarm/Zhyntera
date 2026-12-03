@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261203b">
+<link rel="stylesheet" href="assets/style.css?v=20261203c">
 </head>
 <body>
 <a class="skip" href="#catalogo">Saltar al catálogo</a>
@@ -23,12 +23,14 @@
     <a class="brand" href="#inicio"><img src="img/logo-180.png" alt="" width="36" height="36"><span><b>ZYNTHERA</b><small>PERFORMANCE</small></span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#catalogo">Catálogo</a>
+      <a href="#modalidades">Cómo comprar</a>
       <a href="#historia">Nosotros</a>
+      <a href="#real">Producto real</a>
       <a href="#envios">Envíos</a>
       <a href="#distribuidores">Distribuidores</a>
       <a href="#zona" class="nav-zona">Zona distribuidores</a>
     </nav>
-    <button class="cartbtn" data-act="cart" aria-label="Ver pedido"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="18" cy="20" r="1.6" fill="currentColor"/></svg><span id="cc">0</span></button>
+    <button class="cartbtn" data-act="cart" aria-label="Ver mi protocolo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="18" cy="20" r="1.6" fill="currentColor"/></svg><span id="cc">0</span></button>
     <button class="menu" id="menu" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -45,7 +47,7 @@
       <p class="lead">Cada producto Zynthera trae su ficha: qué es, qué se ha investigado, qué tan sólida es la evidencia y de dónde sale la información. Y te acompañamos en todo el proceso.</p>
       <div class="hcta">
         <a class="btn pri big" href="#catalogo">Explorar catálogo</a>
-        <a class="btn ghost big" href="#distribuidores">Quiero ser distribuidor</a>
+        <a class="btn ghost big" href="#modalidades">Protocolo o al por mayor</a>
       </div>
       <ul class="hstats">
         <li><b id="stN">11</b><span>productos con ficha</span></li>
@@ -65,11 +67,47 @@
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
 
+<!-- DOS FORMAS DE COMPRAR -->
+<section class="band" id="modalidades">
+  <div class="wrap">
+    <span class="eyebrow">Cómo comprar</span>
+    <h2>Dos formas de trabajar con Zynthera</h2>
+    <div class="modes">
+      <article class="mode feat">
+        <div class="mtag">Para ti</div>
+        <h3>Protocolo personalizado</h3>
+        <p>Diseñamos tu protocolo con asesoría y te acompañamos en todo el proceso hasta alcanzar tus objetivos.</p>
+        <ul class="incl">
+          <li>Vial del producto (polvo liofilizado)</li>
+          <li>Su vial de agua bacteriostática</li>
+          <li>Jeringas y toallitas con alcohol</li>
+          <li>Caja Zynthera para tu protocolo</li>
+          <li>Asesoría y acompañamiento completo</li>
+        </ul>
+        <img src="img/real/kit-caja.webp" alt="Caja de protocolo Zynthera con viales, jeringas y toallitas" loading="lazy" width="1100" height="825">
+        <a class="btn pri big w" href="#catalogo">Arma tu protocolo</a>
+      </article>
+      <article class="mode">
+        <div class="mtag gold">Para distribuidores</div>
+        <h3>Compra al por mayor</h3>
+        <p>Para estéticas, centros y distribuidores: solo los viales, con precios especiales en tu zona privada.</p>
+        <ul class="incl">
+          <li>Viales del producto por volumen</li>
+          <li>Precios de distribuidor</li>
+          <li>Material de marca y capacitación</li>
+          <li>Despacho nacional con guía</li>
+        </ul>
+        <div class="mbtns"><a class="btn ghost big w" href="#distribuidores">Quiero ser distribuidor</a><a class="btn big w" href="#zona">Ya soy distribuidor</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- CATÁLOGO -->
 <section class="band" id="catalogo">
   <div class="wrap">
     <div class="shead2">
-      <div><span class="eyebrow">Catálogo</span><h2>Encuentra tu producto</h2></div>
+      <div><span class="eyebrow">Catálogo</span><h2>Elige los productos de tu protocolo</h2></div>
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Busca: piel, metabolismo, GHK-Cu…" aria-label="Buscar producto"></label>
     </div>
     <div class="filters">
@@ -106,6 +144,23 @@
         <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0v5a3 3 0 0 1-3 3h-1v-7h4M4 12v5a3 3 0 0 0 3 3h1v-7H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Acompañamiento total</h3><p>Te acompañamos en todo el proceso, cada tratamiento y cada protocolo.</p></article>
         <article><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h8M8 15h8M8 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Información con fuentes</h3><p>Cada ficha cita estudios y estado regulatorio, sin promesas exageradas.</p></article>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTO REAL -->
+<section class="band soft" id="real">
+  <div class="wrap">
+    <div class="shead2"><div><span class="eyebrow">Producto real</span><h2>Así llega tu pedido</h2><p class="sub">Fotos reales de nuestros viales y del kit que despachamos.</p></div>
+      <div class="gnav"><button class="iconbtn" data-g="-1" aria-label="Foto anterior">‹</button><button class="iconbtn" data-g="1" aria-label="Foto siguiente">›</button></div></div>
+    <div class="gallery" id="gallery">
+      <figure><img src="img/real/estudio.webp" alt="Vial de Retatrutide y agua bacteriostática Zynthera" loading="lazy" width="820" height="1100"><figcaption>Presentación Zynthera</figcaption></figure>
+      <figure><img src="img/real/kit-caja.webp" alt="Kit Zynthera con viales, jeringas y estuche" loading="lazy" width="1100" height="825"><figcaption>Kit completo</figcaption></figure>
+      <figure><img src="img/real/caja-abierta.webp" alt="Caja de envío Zynthera abierta" loading="lazy" width="1100" height="825"><figcaption>Así se empaca</figcaption></figure>
+      <figure><img src="img/real/bpc-157.webp" alt="Viales BPC 157 y agua bacteriostática" loading="lazy" width="825" height="1100"><figcaption>BPC 157</figcaption></figure>
+      <figure><img src="img/real/tirzepatide.webp" alt="Vial de Tirzepatide 60 mg y agua bacteriostática" loading="lazy" width="825" height="1100"><figcaption>Tirzepatide</figcaption></figure>
+      <figure><img src="img/real/bandejas.webp" alt="Bandejas con viales Zynthera" loading="lazy" width="825" height="1100"><figcaption>Inventario en bandejas</figcaption></figure>
+      <figure><img src="img/real/aod-9604.webp" alt="Viales AOD-9604 en bandeja" loading="lazy" width="825" height="1100"><figcaption>Lotes sellados</figcaption></figure>
     </div>
   </div>
 </section>
@@ -205,7 +260,7 @@
 <!-- CARRITO -->
 <div class="shade" id="shade" data-act="close"></div>
 <aside class="drawer" id="drawer" aria-label="Tu pedido">
-  <div class="dh"><h3>Tu pedido</h3><button class="iconbtn" data-act="close" aria-label="Cerrar">✕</button></div>
+  <div class="dh"><h3>Tu protocolo</h3><button class="iconbtn" data-act="close" aria-label="Cerrar">✕</button></div>
   <div class="db" id="cartBody"></div>
 </aside>
 
@@ -222,8 +277,8 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/config.js?v=20261203b"></script>
-<script src="assets/vendor/supabase.js?v=20261203b" defer></script>
-<script src="assets/app.js?v=20261203b" defer></script>
+<script src="assets/config.js?v=20261203c"></script>
+<script src="assets/vendor/supabase.js?v=20261203c" defer></script>
+<script src="assets/app.js?v=20261203c" defer></script>
 </body>
 </html>

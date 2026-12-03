@@ -71,3 +71,10 @@ alter table solicitudes_distribuidor enable row level security;
 drop policy if exists "cualquiera envia solicitud" on solicitudes_distribuidor;
 create policy "cualquiera envia solicitud" on solicitudes_distribuidor
   for insert to anon, authenticated with check (true);
+
+-- 5) Permisos para que la página pueda usar las tablas (Data API)
+grant usage on schema public to anon, authenticated;
+grant select on productos_publicos to anon, authenticated;
+grant select on distribuidores to authenticated;
+grant select on precios_distribuidor to authenticated;
+grant insert on solicitudes_distribuidor to anon, authenticated;

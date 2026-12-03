@@ -122,7 +122,7 @@ function renderHero() {
     st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; v.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
     st.addEventListener('mouseleave', () => v.style.transform = '');
   }
-  const words = ['Pureza HPLC 99 % garantizada', 'COA del lote que compras, verificable en el laboratorio', 'Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores', 'Medidor de evidencia en cada producto'];
+  const words = ['Protocolos 100 % personalizados', 'Pureza HPLC 99 % garantizada', 'COA del lote que compras, verificable en el laboratorio', 'Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores', 'Medidor de evidencia en cada producto'];
   $('#mtrack').innerHTML = [...words, ...words].map(w => `<span>${esc(w)}</span>`).join('');
   $('#legend').innerHTML = [4,3,2,1].map(n => `<div class="lg reveal"><span class="n">0${n}</span>${dots(n)}<h3>${esc(S.niveles[n][0])}</h3><p>${esc(S.niveles[n][1])}</p></div>`).join('');
 }
@@ -135,6 +135,7 @@ const FAQ = [
   ['¿A dónde envían?', 'Despachamos a toda Colombia con Inter Rapidísimo, que tiene cobertura en más de 1.100 municipios. Te compartimos la guía para que rastrees tu envío.'],
   ['¿Qué significa el medidor de evidencia?', 'Indica qué tan probado está cada producto en personas: desde evidencia limitada (estudios en animales o laboratorio) hasta aprobado (principio activo aprobado por una agencia sanitaria para una indicación específica).'],
   ['¿Me acompañan durante el proceso?', 'Sí. Nuestro personal está certificado en el uso de péptidos y te acompaña en todo el proceso, cada tratamiento y cada protocolo.'],
+  ['¿Por qué no publican dosis?', 'Porque no existen dosis estándar: cada cuerpo es distinto. Cada protocolo se personaliza a partir de un análisis inicial de tu caso y del concepto profesional de nuestro equipo.'],
   ['¿Cómo me vuelvo distribuidor?', 'Llena la solicitud de distribuidor. Revisamos tu información y, si es aprobada, te damos acceso a la zona de distribuidores con precios especiales.'],
   ['¿Puedo ver el certificado de análisis de mi producto?', 'Sí. Compartimos el certificado de análisis (COA) del mismo lote que compras, emitido por un laboratorio independiente, con la pureza y el número de lote. Puedes verificarlo en la web del laboratorio. Solicítalo en la sección Calidad.'],
   ['¿Por qué los viales llegan en polvo y no listos?', 'Los péptidos se despachan liofilizados (en polvo), que es la forma estable y no requiere cadena de frío en el envío. Así ves la calidad y el color del polvo, y te acompañamos en el proceso de reconstitución.'],
@@ -305,7 +306,7 @@ async function distribuidor() {
   opts([{ t: 'Llenar solicitud', go: () => { toggleChat(false); location.hash = '#distribuidores'; } }, { t: 'Ya soy distribuidor', go: () => { toggleChat(false); location.hash = '#zona'; } }, asesorOpt('Hola, quiero ser distribuidor de Zynthera'), { t: 'Menú', go: () => menu() }]);
 }
 async function acompana() {
-  await say('Nuestro personal está certificado en el uso de péptidos y te acompaña en todo el proceso, cada tratamiento y cada protocolo. Escríbenos y un asesor te orienta según tu caso.');
+  await say('Nuestro personal está certificado en el uso de péptidos. No trabajamos con dosis estándar: cada protocolo se personaliza a partir de un análisis inicial de tu caso, y te acompañamos en todo el proceso hasta alcanzar tus objetivos.');
   opts([asesorOpt('Hola, quiero acompañamiento con mi proceso'), { t: 'Menú', go: () => menu() }]);
 }
 async function asesor(m) {
@@ -379,7 +380,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203e', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261203f', { cache: 'no-cache' });
     const d = await r.json(); S.prods = d.productos; S.niveles = d.niveles;
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
   for (const k in S.cart) if (!byId(k)) delete S.cart[k];

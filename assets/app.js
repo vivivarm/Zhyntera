@@ -348,7 +348,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261203b', { cache: 'no-cache' });
     const d = await r.json(); S.prods = d.productos; S.niveles = d.niveles;
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
   for (const k in S.cart) if (!byId(k)) delete S.cart[k];

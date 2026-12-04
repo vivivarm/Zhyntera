@@ -69,13 +69,13 @@ function renderAll() { renderFilters(); renderGrid(); renderCart(); }
 function openSheet(id) {
   const p = byId(id); if (!p) return; id = p.id; const g = grp(p.padre);
   $('#sbox').innerHTML = `<div class="shero"><button class="iconbtn sclose" data-act="closesheet" aria-label="Cerrar ficha">✕</button>
-    <img src="${esc(p.img)}" alt="${esc(p.nombre)}">
+    <div class="simgs"><img id="simg" src="${esc(p.img)}" alt="${esc(p.nombre)}">${(p.galeria || []).length ? `<div class="sthumbs">${p.galeria.map((gi, k) => `<button data-act="simg" data-src="${esc(gi.img)}" aria-pressed="${k === 0}"><img src="${esc(gi.img)}" alt=""><span>${esc(gi.txt)}</span></button>`).join('')}</div>` : ''}</div>
     <div><span class="tag" style="position:static">${esc(p.categoria)}</span><h2 style="margin-top:12px">${esc(g.nombre)}</h2>
     <p class="pres" style="margin:8px 0 12px">${esc(g.items.length > 1 ? p.dosis + ' · ' + g.presentacion : g.presentacion)}</p>${doseChips(g, p).replace(/data-var/g, 'data-svar')}${evTag(p.evidencia)}
     <div class="prow" style="margin:16px 0 14px">${priceHtml(p)}${p.precioKit ? `<span class="kit" style="color:#5E5478">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
     <div style="display:grid">${addCtl(p)}</div></div></div>
     <div class="sbody">
-      <div class="sec"><h3>QUÉ ES</h3><p>${esc(p.que)}</p></div>
+      <div class="sec"><h3>QUÉ ES</h3><p>${esc(p.que)}</p>${p.nota ? `<p class="note" style="font-size:15px">${esc(p.nota)}</p>` : ''}</div>
       ${(p.objetivos || []).length ? `<div class="sec"><h3>OBJETIVOS EN ESTUDIO</h3><div class="otags">${p.objetivos.map(o => `<span>${esc(objName(o))}</span>`).join('')}</div></div>` : ''}
       ${(p.estudiado || []).length ? `<div class="sec"><h3>QUÉ SE HA ESTUDIADO</h3><ul class="goals">${(p.estudiado || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
       ${p.dato ? `<div class="fact"><b class="grad">${esc(p.dato.valor)}</b>${esc(p.dato.texto)}</div>` : ''}
@@ -390,6 +390,7 @@ document.addEventListener('click', async e => {
   else if (a === 'cart') { closeSheet(); openCart(true); }
   else if (a === 'close') openCart(false);
   else if (a === 'closesheet') closeSheet();
+  else if (a === 'simg') { $('#simg').src = b.dataset.src; $$('.sthumbs button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
   else if (a === 'vaciar') { S.cart = {}; saveCart(); renderAll(); }
   else if (a === 'copy') { try { await navigator.clipboard.writeText(pedidoTexto()); toast('Pedido copiado'); } catch (x) { toast('No se pudo copiar'); } }
   else if (a === 'dinc') { S.dcart[id] = (S.dcart[id] || 0) + 1; renderZona(); }
@@ -424,7 +425,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203l', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261203m', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

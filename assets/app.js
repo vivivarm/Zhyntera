@@ -72,7 +72,7 @@ function openSheet(id) {
     <div class="simgs"><img id="simg" src="${esc(p.img)}" alt="${esc(p.nombre)}">${(p.galeria || []).length ? `<div class="sthumbs">${p.galeria.map((gi, k) => `<button data-act="simg" data-src="${esc(gi.img)}" aria-pressed="${k === 0}"><img src="${esc(gi.img)}" alt=""><span>${esc(gi.txt)}</span></button>`).join('')}</div>` : ''}</div>
     <div><span class="tag" style="position:static">${esc(p.categoria)}</span><h2 style="margin-top:12px">${esc(g.nombre)}</h2>
     <p class="pres" style="margin:8px 0 12px">${esc(g.items.length > 1 ? p.dosis + ' · ' + g.presentacion : g.presentacion)}</p>${doseChips(g, p).replace(/data-var/g, 'data-svar')}${evTag(p.evidencia)}
-    <div class="prow" style="margin:16px 0 14px">${priceHtml(p)}${p.precioKit ? `<span class="kit" style="color:#5E5478">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
+    <div class="prow" style="margin:16px 0 14px">${priceHtml(p)}${p.precioKit ? `<span class="kit" style="color:#55665D">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
     <div style="display:grid">${addCtl(p)}</div></div></div>
     <div class="sbody">
       <div class="sec"><h3>QUÉ ES</h3><p>${esc(p.que)}</p>${p.nota ? `<p class="note" style="font-size:15px">${esc(p.nota)}</p>` : ''}</div>
@@ -425,7 +425,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203m', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261203n', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

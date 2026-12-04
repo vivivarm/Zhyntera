@@ -7,7 +7,7 @@ window.ZYN_CONFIG = {
   anioFundacion: 2024,
 
   // WhatsApp de atención (con indicativo de país, solo números). Ej: "573001234567"
-  whatsapp: "573194700861",
+  whatsapp: "573203441655",
 
   // Correo de contacto (opcional)
   correo: "",

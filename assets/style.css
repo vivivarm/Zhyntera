@@ -468,3 +468,7 @@ html[data-theme=dark] .aurora{opacity:.22}
 .avail{margin:10px 0 4px}.avail>span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .avail .doses{margin:0}.dose.static{display:inline-flex;align-items:center;background:rgba(15,90,67,.35);border-color:rgba(127,211,176,.35);color:#DDF2E8;cursor:default}
 .chatfab .zmark{box-sizing:border-box}
+/* Zyn en escala azul */
+.chatfab .zmark{border-color:#5AA9FF!important;box-shadow:0 14px 30px rgba(3,12,30,.55),0 0 0 4px rgba(90,169,255,.14)}
+.chatfab .zring{border-color:rgba(90,169,255,.6)}
+.chatfab .zlabel{background:#0A1F3D;color:#D6E9FF}

@@ -465,3 +465,6 @@ html[data-theme=dark] .aurora{opacity:.22}
 @keyframes zbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes zshad{0%,100%{transform:scaleX(1);opacity:.6}50%{transform:scaleX(.65);opacity:.25}}
 @media (prefers-reduced-motion:reduce){.chatfab,.zyn::after{animation:none}}
+.avail{margin:10px 0 4px}.avail>span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.avail .doses{margin:0}.dose.static{display:inline-flex;align-items:center;background:rgba(15,90,67,.35);border-color:rgba(127,211,176,.35);color:#DDF2E8;cursor:default}
+.chatfab .zmark{box-sizing:border-box}

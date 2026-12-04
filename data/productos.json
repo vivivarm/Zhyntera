@@ -402,7 +402,8 @@
      "titulo": "Sinergia mitocondrial: MOTS-c + SS-31",
      "url": "guias/guia-sinergia-motsc-ss31.pdf"
     }
-   ]
+   ],
+   "mg": "Consultar mg"
   },
   {
    "id": "mots-c",
@@ -441,7 +442,8 @@
      "titulo": "Sinergia mitocondrial: MOTS-c + SS-31",
      "url": "guias/guia-sinergia-motsc-ss31.pdf"
     }
-   ]
+   ],
+   "mg": "Consultar mg"
   },
   {
    "id": "nad",
@@ -736,7 +738,8 @@
    ],
    "disponible": true,
    "precioKit": 0,
-   "guias": []
+   "guias": [],
+   "mg": "Consultar mg"
   },
   {
    "id": "glow",
@@ -782,7 +785,8 @@
      "titulo": "Guía clínica de Glow",
      "url": "guias/guia-glow.pdf"
     }
-   ]
+   ],
+   "mg": "Consultar mg"
   },
   {
    "id": "klow",
@@ -829,7 +833,8 @@
      "titulo": "Guía clínica de Glow",
      "url": "guias/guia-glow.pdf"
     }
-   ]
+   ],
+   "mg": "Consultar mg"
   },
   {
    "id": "kit-ghk-cu",
@@ -866,7 +871,8 @@
      "titulo": "Guía clínica de GHK-Cu",
      "url": "guias/guia-ghk-cu.pdf"
     }
-   ]
+   ],
+   "mg": "Sérum 30 ml + crema 30 g"
   },
   {
    "id": "semax",
@@ -976,7 +982,8 @@
    ],
    "disponible": true,
    "precioKit": 0,
-   "guias": []
+   "guias": [],
+   "mg": "Consultar mg"
   },
   {
    "id": "kisspeptin",
@@ -1013,7 +1020,8 @@
      "titulo": "Guía clínica de Kisspeptina",
      "url": "guias/guia-kisspeptin.pdf"
     }
-   ]
+   ],
+   "mg": "Consultar mg"
   },
   {
    "id": "pt-141",

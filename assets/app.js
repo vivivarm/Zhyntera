@@ -39,7 +39,8 @@ function addCtl(p) {
   return `<button class="btn pri" data-act="inc" data-id="${esc(p.id)}">${p.accesorio ? 'Agregar' : 'Al protocolo'}</button>`;
 }
 const priceHtml = p => p.precio ? `<span class="price">${cop(p.precio)}</span>` : `<span class="price ask">Consultar precio</span>`;
-const doseChips = (g, it) => g.items.length > 1 ? `<div class="doses" role="group" aria-label="Presentación">${g.items.map(x => `<button class="dose" data-var="${esc(x.id)}" data-grp="${esc(g.id)}" aria-pressed="${x.id === it.id}">${esc(x.dosis)}</button>`).join('')}</div>` : '';
+const mgOf = g => { if (g.mg) return g.mg; const pr = g.presentacion || ''; const m = pr.match(/\d+(?:[.,]\d+)?\s?mg\b(?:\s*\([^)]*\))?/i) || pr.match(/\d+(?:[.,]\d+)?\s?ml\b/i); return m ? m[0] : ''; };
+const doseChips = (g, it) => g.accesorio ? '' : `<div class="avail"><span>${g.items.length > 1 ? 'Presentaciones disponibles' : 'Presentación disponible'}</span><div class="doses" role="group" aria-label="Presentaciones disponibles">${g.items.length > 1 ? g.items.map(x => `<button class="dose" data-var="${esc(x.id)}" data-grp="${esc(g.id)}" aria-pressed="${x.id === it.id}">${esc(x.dosis)}</button>`).join('') : `<span class="dose static">${esc(mgOf(g) || 'Consultar mg')}</span>`}</div></div>`;
 function card(g) {
   const p = curItem(g);
   return `<article class="pc reveal"><button class="pic" data-open="${esc(p.id)}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt="${esc(p.nombre)} — foto del vial" loading="lazy"><span class="stock ${p.disponible ? '' : 'out'}">${p.disponible ? 'Disponible' : 'Agotado'}</span></button>
@@ -425,7 +426,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261204a', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261204b', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

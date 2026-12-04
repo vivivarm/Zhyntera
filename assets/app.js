@@ -13,57 +13,75 @@ const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
 let toastT;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); };
 
-const S = { prods: [], niveles: {}, cat: 'Todas', ev: 0, q: '', cart: {}, sb: null, session: null, dist: null, dprices: {}, dcart: {} };
+const S = { prods: [], grupos: [], secciones: [], objetivos: [], obj: '', sel: {}, niveles: {}, cat: 'Todas', ev: 0, q: '', cart: {}, sb: null, session: null, dist: null, dprices: {}, dcart: {} };
 try { S.cart = JSON.parse(localStorage.getItem('zyn-cart') || '{}') || {}; } catch (e) { S.cart = {}; }
 const saveCart = () => { try { localStorage.setItem('zyn-cart', JSON.stringify(S.cart)); } catch (e) {} };
-const byId = id => S.prods.find(p => p.id === id);
+const byId = id => S.prods.find(p => p.id === id) || (S.grupos.find(g => g.id === id) || {}).items?.[0];
+const grp = id => S.grupos.find(g => g.id === id);
+const curItem = g => g.items.find(i => i.id === S.sel[g.id]) || g.items[0];
+const objName = k => (S.objetivos.find(o => o[0] === k) || [k, k])[1];
+const SECIC = { flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>', bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>', dna: '<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12M8 7h8M8 17h8"/>', brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>', tool: '<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 1-2-2z"/>' };
 const dots = n => `<span class="dots" aria-hidden="true">${[1,2,3,4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
 const evTag = n => n && S.niveles[n] ? `<span class="ev">${dots(n)}${esc(S.niveles[n][0])}</span>` : '';
 
 /* ---------------- Catálogo ---------------- */
 function renderFilters() {
-  const cats = ['Todas', ...new Set(S.prods.map(p => p.categoria))];
+  const cats = ['Todas', ...S.secciones.map(s => s.nombre)];
   $('#cats').innerHTML = cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === S.cat}">${esc(c)}</button>`).join('');
   $('#evs').innerHTML = [0,4,3,2,1].map(n => `<button class="chip ev" data-ev="${n}" aria-pressed="${n === S.ev}">${n ? dots(n) + esc(S.niveles[n][0]) : 'Toda la evidencia'}</button>`).join('');
+  $('#goals').innerHTML = S.objetivos.map(([k, t, e]) => `<button class="goal" data-obj="${esc(k)}" aria-pressed="${k === S.obj}"><span aria-hidden="true">${e}</span>${esc(t)}</button>`).join('');
+  const sel = $('#goalSel'); if (sel && !sel.options.length) sel.innerHTML = '<option value="">Todos los objetivos</option>' + S.objetivos.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join('');
+  if (sel) sel.value = S.obj;
 }
 function addCtl(p) {
   if (!p.disponible) return `<button class="btn" disabled>Agotado</button>`;
   const c = S.cart[p.id] || 0;
   if (c) return `<div class="qty"><button data-act="dec" data-id="${esc(p.id)}" aria-label="Quitar uno">−</button><span>${c}</span><button data-act="inc" data-id="${esc(p.id)}" aria-label="Agregar uno">+</button></div>`;
-  return `<button class="btn pri" data-act="inc" data-id="${esc(p.id)}">Al protocolo</button>`;
+  return `<button class="btn pri" data-act="inc" data-id="${esc(p.id)}">${p.accesorio ? 'Agregar' : 'Al protocolo'}</button>`;
 }
 const priceHtml = p => p.precio ? `<span class="price">${cop(p.precio)}</span>` : `<span class="price ask">Consultar precio</span>`;
-function card(p) {
-  return `<article class="pc reveal"><button class="pic" data-open="${esc(p.id)}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy"><span class="tag">${esc(p.categoria)}</span><span class="stock ${p.disponible ? '' : 'out'}">${p.disponible ? 'Disponible' : 'Agotado'}</span></button>
-  <div class="pb"><h3>${esc(p.nombre)}</h3><div class="pres">${esc(p.presentacion)}</div>${evTag(p.evidencia)}
-  <p class="que">${esc(p.que)}</p>
-  <div class="prow">${priceHtml(p)}${p.precioKit ? `<span class="kit">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
+const doseChips = (g, it) => g.items.length > 1 ? `<div class="doses" role="group" aria-label="Presentación">${g.items.map(x => `<button class="dose" data-var="${esc(x.id)}" data-grp="${esc(g.id)}" aria-pressed="${x.id === it.id}">${esc(x.dosis)}</button>`).join('')}</div>` : '';
+function card(g) {
+  const p = curItem(g);
+  return `<article class="pc reveal"><button class="pic" data-open="${esc(p.id)}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt="${esc(p.nombre)} — foto del vial" loading="lazy"><span class="stock ${p.disponible ? '' : 'out'}">${p.disponible ? 'Disponible' : 'Agotado'}</span></button>
+  <div class="pb"><h3>${esc(g.nombre)}</h3><div class="pres">${esc(g.items.length > 1 ? p.dosis + ' · ' + g.presentacion : g.presentacion)}</div>${doseChips(g, p)}${evTag(g.evidencia)}
+  ${(g.objetivos || []).length ? `<div class="otags">${g.objetivos.map(o => `<span>${esc(objName(o))}</span>`).join('')}</div>` : ''}
+  <p class="que">${esc(g.que)}</p>
+  <div class="prow">${priceHtml(p)}</div>
   <div class="acts"><button class="btn" data-open="${esc(p.id)}">Ver ficha</button>${addCtl(p)}</div></div></article>`;
 }
 function renderGrid() {
   const q = S.q.trim().toLowerCase();
-  const list = S.prods.filter(p => (S.cat === 'Todas' || p.categoria === S.cat) && (!S.ev || p.evidencia === S.ev) &&
-    (!q || [p.nombre, p.categoria, p.presentacion, p.que, ...(p.estudiado || [])].join(' ').toLowerCase().includes(q)));
-  $('#grid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">No encontramos productos con ese filtro. Prueba otra búsqueda o pregúntale a Zyn, nuestro asistente.</div>`;
+  const ok = g => (S.cat === 'Todas' || g.categoria === S.cat) && (!S.ev || g.evidencia === S.ev) && (!S.obj || (g.objetivos || []).includes(S.obj)) &&
+    (!q || [g.nombre, g.categoria, g.presentacion, g.que, ...(g.estudiado || []), ...(g.objetivos || []).map(objName), ...g.items.map(i => i.dosis || '')].join(' ').toLowerCase().includes(q));
+  const list = S.grupos.filter(ok);
+  const ob = $('#goalInfo');
+  if (S.obj) { const w = waLink(`Hola, mi objetivo es: ${objName(S.obj)}. Quiero asesoría para armar mi protocolo personalizado.`);
+    ob.hidden = false; ob.innerHTML = `<div><b>${list.length} ${list.length === 1 ? 'producto estudiado' : 'productos estudiados'} para: ${esc(objName(S.obj))}</b><span>Tu protocolo no se arma solo con el objetivo: parte de un análisis inicial de tu caso y del concepto de nuestro equipo, sin dosis estándar.</span></div>${w ? `<a class="btn wa" href="${esc(w)}" target="_blank" rel="noopener">Quiero asesoría para este objetivo</a>` : ''}<button class="btn" data-obj="">Ver todo</button>`; }
+  else ob.hidden = true;
+  if (!list.length) { $('#grid').innerHTML = `<div class="empty">No encontramos productos con ese filtro. Prueba otra búsqueda o pregúntale a Zyn, nuestro asistente.</div>`; return; }
+  $('#grid').innerHTML = S.secciones.map(s => { const gs = list.filter(g => g.categoria === s.nombre); if (!gs.length) return '';
+    return `<section class="secblk" aria-label="${esc(s.nombre)}"><div class="sechead"><span class="secic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SECIC[s.ic] || ''}</svg></span><div><h3>${esc(s.nombre)}</h3><small>${esc(s.sub)}</small></div><span class="secn">${gs.length}</span></div><div class="grid">${gs.map(card).join('')}</div></section>`; }).join('');
   observe();
 }
 function renderAll() { renderFilters(); renderGrid(); renderCart(); }
 
 /* ---------------- Ficha ---------------- */
 function openSheet(id) {
-  const p = byId(id); if (!p) return;
+  const p = byId(id); if (!p) return; id = p.id; const g = grp(p.padre);
   $('#sbox').innerHTML = `<div class="shero"><button class="iconbtn sclose" data-act="closesheet" aria-label="Cerrar ficha">✕</button>
     <img src="${esc(p.img)}" alt="${esc(p.nombre)}">
-    <div><span class="tag" style="position:static">${esc(p.categoria)}</span><h2 style="margin-top:12px">${esc(p.nombre)}</h2>
-    <p class="pres" style="margin:8px 0 12px">${esc(p.presentacion)}</p>${evTag(p.evidencia)}
+    <div><span class="tag" style="position:static">${esc(p.categoria)}</span><h2 style="margin-top:12px">${esc(g.nombre)}</h2>
+    <p class="pres" style="margin:8px 0 12px">${esc(g.items.length > 1 ? p.dosis + ' · ' + g.presentacion : g.presentacion)}</p>${doseChips(g, p).replace(/data-var/g, 'data-svar')}${evTag(p.evidencia)}
     <div class="prow" style="margin:16px 0 14px">${priceHtml(p)}${p.precioKit ? `<span class="kit" style="color:#5E5478">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
     <div style="display:grid">${addCtl(p)}</div></div></div>
     <div class="sbody">
       <div class="sec"><h3>QUÉ ES</h3><p>${esc(p.que)}</p></div>
-      <div class="sec"><h3>QUÉ SE HA ESTUDIADO</h3><ul class="goals">${(p.estudiado || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
+      ${(p.objetivos || []).length ? `<div class="sec"><h3>OBJETIVOS EN ESTUDIO</h3><div class="otags">${p.objetivos.map(o => `<span>${esc(objName(o))}</span>`).join('')}</div></div>` : ''}
+      ${(p.estudiado || []).length ? `<div class="sec"><h3>QUÉ SE HA ESTUDIADO</h3><ul class="goals">${(p.estudiado || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
       ${p.dato ? `<div class="fact"><b class="grad">${esc(p.dato.valor)}</b>${esc(p.dato.texto)}</div>` : ''}
-      <div class="sec"><h3>ESTADO REGULATORIO</h3><div class="status">${dots(p.evidencia)}<span>${esc(p.estado)}</span></div></div>
-      <div class="sec"><h3>FUENTES</h3><ol class="src">${(p.fuentes || []).map(s => safeUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titulo)}</a></li>` : '').join('')}</ol></div>
+      ${p.accesorio ? '' : `<div class="sec"><h3>ESTADO REGULATORIO</h3><div class="status">${dots(p.evidencia)}<span>${esc(p.estado)}</span></div></div>`}
+      ${(p.fuentes || []).length ? `<div class="sec"><h3>FUENTES</h3><ol class="src">${(p.fuentes || []).map(s => safeUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titulo)}</a></li>` : '').join('')}</ol></div>` : ''}
       <p class="note">${esc(C.aviso)}</p>
     </div>`;
   $('#sheet').classList.add('on'); $('#sbox').scrollTop = 0; S.sheet = id;
@@ -113,10 +131,10 @@ function addToCart(id, d) {
 
 /* ---------------- Hero ---------------- */
 function renderHero() {
-  const pick = ['bpc-157', 'ghk-cu', 'retatrutide', 'tesamorelin', 'tirzepatide', 'nad'].map(byId).filter(Boolean);
-  const hs = [230, 280, 320, 270, 290, 230];
-  $('#vials').innerHTML = pick.map((p, i) => `<button data-open="${esc(p.id)}" style="--h:${hs[i]}px;z-index:${[1,3,5,4,2,1][i]}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt=""></button>`).join('');
-  $('#stN').textContent = S.prods.length;
+  const pick = ['ghk-cu', 'retatrutide-20', 'bpc-157'].map(byId).filter(Boolean);
+  const hs = [270, 330, 270];
+  $('#vials').innerHTML = pick.map((p, i) => `<button data-open="${esc(p.id)}" style="--h:${hs[i]}px;z-index:${[1,3,1][i]}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt=""></button>`).join('');
+  $('#stN').textContent = S.grupos.length;
   const st = $('#stage'), v = $('#vials');
   if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; v.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
@@ -157,7 +175,7 @@ function renderFaq() {
 function renderCalidad() {
   const labs = C.laboratorios && C.laboratorios.length ? C.laboratorios : ['Janoshik Analytical'];
   $('#labs').innerHTML = labs.map(l => `<span>${esc(l)}</span>`).join('');
-  $('#coaProd').innerHTML = S.prods.map(p => `<option>${esc(p.nombre)}</option>`).join('');
+  $('#coaProd').innerHTML = S.grupos.filter(g => !g.accesorio).map(g => `<option>${esc(g.nombre)}</option>`).join('');
 }
 function submitCoa(e) {
   e.preventDefault();
@@ -269,7 +287,7 @@ function opts(list, input) {
 }
 const asesorOpt = (m = 'Hola, quiero hablar con un asesor de Zynthera') => ({ t: 'Hablar con un asesor', wa: 1, go: () => asesor(m) });
 const menuOpts = () => [
-  { t: 'Ver productos', go: productos }, { t: 'Protocolos', go: comoPido }, { t: 'Envíos', go: envios },
+  { t: 'Tengo un objetivo', go: objetivos }, { t: 'Ver productos', go: productos }, { t: 'Protocolos', go: comoPido }, { t: 'Envíos', go: envios },
   { t: 'Ser distribuidor', go: distribuidor }, { t: 'Acompañamiento', go: acompana }, asesorOpt()
 ];
 async function menu(text = '¿En qué más te ayudo?') { await say(text); opts(menuOpts(), true); }
@@ -279,19 +297,31 @@ async function start() {
   await menu('¿Qué necesitas hoy?');
 }
 async function productos() {
-  const cats = [...new Set(S.prods.map(p => p.categoria))];
+  const cats = S.secciones.map(s => s.nombre);
   await say('Tenemos estas líneas. ¿Cuál te interesa?');
   opts([...cats.map(c => ({ t: c, go: () => porCat(c) })), { t: 'Volver al menú', go: () => menu() }]);
 }
 async function porCat(c) {
-  const ps = S.prods.filter(p => p.categoria === c);
+  const ps = S.grupos.filter(g => g.categoria === c);
   await say(`En <b>${esc(c)}</b> tenemos: ${ps.map(p => esc(p.nombre)).join(', ')}.`);
   opts([...ps.map(p => ({ t: p.nombre, go: () => producto(p.id) })), { t: 'Volver', go: productos }]);
 }
+async function objetivos() {
+  await say('Cuéntame, ¿cuál es tu objetivo principal?');
+  opts([...S.objetivos.map(([k, t, e]) => ({ t: `${e} ${t}`, go: () => porObj(k) })), { t: 'Volver al menú', go: () => menu() }]);
+}
+async function porObj(k) {
+  const ps = S.grupos.filter(g => (g.objetivos || []).includes(k));
+  S.obj = k; S.cat = 'Todas'; renderFilters(); renderGrid();
+  await say(`Para <b>${esc(objName(k))}</b> se han estudiado: ${ps.map(p => esc(p.nombre)).join(', ')}.<br><br>Ojo: cada protocolo es personalizado y parte de un análisis inicial, sin dosis estándar. Ya te filtré el catálogo con este objetivo.`);
+  opts([...ps.map(p => ({ t: p.nombre, go: () => producto(p.id) })), asesorOpt(`Hola, mi objetivo es: ${objName(k)}. Quiero asesoría para armar mi protocolo.`), { t: 'Otro objetivo', go: objetivos }]);
+}
 async function producto(id) {
-  const p = byId(id); if (!p) return menu();
-  await say(`<b>${esc(p.nombre)}</b> · ${esc(p.presentacion)}<br>${esc(p.que)}<br><br>Evidencia: <b>${esc(S.niveles[p.evidencia][0])}</b>. ${p.precio ? 'Precio: <b>' + cop(p.precio) + '</b>.' : 'El precio te lo confirma un asesor.'}`, 'bot', 650);
-  opts([{ t: 'Ver ficha completa', go: () => { openSheet(id); } }, { t: 'Agregar al protocolo', go: async () => { addToCart(id, 1); await say(`Listo, agregué ${esc(p.nombre)} a tu protocolo.`); opts([{ t: 'Ver mi protocolo', go: () => openCart(true) }, { t: 'Seguir viendo', go: productos }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`)]); } }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`), { t: 'Menú', go: () => menu() }]);
+  const g = grp(id) || grp((byId(id) || {}).padre); if (!g) return menu(); const p = g.items[0];
+  const pr = g.items.filter(i => i.precio).map(i => i.precio), desde = pr.length ? Math.min(...pr) : 0;
+  await say(`<b>${esc(g.nombre)}</b> · ${esc(g.presentacion)}<br>${esc(g.que)}<br><br>${g.evidencia ? `Evidencia: <b>${esc(S.niveles[g.evidencia][0])}</b>. ` : ''}${desde ? (g.items.length > 1 ? 'Desde <b>' : 'Precio: <b>') + cop(desde) + '</b>.' : 'El precio te lo confirma un asesor.'}`, 'bot', 650);
+  const addGo = async it => { addToCart(it.id, 1); await say(`Listo, agregué ${esc(it.nombre)} a tu protocolo.`); opts([{ t: 'Ver mi protocolo', go: () => openCart(true) }, { t: 'Seguir viendo', go: productos }, asesorOpt(`Hola, quiero información sobre ${g.nombre}`)]); };
+  opts([{ t: 'Ver ficha completa', go: () => { openSheet(p.id); } }, { t: 'Agregar al protocolo', go: async () => { if (g.items.length > 1) { await say('¿Qué presentación quieres?'); return opts(g.items.map(it => ({ t: `${it.dosis} · ${it.precio ? cop(it.precio) : 'consultar'}`, go: () => addGo(it) }))); } addToCart(id = p.id, 1); await say(`Listo, agregué ${esc(p.nombre)} a tu protocolo.`); opts([{ t: 'Ver mi protocolo', go: () => openCart(true) }, { t: 'Seguir viendo', go: productos }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`)]); } }, asesorOpt(`Hola, quiero información sobre ${p.nombre}`), { t: 'Menú', go: () => menu() }]);
 }
 async function comoPido() {
   await say('Nuestros <b>protocolos</b> son personalizados: incluyen cada vial con su agua bacteriostática, jeringas y toallitas con alcohol en caja Zynthera, más asesoría y acompañamiento hasta alcanzar tus objetivos.<br><br>Para pedirlo:<br>1. Elige productos con <b>Al protocolo</b>.<br>2. Abre tu protocolo (arriba a la derecha).<br>3. Toca <b>Solicitar protocolo por WhatsApp</b>.');
@@ -315,11 +345,11 @@ async function asesor(m) {
   else await say('Nuestro WhatsApp de atención se está configurando. Mientras tanto puedes dejar tu pedido listo o llenar la solicitud de distribuidor.');
   opts([{ t: 'Menú', go: () => menu() }]);
 }
-const KW = [[/env[ií]o|inter|rapid|domicil|lleg/, envios], [/distribu|mayor|est[ée]tica|revend/, distribuidor], [/pedid|compr|pag|precio|cu[aá]nto/, comoPido], [/acompa|protocolo|tratamiento|asesor|certific/, acompana], [/producto|cat[aá]logo|p[ée]ptido/, productos]];
+const KW = [[/objetivo|bajar|peso|adelgaz|grasa|piel|dorm|sueñ|energ|memoria|ansiedad|libido|lesi/, objetivos], [/env[ií]o|inter|rapid|domicil|lleg/, envios], [/distribu|mayor|est[ée]tica|revend/, distribuidor], [/pedid|compr|pag|precio|cu[aá]nto/, comoPido], [/acompa|protocolo|tratamiento|asesor|certific/, acompana], [/producto|cat[aá]logo|p[ée]ptido/, productos]];
 async function free(text) {
   await say(esc(text), 'me');
   const t = text.toLowerCase();
-  const p = S.prods.find(p => t.includes(p.nombre.toLowerCase().split(' ')[0].replace('+', '')) || t.includes(p.id));
+  const p = S.grupos.find(p => t.includes(p.nombre.toLowerCase().split(' ')[0].replace('+', '')) || t.includes(p.id));
   if (p) return producto(p.id);
   for (const [re, fn] of KW) if (re.test(t)) return fn();
   await say('No estoy seguro de haber entendido. Puedo mostrarte opciones o conectarte con un asesor.');
@@ -337,7 +367,10 @@ document.addEventListener('click', async e => {
   const gb = e.target.closest('[data-g]'); if (gb) { const g = $('#gallery'); g.scrollBy({ left: +gb.dataset.g * g.clientWidth * 0.8, behavior: 'smooth' }); return; }
   if (e.target.id === 'sheet') return closeSheet();
   if (e.target.closest('[data-chat]')) { e.preventDefault(); return toggleChat(true); }
-  const b = e.target.closest('[data-act],[data-cat],[data-ev],[data-open]'); if (!b) return;
+  const b = e.target.closest('[data-act],[data-cat],[data-ev],[data-open],[data-obj],[data-var],[data-svar]'); if (!b) return;
+  if (b.dataset.var) { S.sel[b.dataset.grp] = b.dataset.var; return renderGrid(); }
+  if (b.dataset.svar) { S.sel[b.dataset.grp] = b.dataset.svar; renderGrid(); return openSheet(b.dataset.svar); }
+  if (b.dataset.obj !== undefined && !b.dataset.act) { S.obj = S.obj === b.dataset.obj ? '' : b.dataset.obj; renderFilters(); renderGrid(); if (S.obj) $('#catalogo').scrollIntoView({ behavior: 'smooth' }); return; }
   if (b.dataset.open) { openCart(false); return openSheet(b.dataset.open); }
   if (b.dataset.cat) { S.cat = b.dataset.cat; renderFilters(); return renderGrid(); }
   if (b.dataset.ev !== undefined && !b.dataset.act) { S.ev = +b.dataset.ev; renderFilters(); return renderGrid(); }
@@ -358,6 +391,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { S.q = t.value; renderGrid(); }
+  else if (t.id === 'goalSel') { S.obj = t.value; renderFilters(); renderGrid(); }
   else if (['cNom', 'cCiu', 'cDir', 'cNot'].includes(t.id)) { S.cli = { nom: $('#cNom').value, ciu: $('#cCiu').value, dir: $('#cDir').value, not: $('#cNot').value }; const w = $('#waLink'); if (w) w.href = waLink(pedidoTexto()); }
 });
 document.addEventListener('submit', e => { if (e.target.id === 'coaForm') return submitCoa(e); if (e.target.id === 'distForm') submitDist(e); else if (e.target.id === 'loginForm') login(e); });
@@ -380,8 +414,10 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203f', { cache: 'no-cache' });
-    const d = await r.json(); S.prods = d.productos; S.niveles = d.niveles;
+    const r = await fetch('data/productos.json?v=20261203g', { cache: 'no-cache' });
+    const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || [];
+    S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
+    S.prods = S.grupos.flatMap(g => g.items);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
   for (const k in S.cart) if (!byId(k)) delete S.cart[k];
   renderHero(); renderAll(); renderFaq(); renderZona(); renderCalidad(); renderTestimonios();
@@ -393,7 +429,7 @@ async function init() {
       S.sb.auth.onAuthStateChange((_ev, sess) => { S.session = sess; S.dcart = {}; loadDist(); });
       const timeout = new Promise(r => setTimeout(() => r({ data: null }), 8000));
       const { data: pub } = await Promise.race([S.sb.from('productos_publicos').select('id,precio,precio_kit,disponible'), timeout]);
-      (pub || []).forEach(r => { const p = byId(r.id); if (p) { p.precio = Number(r.precio) || 0; p.precioKit = Number(r.precio_kit) || 0; p.disponible = r.disponible !== false; } });
+      (pub || []).forEach(r => { const p = S.prods.find(x => x.id === r.id); if (p) { if (Number(r.precio) > 0) p.precio = Number(r.precio); p.precioKit = Number(r.precio_kit) || 0; p.disponible = r.disponible !== false; } });
       if (pub) renderAll();
     } catch (e) { console.error(e); }
   }

@@ -1,363 +1,1066 @@
 {
-  "niveles": {
-    "1": [
-      "Evidencia limitada",
-      "Principalmente estudios en animales o laboratorio, o muy pocos datos en personas."
-    ],
-    "2": [
-      "Estudios clínicos iniciales",
-      "Hay estudios en personas, pero pequeños o de un solo país."
-    ],
-    "3": [
-      "Fase 3 en curso",
-      "Grandes ensayos clínicos en personas con resultados publicados; aún sin aprobación."
-    ],
-    "4": [
-      "Aprobado",
-      "Principio activo aprobado por una agencia sanitaria para una indicación específica."
-    ]
-  },
-  "productos": [
-    {
-      "id": "retatrutide",
-      "nombre": "Retatrutide",
-      "categoria": "Metabólica",
-      "presentacion": "Vial 3 ml · 10 / 20 / 30 / 40 / 60 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/retatrutide.webp",
-      "evidencia": 3,
-      "que": "Una molécula experimental que imita a tres hormonas naturales (GIP, GLP-1 y glucagón). Juntas regulan el hambre, la saciedad y cuánta energía gasta el cuerpo.",
-      "estudiado": [
-        "Reducción importante del peso corporal en personas con obesidad",
-        "Mejor control del azúcar en sangre en diabetes tipo 2",
-        "Menor cintura y menos marcadores de inflamación"
-      ],
-      "dato": {
-        "valor": "−28,3 %",
-        "texto": "de peso promedio a las 80 semanas con la dosis más alta en el estudio de fase 3 TRIUMPH-1 (placebo: −2,2 %)."
-      },
-      "estado": "En investigación clínica de fase 3. Todavía no está aprobado por ninguna agencia sanitaria. Los efectos digestivos son frecuentes.",
-      "fuentes": [
-        {
-          "titulo": "Lilly · resultados TRIUMPH-1 (may-2026)",
-          "url": "https://investor.lilly.com/node/54321"
-        },
-        {
-          "titulo": "Lilly · resultados TRIUMPH-2 y 3 (jul-2026)",
-          "url": "https://investor.lilly.com/node/54736"
-        }
-      ]
-    },
-    {
-      "id": "tirzepatide",
-      "nombre": "Tirzepatide",
-      "categoria": "Metabólica",
-      "presentacion": "Vial 3 ml · 30 / 40 / 60 / 100 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/tirzepatide.webp",
-      "evidencia": 4,
-      "que": "Un péptido que activa dos receptores hormonales (GIP y GLP-1) que controlan el apetito y el azúcar en sangre. Es el principio activo de Mounjaro y Zepbound.",
-      "estudiado": [
-        "Pérdida de peso sostenida en personas con obesidad",
-        "Control del azúcar en diabetes tipo 2",
-        "Seguir perdiendo peso después de un programa de dieta y ejercicio"
-      ],
-      "dato": {
-        "valor": "−20,9 %",
-        "texto": "de peso promedio a las 72 semanas con la dosis más alta en el estudio SURMOUNT-1 (placebo: −3,1 %)."
-      },
-      "estado": "Aprobado (FDA y otras agencias) para diabetes tipo 2 y obesidad. En Colombia se vende como medicamento con fórmula médica.",
-      "fuentes": [
-        {
-          "titulo": "NEJM · SURMOUNT-1 (resumen ACC)",
-          "url": "https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2022/08/04/15/32/SURMOUNT-1"
-        },
-        {
-          "titulo": "Nature Medicine · SURMOUNT-3",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10667099/"
-        }
-      ]
-    },
-    {
-      "id": "tesamorelin",
-      "nombre": "Tesamorelin",
-      "categoria": "Metabólica",
-      "presentacion": "Vial 3 ml · 10 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/tesamorelin.webp",
-      "evidencia": 4,
-      "que": "Una versión sintética de la hormona que le indica al cerebro liberar hormona de crecimiento (GHRH). Actúa de forma selectiva sobre la grasa interna del abdomen, la que rodea los órganos.",
-      "estudiado": [
-        "Reducción de la grasa visceral (abdominal profunda)",
-        "Menos grasa acumulada en el hígado",
-        "Mejores niveles de triglicéridos"
-      ],
-      "dato": {
-        "valor": "−15,2 %",
-        "texto": "de grasa visceral a las 26 semanas en un ensayo publicado en NEJM (en el grupo placebo aumentó 5 %)."
-      },
-      "estado": "Aprobado en EE. UU. (Egrifta) solo para reducir grasa abdominal en personas con VIH. No está aprobado para pérdida de peso general.",
-      "fuentes": [
-        {
-          "titulo": "NEJM 2007 · ensayo de fase 3 (PubMed)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18057338/"
-        },
-        {
-          "titulo": "JAMA 2014 · grasa hepática y visceral",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4363137"
-        }
-      ]
-    },
-    {
-      "id": "lipo-c",
-      "nombre": "Lipo-C",
-      "categoria": "Metabólica",
-      "presentacion": "Vial multidosis 10 ml",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/lipo-c.webp",
-      "evidencia": 1,
-      "que": "Una mezcla de nutrientes llamados \"lipotrópicos\": L-carnitina, metionina, inositol, colina y vitaminas B5, B6 y B12. Participan en cómo el hígado procesa y transporta la grasa.",
-      "estudiado": [
-        "Apoyo al metabolismo de las grasas como complemento de dieta y ejercicio",
-        "Aporte de vitaminas del complejo B",
-        "Complemento dentro de programas corporales supervisados"
-      ],
-      "dato": {
-        "valor": "Complemento",
-        "texto": "Cada ingrediente es un nutriente conocido, pero la mezcla no tiene ensayos sólidos que demuestren pérdida de peso por sí sola."
-      },
-      "estado": "No es un medicamento para bajar de peso. Su valor está como apoyo nutricional dentro de un programa completo.",
-      "fuentes": [
-        {
-          "titulo": "Pfizer Health Answers · inyecciones lipotrópicas",
-          "url": "https://healthanswers.pfizer.com/weight/complementary/lipo-injections-for-weight-loss"
-        },
-        {
-          "titulo": "Healthline · lipotrópicos",
-          "url": "https://healthline.com/health/lipotropic-injections"
-        }
-      ]
-    },
-    {
-      "id": "nad",
-      "nombre": "NAD+",
-      "categoria": "Bienestar celular",
-      "presentacion": "Vial 3 ml · 100 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/nad.webp",
-      "evidencia": 2,
-      "que": "Una coenzima que está en todas las células. Es clave para que la mitocondria produzca energía y para reparar el ADN. Sus niveles bajan con la edad.",
-      "estudiado": [
-        "Elevar los niveles de NAD+ en el cuerpo",
-        "Energía celular y función mitocondrial",
-        "Envejecimiento saludable"
-      ],
-      "dato": {
-        "valor": "Prometedor",
-        "texto": "Los estudios en humanos confirman que se puede subir el NAD+, pero los beneficios clínicos medidos hasta ahora son limitados."
-      },
-      "estado": "En investigación clínica temprana. La mayoría de estudios usan precursores orales (NMN o NR).",
-      "fuentes": [
-        {
-          "titulo": "Nature Metabolism 2025 · revisión clínica",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41083806/"
-        },
-        {
-          "titulo": "Revisión de ensayos con NR y NMN",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10692436"
-        }
-      ]
-    },
-    {
-      "id": "ghk-cu",
-      "nombre": "GHK-Cu",
-      "categoria": "Regeneración",
-      "presentacion": "Vial 3 ml · 100 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/ghk-cu.webp",
-      "evidencia": 2,
-      "que": "Un péptido de tres aminoácidos unido a cobre. Está de forma natural en la sangre y la saliva, y su nivel baja con la edad. Funciona como una señal de reparación para la piel.",
-      "estudiado": [
-        "Mayor producción de colágeno",
-        "Mejor cicatrización de la piel",
-        "Mejor apariencia de la piel envejecida"
-      ],
-      "dato": {
-        "valor": "70 %",
-        "texto": "de las mujeres de un estudio produjo más colágeno tras 12 semanas de GHK-Cu en la piel (50 % con vitamina C, 40 % con ácido retinoico)."
-      },
-      "estado": "Con respaldo como ingrediente cosmético tópico. La forma inyectable no tiene aprobación.",
-      "fuentes": [
-        {
-          "titulo": "Pickart y Margolina 2018 · revisión (PMC)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmc6073405"
-        },
-        {
-          "titulo": "BioMed Res Int 2015 · regeneración de piel",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26236730/"
-        }
-      ]
-    },
-    {
-      "id": "bpc-157",
-      "nombre": "BPC-157",
-      "categoria": "Regeneración",
-      "presentacion": "Vial 3 ml · 10 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/bpc-157.webp",
-      "evidencia": 1,
-      "que": "Un fragmento de 15 aminoácidos derivado de una proteína del jugo gástrico. Se estudia por su posible papel en la reparación de tejidos.",
-      "estudiado": [
-        "Recuperación de tendones, músculos y ligamentos (en animales)",
-        "Protección del tracto digestivo (en animales)",
-        "Formación de nuevos vasos sanguíneos en heridas (en animales)"
-      ],
-      "dato": {
-        "valor": "+200",
-        "texto": "estudios en animales, pero en personas solo hay pequeños estudios piloto sin grupo de control (unas 30 personas en total)."
-      },
-      "estado": "Etapa preclínica. No aprobado por ninguna agencia. Prohibido en el deporte por la Agencia Mundial Antidopaje desde 2022.",
-      "fuentes": [
-        {
-          "titulo": "Revisión narrativa 2025 (PMC)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446177/"
-        },
-        {
-          "titulo": "Pharmacy Times 2026 · estado actual",
-          "url": "https://pharmacytimes.com/view/heal-or-harm-body-protective-compound-157-in-the-gray-zone"
-        }
-      ]
-    },
-    {
-      "id": "kit-ghk-cu",
-      "nombre": "Kit sérum + crema GHK-Cu",
-      "categoria": "Cuidado de piel",
-      "presentacion": "Sérum 30 ml + crema 30 g",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/kit-ghk-cu.webp",
-      "evidencia": 2,
-      "que": "Rutina facial de dos pasos (sérum + crema) con péptido de cobre (cobre tripéptido-1), niacinamida, hialuronato de sodio, ceramida NP y centella asiática.",
-      "estudiado": [
-        "Piel más firme y de aspecto más joven",
-        "Hidratación y una barrera de la piel más fuerte",
-        "Apoyo en protocolos antiedad y después de procedimientos"
-      ],
-      "dato": {
-        "valor": "2 pasos",
-        "texto": "Primero unas gotas de sérum sobre la piel limpia y luego la crema. Haz una prueba en una zona pequeña antes del primer uso."
-      },
-      "estado": "Producto cosmético de uso tópico.",
-      "fuentes": [
-        {
-          "titulo": "GHK-Cu en la piel · revisión (PMC)",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmc6073405"
-        }
-      ]
-    },
-    {
-      "id": "pt-141",
-      "nombre": "PT-141",
-      "categoria": "Salud sexual",
-      "presentacion": "Vial 3 ml · 10 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/pt-141.webp",
-      "evidencia": 4,
-      "que": "Un péptido que activa receptores de melanocortina en el cerebro, relacionados con el deseo sexual. Es el principio activo de Vyleesi (bremelanotida).",
-      "estudiado": [
-        "Más deseo sexual en mujeres premenopáusicas con bajo deseo",
-        "Menos malestar asociado al bajo deseo"
-      ],
-      "dato": {
-        "valor": "2 ensayos",
-        "texto": "de fase 3 (RECONNECT, 24 semanas) mostraron mejoras significativas frente a placebo; los revisores describen el beneficio como modesto."
-      },
-      "estado": "Aprobado por la FDA en 2019 solo para esa indicación médica. No es un tratamiento estético.",
-      "fuentes": [
-        {
-          "titulo": "Obstet Gynecol 2019 · ensayos RECONNECT",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/31599840/"
-        },
-        {
-          "titulo": "FDA · Drug Trials Snapshot Vyleesi",
-          "url": "https://www.fda.gov/drugs/drug-safety-and-availability/drug-trials-snapshots-vyleesi"
-        }
-      ]
-    },
-    {
-      "id": "semax",
-      "nombre": "Semax",
-      "categoria": "Neuro",
-      "presentacion": "Vial 3 ml · 5 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/semax.webp",
-      "evidencia": 2,
-      "que": "Un péptido sintético derivado de un fragmento de la hormona ACTH, desarrollado en Rusia.",
-      "estudiado": [
-        "Recuperación después de un accidente cerebrovascular",
-        "Protección de las neuronas (neuroprotección)"
-      ],
-      "dato": {
-        "valor": "Rusia",
-        "texto": "Es medicamento registrado allá para ACV. Hay poca evidencia sobre memoria o concentración en personas sanas."
-      },
-      "estado": "Aprobado solo en Rusia. No aprobado por la FDA ni en Colombia.",
-      "fuentes": [
-        {
-          "titulo": "Alzheimer's Drug Discovery Foundation · Semax",
-          "url": "https://www.alzdiscovery.org/uploads/cognitive_vitality_media/Semax-Cognitive-Vitality-For-Researchers.pdf"
-        },
-        {
-          "titulo": "Estudio en ACV 2018 (PubMed)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29798983/"
-        }
-      ]
-    },
-    {
-      "id": "selank",
-      "nombre": "Selank",
-      "categoria": "Neuro",
-      "presentacion": "Vial 3 ml · 5 mg",
-      "precio": 0,
-      "precioKit": 0,
-      "disponible": true,
-      "img": "img/selank.webp",
-      "evidencia": 2,
-      "que": "Un péptido sintético de 7 aminoácidos, desarrollado en Rusia, que se estudia por su efecto contra la ansiedad.",
-      "estudiado": [
-        "Reducción de la ansiedad",
-        "Menos fatiga y agotamiento"
-      ],
-      "dato": {
-        "valor": "62",
-        "texto": "pacientes en un estudio: el efecto contra la ansiedad fue similar al de un ansiolítico clásico (medazepam)."
-      },
-      "estado": "Usado en Rusia. La evidencia se limita a estudios pequeños y no está aprobado por la FDA.",
-      "fuentes": [
-        {
-          "titulo": "Estudio clínico 2008 (PubMed)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18454096/"
-        }
-      ]
-    }
+ "niveles": {
+  "1": [
+   "Evidencia limitada",
+   "Principalmente estudios en animales o laboratorio, o muy pocos datos en personas."
+  ],
+  "2": [
+   "Estudios clínicos iniciales",
+   "Hay estudios en personas, pero pequeños o de un solo país."
+  ],
+  "3": [
+   "Fase 3 en curso",
+   "Grandes ensayos clínicos en personas con resultados publicados; aún sin aprobación."
+  ],
+  "4": [
+   "Aprobado",
+   "Principio activo aprobado por una agencia sanitaria para una indicación específica."
   ]
+ },
+ "productos": [
+  {
+   "id": "tirzepatide",
+   "nombre": "Tirzepatide",
+   "categoria": "Investigación metabólica",
+   "presentacion": "Vial 3 ml · polvo liofilizado",
+   "precio": 0,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/tirzepatide.webp",
+   "evidencia": 4,
+   "que": "Un péptido que activa dos receptores hormonales (GIP y GLP-1) que controlan el apetito y el azúcar en sangre. Es el principio activo de Mounjaro y Zepbound.",
+   "estudiado": [
+    "Pérdida de peso sostenida en personas con obesidad",
+    "Control del azúcar en diabetes tipo 2",
+    "Seguir perdiendo peso después de un programa de dieta y ejercicio"
+   ],
+   "dato": {
+    "valor": "−20,9 %",
+    "texto": "de peso promedio a las 72 semanas con la dosis más alta en el estudio SURMOUNT-1 (placebo: −3,1 %)."
+   },
+   "estado": "Aprobado (FDA y otras agencias) para diabetes tipo 2 y obesidad. En Colombia se vende como medicamento con fórmula médica.",
+   "fuentes": [
+    {
+     "titulo": "NEJM · SURMOUNT-1 (resumen ACC)",
+     "url": "https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2022/08/04/15/32/SURMOUNT-1"
+    },
+    {
+     "titulo": "Nature Medicine · SURMOUNT-3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10667099/"
+    }
+   ],
+   "objetivos": [
+    "peso"
+   ],
+   "variantes": [
+    {
+     "id": "tirzepatide-10",
+     "dosis": "10 mg",
+     "precio": 450000,
+     "img": "img/tirzepatide-10.webp"
+    },
+    {
+     "id": "tirzepatide-20",
+     "dosis": "20 mg",
+     "precio": 550000,
+     "img": "img/tirzepatide-20.webp"
+    },
+    {
+     "id": "tirzepatide-30",
+     "dosis": "30 mg",
+     "precio": 700000,
+     "img": "img/tirzepatide-30.webp"
+    },
+    {
+     "id": "tirzepatide-40",
+     "dosis": "40 mg",
+     "precio": 850000,
+     "img": "img/tirzepatide-40.webp"
+    },
+    {
+     "id": "tirzepatide-60",
+     "dosis": "60 mg",
+     "precio": 1000000,
+     "img": "img/tirzepatide-60.webp"
+    },
+    {
+     "id": "tirzepatide-80",
+     "dosis": "80 mg",
+     "precio": 1150000,
+     "img": "img/tirzepatide-80.webp"
+    },
+    {
+     "id": "tirzepatide-100",
+     "dosis": "100 mg",
+     "precio": 1350000,
+     "img": "img/tirzepatide-100.webp"
+    }
+   ]
+  },
+  {
+   "id": "retatrutide",
+   "nombre": "Retatrutide",
+   "categoria": "Investigación metabólica",
+   "presentacion": "Vial 3 ml · polvo liofilizado",
+   "precio": 0,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/retatrutide.webp",
+   "evidencia": 3,
+   "que": "Una molécula experimental que imita a tres hormonas naturales (GIP, GLP-1 y glucagón). Juntas regulan el hambre, la saciedad y cuánta energía gasta el cuerpo.",
+   "estudiado": [
+    "Reducción importante del peso corporal en personas con obesidad",
+    "Mejor control del azúcar en sangre en diabetes tipo 2",
+    "Menor cintura y menos marcadores de inflamación"
+   ],
+   "dato": {
+    "valor": "−28,3 %",
+    "texto": "de peso promedio a las 80 semanas con la dosis más alta en el estudio de fase 3 TRIUMPH-1 (placebo: −2,2 %)."
+   },
+   "estado": "En investigación clínica de fase 3. Todavía no está aprobado por ninguna agencia sanitaria. Los efectos digestivos son frecuentes.",
+   "fuentes": [
+    {
+     "titulo": "Lilly · resultados TRIUMPH-1 (may-2026)",
+     "url": "https://investor.lilly.com/node/54321"
+    },
+    {
+     "titulo": "Lilly · resultados TRIUMPH-2 y 3 (jul-2026)",
+     "url": "https://investor.lilly.com/node/54736"
+    }
+   ],
+   "objetivos": [
+    "peso"
+   ],
+   "variantes": [
+    {
+     "id": "retatrutide-10",
+     "dosis": "10 mg",
+     "precio": 500000,
+     "img": "img/retatrutide-10.webp"
+    },
+    {
+     "id": "retatrutide-20",
+     "dosis": "20 mg",
+     "precio": 600000,
+     "img": "img/retatrutide-20.webp"
+    },
+    {
+     "id": "retatrutide-30",
+     "dosis": "30 mg",
+     "precio": 750000,
+     "img": "img/retatrutide-30.webp"
+    },
+    {
+     "id": "retatrutide-40",
+     "dosis": "40 mg",
+     "precio": 900000,
+     "img": "img/retatrutide-40.webp"
+    },
+    {
+     "id": "retatrutide-60",
+     "dosis": "60 mg",
+     "precio": 1100000,
+     "img": "img/retatrutide-60.webp"
+    }
+   ]
+  },
+  {
+   "id": "lipo-c",
+   "nombre": "Lipo-C",
+   "categoria": "Investigación metabólica",
+   "presentacion": "Vial multidosis 10 ml",
+   "precio": 400000,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/lipo-c.webp",
+   "evidencia": 1,
+   "que": "Una mezcla de nutrientes llamados \"lipotrópicos\": L-carnitina, metionina, inositol, colina y vitaminas B5, B6 y B12. Participan en cómo el hígado procesa y transporta la grasa.",
+   "estudiado": [
+    "Apoyo al metabolismo de las grasas como complemento de dieta y ejercicio",
+    "Aporte de vitaminas del complejo B",
+    "Complemento dentro de programas corporales supervisados"
+   ],
+   "dato": {
+    "valor": "Complemento",
+    "texto": "Cada ingrediente es un nutriente conocido, pero la mezcla no tiene ensayos sólidos que demuestren pérdida de peso por sí sola."
+   },
+   "estado": "No es un medicamento para bajar de peso. Su valor está como apoyo nutricional dentro de un programa completo.",
+   "fuentes": [
+    {
+     "titulo": "Pfizer Health Answers · inyecciones lipotrópicas",
+     "url": "https://healthanswers.pfizer.com/weight/complementary/lipo-injections-for-weight-loss"
+    },
+    {
+     "titulo": "Healthline · lipotrópicos",
+     "url": "https://healthline.com/health/lipotropic-injections"
+    }
+   ],
+   "objetivos": [
+    "peso",
+    "energia"
+   ]
+  },
+  {
+   "id": "cjc-ipa",
+   "nombre": "CJC-1295 + Ipamorelin",
+   "categoria": "GH · Hormona de crecimiento",
+   "presentacion": "Vial 3 ml · 10 mg (5 mg + 5 mg)",
+   "precio": 500000,
+   "img": "img/cjc-ipa.webp",
+   "evidencia": 2,
+   "objetivos": [
+    "musculo",
+    "recuperacion",
+    "sueno"
+   ],
+   "que": "Combinación de dos péptidos que estimulan a la hipófisis para liberar hormona de crecimiento de forma natural: CJC-1295 (análogo de GHRH) e Ipamorelin (secretagogo selectivo).",
+   "estudiado": [
+    "Aumento sostenido de hormona de crecimiento e IGF-1 (CJC-1295, estudios en personas sanas)",
+    "Liberación selectiva de GH sin elevar cortisol ni prolactina (Ipamorelin)",
+    "Recuperación del tránsito intestinal tras cirugía (Ipamorelin, fase 2)"
+   ],
+   "dato": {
+    "valor": "6–10 días",
+    "texto": "duró la elevación de GH e IGF-1 tras una sola aplicación de CJC-1295 en un estudio en adultos sanos (2006)."
+   },
+   "estado": "Ninguno de los dos está aprobado por agencias sanitarias. Prohibidos en el deporte por la Agencia Mundial Antidopaje.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre CJC-1295",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=CJC-1295"
+    },
+    {
+     "titulo": "PubMed · estudios sobre ipamorelin",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=ipamorelin"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "tesamorelin",
+   "nombre": "Tesamorelin",
+   "categoria": "GH · Hormona de crecimiento",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 500000,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/tesamorelin.webp",
+   "evidencia": 4,
+   "que": "Una versión sintética de la hormona que le indica al cerebro liberar hormona de crecimiento (GHRH). Actúa de forma selectiva sobre la grasa interna del abdomen, la que rodea los órganos.",
+   "estudiado": [
+    "Reducción de la grasa visceral (abdominal profunda)",
+    "Menos grasa acumulada en el hígado",
+    "Mejores niveles de triglicéridos"
+   ],
+   "dato": {
+    "valor": "−15,2 %",
+    "texto": "de grasa visceral a las 26 semanas en un ensayo publicado en NEJM (en el grupo placebo aumentó 5 %)."
+   },
+   "estado": "Aprobado en EE. UU. (Egrifta) solo para reducir grasa abdominal en personas con VIH. No está aprobado para pérdida de peso general.",
+   "fuentes": [
+    {
+     "titulo": "NEJM 2007 · ensayo de fase 3 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18057338/"
+    },
+    {
+     "titulo": "JAMA 2014 · grasa hepática y visceral",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4363137"
+    }
+   ],
+   "objetivos": [
+    "peso",
+    "musculo"
+   ]
+  },
+  {
+   "id": "aod-9604",
+   "nombre": "AOD 9604",
+   "categoria": "GH · Hormona de crecimiento",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 500000,
+   "img": "img/aod-9604.webp",
+   "evidencia": 2,
+   "objetivos": [
+    "peso"
+   ],
+   "que": "Fragmento modificado de la hormona de crecimiento (aminoácidos 177-191) diseñado para conservar su efecto sobre la grasa sin afectar el azúcar ni el crecimiento.",
+   "estudiado": [
+    "Degradación de grasa (lipólisis) en estudios de laboratorio y animales",
+    "Pérdida de peso en ensayos clínicos en personas con obesidad",
+    "Reparación de cartílago (en animales)"
+   ],
+   "dato": {
+    "valor": "+900",
+    "texto": "personas participaron en ensayos clínicos; fue bien tolerado, aunque en el estudio más grande no superó al placebo en pérdida de peso."
+   },
+   "estado": "No aprobado como medicamento. Prohibido en el deporte por la Agencia Mundial Antidopaje.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre AOD9604",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=AOD9604"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "ss-31",
+   "nombre": "SS-31",
+   "categoria": "Mitocondria y bioenergética",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 500000,
+   "img": "img/ss-31.webp",
+   "evidencia": 4,
+   "objetivos": [
+    "energia",
+    "longevidad"
+   ],
+   "que": "También llamado elamipretide. Un péptido pequeño que llega a la membrana interna de la mitocondria y ayuda a estabilizar la producción de energía de la célula.",
+   "estudiado": [
+    "Fuerza muscular en el síndrome de Barth (enfermedad mitocondrial rara)",
+    "Función mitocondrial en músculo envejecido",
+    "Enfermedades mitocondriales y cardíacas"
+   ],
+   "dato": {
+    "valor": "2025",
+    "texto": "año en que la FDA de EE. UU. le dio aprobación acelerada (Forzinity) como primer tratamiento para el síndrome de Barth."
+   },
+   "estado": "Aprobado en EE. UU. solo para síndrome de Barth (aprobación acelerada). Otros usos siguen en investigación.",
+   "fuentes": [
+    {
+     "titulo": "FDA · aprobación de Forzinity (elamipretide)",
+     "url": "https://www.fda.gov/news-events/press-announcements/fda-grants-accelerated-approval-first-treatment-barth-syndrome"
+    },
+    {
+     "titulo": "PubMed · estudios sobre elamipretide",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=elamipretide"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "mots-c",
+   "nombre": "MOTS-c",
+   "categoria": "Mitocondria y bioenergética",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 500000,
+   "img": "img/mots-c.webp",
+   "evidencia": 1,
+   "objetivos": [
+    "energia",
+    "peso",
+    "longevidad"
+   ],
+   "que": "Un péptido que produce la propia mitocondria. Actúa como señal de \"ejercicio\" que ayuda a las células a usar mejor la glucosa y la grasa.",
+   "estudiado": [
+    "Sensibilidad a la insulina y metabolismo de la glucosa (en animales)",
+    "Rendimiento físico en animales jóvenes y mayores",
+    "Prevención del aumento de peso con dieta alta en grasa (en animales)"
+   ],
+   "dato": {
+    "valor": "2015",
+    "texto": "año en que se descubrió; la mayoría de la evidencia sigue siendo en animales y laboratorio."
+   },
+   "estado": "Etapa preclínica. No aprobado por ninguna agencia. Prohibido en el deporte por la Agencia Mundial Antidopaje.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre MOTS-c",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MOTS-c"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "nad",
+   "nombre": "NAD+",
+   "categoria": "Mitocondria y bioenergética",
+   "presentacion": "Vial 3 ml · 100 mg",
+   "precio": 450000,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/nad.webp",
+   "evidencia": 2,
+   "que": "Una coenzima que está en todas las células. Es clave para que la mitocondria produzca energía y para reparar el ADN. Sus niveles bajan con la edad.",
+   "estudiado": [
+    "Elevar los niveles de NAD+ en el cuerpo",
+    "Energía celular y función mitocondrial",
+    "Envejecimiento saludable"
+   ],
+   "dato": {
+    "valor": "Prometedor",
+    "texto": "Los estudios en humanos confirman que se puede subir el NAD+, pero los beneficios clínicos medidos hasta ahora son limitados."
+   },
+   "estado": "En investigación clínica temprana. La mayoría de estudios usan precursores orales (NMN o NR).",
+   "fuentes": [
+    {
+     "titulo": "Nature Metabolism 2025 · revisión clínica",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41083806/"
+    },
+    {
+     "titulo": "Revisión de ensayos con NR y NMN",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10692436"
+    }
+   ],
+   "objetivos": [
+    "energia",
+    "longevidad",
+    "mente"
+   ]
+  },
+  {
+   "id": "5-amino",
+   "nombre": "5-Amino-1MQ",
+   "categoria": "Mitocondria y bioenergética",
+   "presentacion": "Vial · polvo liofilizado",
+   "img": "img/5-amino-5.webp",
+   "evidencia": 1,
+   "objetivos": [
+    "peso",
+    "energia"
+   ],
+   "variantes": [
+    {
+     "id": "5-amino-5",
+     "dosis": "5 mg",
+     "precio": 450000,
+     "img": "img/5-amino-5.webp"
+    },
+    {
+     "id": "5-amino-50",
+     "dosis": "50 mg",
+     "precio": 650000,
+     "img": "img/5-amino-50.webp"
+    }
+   ],
+   "que": "Una molécula pequeña que bloquea la enzima NNMT, muy activa en el tejido graso. Al bloquearla, la célula conserva más NAD+ y gasta más energía.",
+   "estudiado": [
+    "Reducción de grasa y peso en ratones con obesidad",
+    "Aumento del NAD+ dentro de las células grasas",
+    "Recuperación muscular en ratones mayores"
+   ],
+   "dato": {
+    "valor": "0",
+    "texto": "ensayos clínicos publicados en personas hasta ahora: toda la evidencia es de laboratorio y animales."
+   },
+   "estado": "Etapa preclínica. No aprobado por ninguna agencia.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre NNMT inhibitor 5-amino-1MQ",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=NNMT+inhibitor+5-amino-1MQ"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0,
+   "precio": 0
+  },
+  {
+   "id": "glutation",
+   "nombre": "Glutatión 1500",
+   "categoria": "Longevidad y reparación",
+   "presentacion": "Vial · 1500 mg",
+   "precio": 500000,
+   "img": "img/glutation.webp",
+   "evidencia": 2,
+   "objetivos": [
+    "piel",
+    "longevidad"
+   ],
+   "que": "El principal antioxidante que fabrica el cuerpo. Protege a las células del daño oxidativo y participa en la desintoxicación del hígado.",
+   "estudiado": [
+    "Tono y luminosidad de la piel en pequeños ensayos clínicos",
+    "Estrés oxidativo y función hepática",
+    "Niveles de glutatión con la edad y en enfermedades crónicas"
+   ],
+   "dato": {
+    "valor": "3",
+    "texto": "pequeños ensayos clínicos controlados evaluaron su efecto aclarante en la piel, con resultados variables."
+   },
+   "estado": "Uso en investigación y como suplemento; no está aprobado como tratamiento aclarante de piel.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre glutathione skin",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=glutathione+skin"
+    },
+    {
+     "titulo": "PubMed · estudios sobre glutathione supplementation",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=glutathione+supplementation"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "ghk-cu",
+   "nombre": "GHK-Cu",
+   "categoria": "Longevidad y reparación",
+   "presentacion": "Vial 3 ml · 100 mg",
+   "precio": 400000,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/ghk-cu.webp",
+   "evidencia": 2,
+   "que": "Un péptido de tres aminoácidos unido a cobre. Está de forma natural en la sangre y la saliva, y su nivel baja con la edad. Funciona como una señal de reparación para la piel.",
+   "estudiado": [
+    "Mayor producción de colágeno",
+    "Mejor cicatrización de la piel",
+    "Mejor apariencia de la piel envejecida"
+   ],
+   "dato": {
+    "valor": "70 %",
+    "texto": "de las mujeres de un estudio produjo más colágeno tras 12 semanas de GHK-Cu en la piel (50 % con vitamina C, 40 % con ácido retinoico)."
+   },
+   "estado": "Con respaldo como ingrediente cosmético tópico. La forma inyectable no tiene aprobación.",
+   "fuentes": [
+    {
+     "titulo": "Pickart y Margolina 2018 · revisión (PMC)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmc6073405"
+    },
+    {
+     "titulo": "BioMed Res Int 2015 · regeneración de piel",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26236730/"
+    }
+   ],
+   "objetivos": [
+    "piel",
+    "recuperacion",
+    "longevidad"
+   ]
+  },
+  {
+   "id": "bpc-157",
+   "nombre": "BPC-157",
+   "categoria": "Longevidad y reparación",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 450000,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/bpc-157.webp",
+   "evidencia": 1,
+   "que": "Un fragmento de 15 aminoácidos derivado de una proteína del jugo gástrico. Se estudia por su posible papel en la reparación de tejidos.",
+   "estudiado": [
+    "Recuperación de tendones, músculos y ligamentos (en animales)",
+    "Protección del tracto digestivo (en animales)",
+    "Formación de nuevos vasos sanguíneos en heridas (en animales)"
+   ],
+   "dato": {
+    "valor": "+200",
+    "texto": "estudios en animales, pero en personas solo hay pequeños estudios piloto sin grupo de control (unas 30 personas en total)."
+   },
+   "estado": "Etapa preclínica. No aprobado por ninguna agencia. Prohibido en el deporte por la Agencia Mundial Antidopaje desde 2022.",
+   "fuentes": [
+    {
+     "titulo": "Revisión narrativa 2025 (PMC)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446177/"
+    },
+    {
+     "titulo": "Pharmacy Times 2026 · estado actual",
+     "url": "https://pharmacytimes.com/view/heal-or-harm-body-protective-compound-157-in-the-gray-zone"
+    }
+   ],
+   "objetivos": [
+    "recuperacion",
+    "digestivo"
+   ]
+  },
+  {
+   "id": "bpc-tb",
+   "nombre": "BPC-157 + TB-500",
+   "categoria": "Longevidad y reparación",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 550000,
+   "img": "img/bpc-tb.webp",
+   "evidencia": 1,
+   "objetivos": [
+    "recuperacion"
+   ],
+   "que": "Combinación de dos péptidos de reparación: BPC-157 (derivado de una proteína gástrica) y TB-500 (fragmento de la timosina beta-4, que participa en la migración celular).",
+   "estudiado": [
+    "Reparación de tendones, músculos y ligamentos (en animales)",
+    "Cicatrización de heridas y formación de vasos sanguíneos",
+    "Movilidad de células reparadoras hacia la lesión (TB-500, laboratorio)"
+   ],
+   "dato": {
+    "valor": "0",
+    "texto": "estudios en personas con la combinación; cada péptido por separado tiene sobre todo evidencia en animales."
+   },
+   "estado": "Etapa preclínica. No aprobados por ninguna agencia. Prohibidos en el deporte por la Agencia Mundial Antidopaje.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre BPC-157",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=BPC-157"
+    },
+    {
+     "titulo": "PubMed · estudios sobre thymosin beta-4",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=thymosin+beta-4"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "kpv",
+   "nombre": "KPV",
+   "categoria": "Longevidad y reparación",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 500000,
+   "img": "img/kpv.webp",
+   "evidencia": 1,
+   "objetivos": [
+    "digestivo",
+    "piel"
+   ],
+   "que": "Un tripéptido (lisina-prolina-valina) que viene de la hormona alfa-MSH y conserva su efecto antiinflamatorio.",
+   "estudiado": [
+    "Inflamación intestinal tipo colitis (en animales)",
+    "Inflamación de la piel y cicatrización (laboratorio)",
+    "Respuesta inflamatoria de las células (laboratorio)"
+   ],
+   "dato": {
+    "valor": "3",
+    "texto": "aminoácidos tiene: es uno de los péptidos activos más pequeños que se estudian."
+   },
+   "estado": "Etapa preclínica. No aprobado por ninguna agencia.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre KPV peptide",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=KPV+peptide"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "glow",
+   "nombre": "Glow",
+   "categoria": "Longevidad y reparación",
+   "presentacion": "Vial · 70 mg (GHK-Cu + BPC-157 + TB-500)",
+   "precio": 600000,
+   "img": "img/glow.webp",
+   "evidencia": 1,
+   "objetivos": [
+    "piel",
+    "recuperacion"
+   ],
+   "que": "Mezcla de tres péptidos que se estudian por separado en piel y reparación: GHK-Cu, BPC-157 y TB-500.",
+   "estudiado": [
+    "Producción de colágeno y firmeza de la piel (GHK-Cu)",
+    "Cicatrización y reparación de tejidos (BPC-157, en animales)",
+    "Migración de células reparadoras (TB-500, laboratorio)"
+   ],
+   "dato": {
+    "valor": "3 en 1",
+    "texto": "cada componente tiene sus propios estudios; la mezcla como tal no se ha estudiado en ensayos clínicos."
+   },
+   "estado": "No aprobado por ninguna agencia. BPC-157 y TB-500 están prohibidos en el deporte.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre GHK-Cu skin",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GHK-Cu+skin"
+    },
+    {
+     "titulo": "PubMed · estudios sobre BPC-157",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=BPC-157"
+    },
+    {
+     "titulo": "PubMed · estudios sobre thymosin beta-4",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=thymosin+beta-4"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "klow",
+   "nombre": "Klow",
+   "categoria": "Longevidad y reparación",
+   "presentacion": "Vial · 80 mg (GHK-Cu + BPC-157 + TB-500 + KPV)",
+   "precio": 650000,
+   "img": "img/klow.webp",
+   "evidencia": 1,
+   "objetivos": [
+    "piel",
+    "recuperacion",
+    "digestivo"
+   ],
+   "que": "La mezcla Glow con KPV agregado, un péptido estudiado por su efecto antiinflamatorio.",
+   "estudiado": [
+    "Producción de colágeno y firmeza de la piel (GHK-Cu)",
+    "Reparación de tejidos (BPC-157 y TB-500, en animales)",
+    "Inflamación de piel e intestino (KPV, laboratorio y animales)"
+   ],
+   "dato": {
+    "valor": "4 en 1",
+    "texto": "cada componente tiene sus propios estudios; la mezcla como tal no se ha estudiado en ensayos clínicos."
+   },
+   "estado": "No aprobado por ninguna agencia. BPC-157 y TB-500 están prohibidos en el deporte.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre GHK-Cu",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GHK-Cu"
+    },
+    {
+     "titulo": "PubMed · estudios sobre KPV peptide",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=KPV+peptide"
+    },
+    {
+     "titulo": "PubMed · estudios sobre BPC-157",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=BPC-157"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "kit-ghk-cu",
+   "nombre": "Kit sérum + crema GHK-Cu",
+   "categoria": "Longevidad y reparación",
+   "presentacion": "Sérum 30 ml + crema 30 g",
+   "precio": 0,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/kit-ghk-cu.webp",
+   "evidencia": 2,
+   "que": "Rutina facial de dos pasos (sérum + crema) con péptido de cobre (cobre tripéptido-1), niacinamida, hialuronato de sodio, ceramida NP y centella asiática.",
+   "estudiado": [
+    "Piel más firme y de aspecto más joven",
+    "Hidratación y una barrera de la piel más fuerte",
+    "Apoyo en protocolos antiedad y después de procedimientos"
+   ],
+   "dato": {
+    "valor": "2 pasos",
+    "texto": "Primero unas gotas de sérum sobre la piel limpia y luego la crema. Haz una prueba en una zona pequeña antes del primer uso."
+   },
+   "estado": "Producto cosmético de uso tópico.",
+   "fuentes": [
+    {
+     "titulo": "GHK-Cu en la piel · revisión (PMC)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmc6073405"
+    }
+   ],
+   "objetivos": [
+    "piel"
+   ]
+  },
+  {
+   "id": "semax",
+   "nombre": "Semax",
+   "categoria": "Cerebro y neuroprotección",
+   "presentacion": "Vial 3 ml · 5 mg",
+   "precio": 450000,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/semax.webp",
+   "evidencia": 2,
+   "que": "Un péptido sintético derivado de un fragmento de la hormona ACTH, desarrollado en Rusia.",
+   "estudiado": [
+    "Recuperación después de un accidente cerebrovascular",
+    "Protección de las neuronas (neuroprotección)"
+   ],
+   "dato": {
+    "valor": "Rusia",
+    "texto": "Es medicamento registrado allá para ACV. Hay poca evidencia sobre memoria o concentración en personas sanas."
+   },
+   "estado": "Aprobado solo en Rusia. No aprobado por la FDA ni en Colombia.",
+   "fuentes": [
+    {
+     "titulo": "Alzheimer's Drug Discovery Foundation · Semax",
+     "url": "https://www.alzdiscovery.org/uploads/cognitive_vitality_media/Semax-Cognitive-Vitality-For-Researchers.pdf"
+    },
+    {
+     "titulo": "Estudio en ACV 2018 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29798983/"
+    }
+   ],
+   "objetivos": [
+    "mente",
+    "animo"
+   ]
+  },
+  {
+   "id": "selank",
+   "nombre": "Selank",
+   "categoria": "Cerebro y neuroprotección",
+   "presentacion": "Vial 3 ml · 5 mg",
+   "precio": 450000,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/selank.webp",
+   "evidencia": 2,
+   "que": "Un péptido sintético de 7 aminoácidos, desarrollado en Rusia, que se estudia por su efecto contra la ansiedad.",
+   "estudiado": [
+    "Reducción de la ansiedad",
+    "Menos fatiga y agotamiento"
+   ],
+   "dato": {
+    "valor": "62",
+    "texto": "pacientes en un estudio: el efecto contra la ansiedad fue similar al de un ansiolítico clásico (medazepam)."
+   },
+   "estado": "Usado en Rusia. La evidencia se limita a estudios pequeños y no está aprobado por la FDA.",
+   "fuentes": [
+    {
+     "titulo": "Estudio clínico 2008 (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18454096/"
+    }
+   ],
+   "objetivos": [
+    "animo",
+    "mente"
+   ]
+  },
+  {
+   "id": "dsip",
+   "nombre": "DSIP",
+   "categoria": "Cerebro y neuroprotección",
+   "presentacion": "Vial 3 ml · 5 mg",
+   "precio": 500000,
+   "img": "img/dsip.webp",
+   "evidencia": 2,
+   "objetivos": [
+    "sueno"
+   ],
+   "que": "Péptido inductor del sueño delta. Se aisló en 1977 a partir de animales en sueño profundo y se estudia por su relación con el descanso y el estrés.",
+   "estudiado": [
+    "Calidad del sueño en personas con insomnio (pequeños estudios)",
+    "Respuesta al estrés y niveles hormonales",
+    "Síntomas de abstinencia (estudios antiguos)"
+   ],
+   "dato": {
+    "valor": "1977",
+    "texto": "año de su descubrimiento; los estudios en personas son pequeños y con resultados mixtos."
+   },
+   "estado": "No aprobado por ninguna agencia.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre delta sleep-inducing peptide",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=delta+sleep-inducing+peptide"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "kisspeptin",
+   "nombre": "Kisspeptin",
+   "categoria": "Cerebro y neuroprotección",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 500000,
+   "img": "img/kisspeptin.webp",
+   "evidencia": 2,
+   "objetivos": [
+    "libido"
+   ],
+   "que": "Hormona natural del cerebro que activa el eje reproductivo: le indica al hipotálamo que libere GnRH, y de ahí LH, FSH y testosterona o estrógenos.",
+   "estudiado": [
+    "Liberación de LH y testosterona en hombres sanos",
+    "Deseo sexual y actividad cerebral ante estímulos (estudios de neuroimagen)",
+    "Maduración de óvulos en fertilización in vitro"
+   ],
+   "dato": {
+    "valor": "+40",
+    "texto": "estudios clínicos en personas, la mayoría pequeños y en centros especializados de fertilidad."
+   },
+   "estado": "En investigación clínica. No aprobado como medicamento.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre kisspeptin administration humans",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=kisspeptin+administration+humans"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0
+  },
+  {
+   "id": "pt-141",
+   "nombre": "PT-141",
+   "categoria": "Cerebro y neuroprotección",
+   "presentacion": "Vial 3 ml · 10 mg",
+   "precio": 500000,
+   "precioKit": 0,
+   "disponible": true,
+   "img": "img/pt-141.webp",
+   "evidencia": 4,
+   "que": "Un péptido que activa receptores de melanocortina en el cerebro, relacionados con el deseo sexual. Es el principio activo de Vyleesi (bremelanotida).",
+   "estudiado": [
+    "Más deseo sexual en mujeres premenopáusicas con bajo deseo",
+    "Menos malestar asociado al bajo deseo"
+   ],
+   "dato": {
+    "valor": "2 ensayos",
+    "texto": "de fase 3 (RECONNECT, 24 semanas) mostraron mejoras significativas frente a placebo; los revisores describen el beneficio como modesto."
+   },
+   "estado": "Aprobado por la FDA en 2019 solo para esa indicación médica. No es un tratamiento estético.",
+   "fuentes": [
+    {
+     "titulo": "Obstet Gynecol 2019 · ensayos RECONNECT",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31599840/"
+    },
+    {
+     "titulo": "FDA · Drug Trials Snapshot Vyleesi",
+     "url": "https://www.fda.gov/drugs/drug-safety-and-availability/drug-trials-snapshots-vyleesi"
+    }
+   ],
+   "objetivos": [
+    "libido"
+   ]
+  },
+  {
+   "id": "epitalon",
+   "nombre": "Epitalon",
+   "categoria": "Cerebro y neuroprotección",
+   "presentacion": "Vial · polvo liofilizado",
+   "img": "img/epitalon-10.webp",
+   "evidencia": 1,
+   "objetivos": [
+    "longevidad",
+    "sueno"
+   ],
+   "variantes": [
+    {
+     "id": "epitalon-10",
+     "dosis": "10 mg",
+     "precio": 450000,
+     "img": "img/epitalon-10.webp"
+    },
+    {
+     "id": "epitalon-50",
+     "dosis": "50 mg",
+     "precio": 650000,
+     "img": "img/epitalon-50.webp"
+    }
+   ],
+   "que": "Tetrapéptido sintético basado en un extracto de la glándula pineal. Se estudia por su relación con la telomerasa y los ritmos de melatonina.",
+   "estudiado": [
+    "Activación de la telomerasa en células (laboratorio)",
+    "Ritmo de melatonina en personas mayores (estudios rusos)",
+    "Esperanza de vida en animales"
+   ],
+   "dato": {
+    "valor": "Rusia",
+    "texto": "es donde se hizo casi toda la investigación, con estudios pequeños y poco replicados."
+   },
+   "estado": "No aprobado por ninguna agencia. Evidencia limitada.",
+   "fuentes": [
+    {
+     "titulo": "PubMed · estudios sobre epitalon",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=epitalon"
+    },
+    {
+     "titulo": "PubMed · estudios sobre epithalon telomerase",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=epithalon+telomerase"
+    }
+   ],
+   "disponible": true,
+   "precioKit": 0,
+   "precio": 0
+  },
+  {
+   "id": "pen",
+   "nombre": "Pen (bolígrafo)",
+   "categoria": "Accesorios",
+   "presentacion": "Bolígrafo aplicador reutilizable",
+   "precio": 370000,
+   "img": "img/pen.webp",
+   "evidencia": 0,
+   "objetivos": [],
+   "accesorio": true,
+   "que": "Bolígrafo aplicador para hacer tu protocolo más cómodo y preciso. Tu asesor te explica cómo usarlo.",
+   "estudiado": [],
+   "estado": "Accesorio.",
+   "fuentes": [],
+   "disponible": true,
+   "precioKit": 0
+  }
+ ],
+ "secciones": [
+  {
+   "nombre": "Investigación metabólica",
+   "sub": "Control glucémico y pérdida de peso",
+   "ic": "flask"
+  },
+  {
+   "nombre": "GH · Hormona de crecimiento",
+   "sub": "Péptidos para la regulación hormonal",
+   "ic": "bolt"
+  },
+  {
+   "nombre": "Mitocondria y bioenergética",
+   "sub": "Reparación celular profunda",
+   "ic": "spark"
+  },
+  {
+   "nombre": "Longevidad y reparación",
+   "sub": "Optimización del ciclo de vida",
+   "ic": "dna"
+  },
+  {
+   "nombre": "Cerebro y neuroprotección",
+   "sub": "Rendimiento cognitivo y bienestar",
+   "ic": "brain"
+  },
+  {
+   "nombre": "Accesorios",
+   "sub": "Complementos de aplicación",
+   "ic": "tool"
+  }
+ ],
+ "objetivos": [
+  [
+   "peso",
+   "Perder peso y grasa",
+   "🔥"
+  ],
+  [
+   "musculo",
+   "Masa muscular y composición",
+   "💪"
+  ],
+  [
+   "energia",
+   "Energía y rendimiento",
+   "⚡"
+  ],
+  [
+   "recuperacion",
+   "Recuperación y lesiones",
+   "🩹"
+  ],
+  [
+   "piel",
+   "Piel, cabello y belleza",
+   "✨"
+  ],
+  [
+   "longevidad",
+   "Longevidad",
+   "🧬"
+  ],
+  [
+   "mente",
+   "Concentración y memoria",
+   "🧠"
+  ],
+  [
+   "animo",
+   "Ánimo y estrés",
+   "🌿"
+  ],
+  [
+   "sueno",
+   "Sueño y descanso",
+   "🌙"
+  ],
+  [
+   "libido",
+   "Libido y salud hormonal",
+   "❤️"
+  ],
+  [
+   "digestivo",
+   "Digestión e inflamación",
+   "🫶"
+  ]
+ ]
 }

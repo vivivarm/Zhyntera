@@ -11,6 +11,7 @@ window.ZYN_CONFIG = {
 
   // Correo de contacto (opcional)
   correo: "",
+  ciudad: "Funza, Cundinamarca · Colombia",
 
   // Redes (opcional, URLs completas que empiecen por https://)
   instagram: "",

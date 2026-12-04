@@ -156,6 +156,12 @@ const FAQ = [
   ['¿Cómo me vuelvo distribuidor?', 'Llena la solicitud de distribuidor. Revisamos tu información y, si es aprobada, te damos acceso a la zona de distribuidores con precios especiales.'],
   ['¿Puedo ver el certificado de análisis de mi producto?', 'Sí. Compartimos el certificado de análisis (COA) del mismo lote que compras, emitido por un laboratorio independiente, con la pureza y el número de lote. Puedes verificarlo en la web del laboratorio. Solicítalo en la sección Calidad.'],
   ['¿Por qué los viales llegan en polvo y no listos?', 'Los péptidos se despachan liofilizados (en polvo), que es la forma estable y no requiere cadena de frío en el envío. Así ves la calidad y el color del polvo, y te acompañamos en el proceso de reconstitución.'],
+  ['¿Los miligramos del vial son la dosis?', 'No. Los mg indican la cantidad de péptido que contiene el vial, no la dosis ni el volumen de líquido. La forma de uso la define tu asesor según tu análisis inicial.'],
+  ['¿Qué es una mezcla, como CJC-1295 + Ipamorelin o Glow?', 'Es un vial que combina dos o más péptidos. En la ficha verás la cantidad total y los componentes; las proporciones no siempre son iguales entre ellos.'],
+  ['¿Puedo pedir documentación antes de comprar?', 'Sí. Puedes solicitar el COA antes de tu compra; siempre corresponde al mismo lote del producto que recibes.'],
+  ['¿Cómo debo guardar mis viales?', 'En polvo (liofilizados) guárdalos en un lugar fresco, seco y protegidos de la luz. Una vez reconstituidos, tu asesor te indica cómo conservarlos.'],
+  ['¿Qué medios de pago aceptan?', 'Transferencia bancaria, consignación y tarjetas débito o crédito. Tu asesor te confirma los datos al cerrar tu pedido.'],
+  ['¿Qué pasa si mi producto llega dañado o equivocado?', 'Escríbenos con tu número de pedido, conserva el empaque y envíanos fotos del producto, la etiqueta y la caja. Revisamos tu caso de inmediato.'],
   ['¿La información reemplaza una consulta?', 'No. Las fichas son educativas y se basan en fuentes científicas públicas. Siempre consulta a un profesional de la salud.']
 ];
 function renderFaq() {
@@ -164,6 +170,7 @@ function renderFaq() {
   $('#legal').textContent = `© ${new Date().getFullYear()} ${C.marca || 'Zynthera Performance'}. ${C.aviso || ''}`;
   const fc = $('#fContact'); let h = '<h4>Contacto</h4>';
   if (tel()) h += `<a href="${esc(waLink('Hola, quiero información de Zynthera'))}" target="_blank" rel="noopener">WhatsApp +${esc(tel())}</a>`;
+  if (C.ciudad) h += `<span>${esc(C.ciudad)}</span>`;
   if (C.correo) h += `<a href="mailto:${esc(C.correo)}">${esc(C.correo)}</a>`;
   [['Instagram', C.instagram], ['Facebook', C.facebook], ['TikTok', C.tiktok]].forEach(([n, u]) => { if (safeUrl(u)) h += `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`; });
   if (h === '<h4>Contacto</h4>') h += '<a href="#" data-chat="1">Escríbele a Zyn, nuestro asistente</a>';
@@ -413,7 +420,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203h', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261203i', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || [];
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

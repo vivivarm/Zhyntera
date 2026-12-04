@@ -289,7 +289,7 @@ label.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--iris)
 /* footer */
 .foot{background:#120C22;color:#efe8ff;padding:56px 0 28px}
 .foot .brand{color:#fff}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:30px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:30px}
 .fgrid h4{font-size:15px;color:var(--gold);margin-bottom:12px}
 .fgrid a:not(.brand){display:block;color:#d9d0ff;text-decoration:none;padding:4px 0}
 .fgrid p{margin-top:12px}
@@ -402,3 +402,17 @@ label.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--iris)
 .dose[aria-pressed=true]{background:var(--iris);border-color:var(--iris);color:#fff}
 .otags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .otags span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:#efeaff;color:#4b36b8}
+
+/* Quiénes somos */
+.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.mv article{padding:20px;border-radius:20px;background:linear-gradient(160deg,#1F1536,#2d2060);color:#fff}
+.mv h3{color:#D4B06A;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}.mv p{margin:0;color:rgba(255,255,255,.86);font-size:15px}
+.how-t{margin:56px 0 18px;font-size:clamp(22px,3vw,28px)}
+.how{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.how li{position:relative;padding:22px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.how li b{font:800 30px Outfit,sans-serif;background:linear-gradient(90deg,#6B4BFF,#D4B06A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.how h4{margin:6px 0 6px;font-size:17px}.how p{margin:0;color:var(--mut);font-size:14px}
+.pillars.p4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.foot .fgrid span{display:block;margin:6px 0;opacity:.8}
+@media(max-width:900px){.how,.pillars.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.how,.pillars.p4,.mv{grid-template-columns:minmax(0,1fr)}}

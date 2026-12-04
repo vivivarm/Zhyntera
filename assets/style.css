@@ -380,7 +380,8 @@ label.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--iris)
 /* Buscador por objetivo y secciones */
 .finder{margin-top:26px;padding:22px;border-radius:24px;background:linear-gradient(135deg,#1F1536,#3a2470 60%,#6B4BFF);color:#fff;display:grid;gap:16px;box-shadow:0 20px 50px rgba(31,21,54,.22)}
 .finder .eyebrow{color:#D4B06A}.finder h3{font-size:clamp(22px,3vw,30px);margin:4px 0 12px;color:#fff}
-.fq{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}.fq>div{flex:1 1 260px}.fq h3{margin-bottom:0}
+.fq{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}.fq>div{flex:1 1 260px}.fq h3{margin-bottom:4px}.fsub{margin:0;color:rgba(255,255,255,.78);font-size:15px}
+.fq{align-items:center}.gsel select{min-height:56px;min-width:min(100%,360px);font-size:17px}
 .gsel select{appearance:none;min-height:50px;min-width:min(100%,320px);border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center;color:#fff;font-size:16px;padding:0 42px 0 16px;font-weight:600}
 .gsel select option{color:#1F1536}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

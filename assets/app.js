@@ -29,8 +29,7 @@ function renderFilters() {
   const cats = ['Todas', ...S.secciones.map(s => s.nombre)];
   $('#cats').innerHTML = cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === S.cat}">${esc(c)}</button>`).join('');
   $('#evs').innerHTML = [0,4,3,2,1].map(n => `<button class="chip ev" data-ev="${n}" aria-pressed="${n === S.ev}">${n ? dots(n) + esc(S.niveles[n][0]) : 'Toda la evidencia'}</button>`).join('');
-  $('#goals').innerHTML = S.objetivos.map(([k, t, e]) => `<button class="goal" data-obj="${esc(k)}" aria-pressed="${k === S.obj}"><span aria-hidden="true">${e}</span>${esc(t)}</button>`).join('');
-  const sel = $('#goalSel'); if (sel && !sel.options.length) sel.innerHTML = '<option value="">Todos los objetivos</option>' + S.objetivos.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join('');
+  const sel = $('#goalSel'); if (sel && !sel.options.length) sel.innerHTML = '<option value="">Selecciona tu objetivo…</option>' + S.objetivos.map(([k, t, e]) => `<option value="${esc(k)}">${e} ${esc(t)}</option>`).join('');
   if (sel) sel.value = S.obj;
 }
 function addCtl(p) {
@@ -370,7 +369,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act],[data-cat],[data-ev],[data-open],[data-obj],[data-var],[data-svar]'); if (!b) return;
   if (b.dataset.var) { S.sel[b.dataset.grp] = b.dataset.var; return renderGrid(); }
   if (b.dataset.svar) { S.sel[b.dataset.grp] = b.dataset.svar; renderGrid(); return openSheet(b.dataset.svar); }
-  if (b.dataset.obj !== undefined && !b.dataset.act) { S.obj = S.obj === b.dataset.obj ? '' : b.dataset.obj; renderFilters(); renderGrid(); if (S.obj) $('#catalogo').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (b.dataset.obj !== undefined && !b.dataset.act) { S.obj = b.dataset.obj; renderFilters(); renderGrid(); return; }
   if (b.dataset.open) { openCart(false); return openSheet(b.dataset.open); }
   if (b.dataset.cat) { S.cat = b.dataset.cat; renderFilters(); return renderGrid(); }
   if (b.dataset.ev !== undefined && !b.dataset.act) { S.ev = +b.dataset.ev; renderFilters(); return renderGrid(); }
@@ -391,7 +390,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { S.q = t.value; renderGrid(); }
-  else if (t.id === 'goalSel') { S.obj = t.value; renderFilters(); renderGrid(); }
+  else if (t.id === 'goalSel') { S.obj = t.value; renderFilters(); renderGrid(); if (S.obj) setTimeout(() => $('#goalInfo').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
   else if (['cNom', 'cCiu', 'cDir', 'cNot'].includes(t.id)) { S.cli = { nom: $('#cNom').value, ciu: $('#cCiu').value, dir: $('#cDir').value, not: $('#cNot').value }; const w = $('#waLink'); if (w) w.href = waLink(pedidoTexto()); }
 });
 document.addEventListener('submit', e => { if (e.target.id === 'coaForm') return submitCoa(e); if (e.target.id === 'distForm') submitDist(e); else if (e.target.id === 'loginForm') login(e); });
@@ -414,7 +413,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203g', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261203h', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || [];
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

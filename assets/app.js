@@ -80,6 +80,7 @@ function openSheet(id) {
       ${(p.estudiado || []).length ? `<div class="sec"><h3>QUÉ SE HA ESTUDIADO</h3><ul class="goals">${(p.estudiado || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
       ${p.dato ? `<div class="fact"><b class="grad">${esc(p.dato.valor)}</b>${esc(p.dato.texto)}</div>` : ''}
       ${p.accesorio ? '' : `<div class="sec"><h3>ESTADO REGULATORIO</h3><div class="status">${dots(p.evidencia)}<span>${esc(p.estado)}</span></div></div>`}
+      ${p.accesorio ? '' : `<div class="sec"><h3>GUÍAS CLÍNICAS PARA DESCARGAR</h3><div class="gdl">${[...(p.guias || []), ...(S.guiaGeneral ? [S.guiaGeneral] : [])].map(gd => `<a class="gdoc" href="${esc(gd.url)}" target="_blank" rel="noopener" download><span class="gpdf">PDF</span><span><b>${esc(gd.titulo)}</b><small>Información clínica · sin dosis</small></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('')}</div><p class="note" style="margin-top:10px;font-size:14px">Las guías no incluyen dosis: tu protocolo lo define nuestro equipo tras tu análisis inicial.</p></div>`}
       ${(p.fuentes || []).length ? `<div class="sec"><h3>FUENTES</h3><ol class="src">${(p.fuentes || []).map(s => safeUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titulo)}</a></li>` : '').join('')}</ol></div>` : ''}
       <p class="note">${esc(C.aviso)}</p>
     </div>`;
@@ -247,18 +248,21 @@ function renderZona() {
     return;
   }
   const rows = S.prods.filter(p => S.dprices[p.id]);
-  const ls = rows.filter(p => (S.dcart[p.id] || 0) > 0), tot = ls.reduce((a, p) => a + S.dcart[p.id] * (Number(S.dprices[p.id].precio_unidad) || 0), 0);
+  const kit = p => { const dp = S.dprices[p.id]; return Number(dp.precio_kit) || (Number(dp.precio_unidad) || 0) * 10; };
+  const ls = rows.filter(p => (S.dcart[p.id] || 0) > 0), tot = ls.reduce((a, p) => a + S.dcart[p.id] * kit(p), 0), cajas = ls.reduce((a, p) => a + S.dcart[p.id], 0);
   box.innerHTML = `<div class="zdash"><div class="zhead"><div><span class="eyebrow">Zona distribuidores</span><h2>Hola, ${esc(S.dist.nombre || 'distribuidor')}</h2><p class="sub" style="margin-top:6px">${esc(S.dist.empresa || '')}${S.dist.ciudad ? ' · ' + esc(S.dist.ciudad) : ''}</p></div><button class="btn" data-act="logout">Cerrar sesión</button></div>
-    <div style="overflow-x:auto"><table class="ztable"><thead><tr><th>Producto</th><th class="n">Precio público</th><th class="n">Tu precio</th><th class="n">Kit x10</th><th class="n">Cantidad</th></tr></thead><tbody>
+    <p class="znote">La venta al por mayor es por <b>cajas de 10 viales</b> (solo viales, sin accesorios). Elige cuántas cajas quieres de cada producto.</p>
+    <div style="overflow-x:auto"><table class="ztable"><thead><tr><th>Producto</th><th class="n">Precio público</th><th class="n">Tu precio por vial</th><th class="n">Caja x10</th><th class="n">Cajas</th></tr></thead><tbody>
     ${rows.map(p => { const dp = S.dprices[p.id], u = Number(dp.precio_unidad) || 0, save = p.precio && u ? Math.round((1 - u / p.precio) * 100) : 0;
-      return `<tr><td><img src="${esc(p.img)}" alt=""><b>${esc(p.nombre)}</b><div class="note">${esc(p.presentacion)}${dp.minimo ? ' · mínimo ' + esc(dp.minimo) : ''}</div></td>
-      <td class="n" data-l="Público:">${p.precio ? cop(p.precio) : '—'}</td><td class="n" data-l="Tu precio:"><b>${u ? cop(u) : 'Consultar'}</b>${save > 0 ? `<span class="save">−${save}%</span>` : ''}</td>
-      <td class="n" data-l="Kit x10:">${dp.precio_kit ? cop(dp.precio_kit) : '—'}</td>
-      <td class="n"><div class="qty"><button data-act="ddec" data-id="${esc(p.id)}" aria-label="Quitar">−</button><span>${S.dcart[p.id] || 0}</span><button data-act="dinc" data-id="${esc(p.id)}" aria-label="Agregar">+</button></div></td></tr>`; }).join('') || '<tr><td colspan="5" class="note">Aún no hay precios cargados para tu cuenta.</td></tr>'}
+      return `<tr><td><img src="${esc(p.img)}" alt=""><b>${esc(p.nombre)}</b><div class="note">${esc(p.presentacion)}</div></td>
+      <td class="n" data-l="Público:">${p.precio ? cop(p.precio) : '—'}</td><td class="n" data-l="Tu precio por vial:"><b>${u ? cop(u) : 'Consultar'}</b>${save > 0 ? `<span class="save">−${save}%</span>` : ''}</td>
+      <td class="n" data-l="Caja x10:"><b>${kit(p) ? cop(kit(p)) : '—'}</b></td>
+      <td class="n"><div class="qty"><button data-act="ddec" data-id="${esc(p.id)}" aria-label="Quitar una caja">−</button><span>${S.dcart[p.id] || 0}</span><button data-act="dinc" data-id="${esc(p.id)}" aria-label="Agregar una caja">+</button></div></td></tr>`; }).join('') || '<tr><td colspan="5" class="note">Aún no hay precios cargados para tu cuenta.</td></tr>'}
     </tbody></table></div>
-    <div class="zfoot"><span class="price">Total: ${cop(tot)}</span>${ls.length ? (waLink('x') ? `<a class="btn wa big" href="${esc(waLink(dPedido(ls, tot)))}" target="_blank" rel="noopener">Enviar pedido al por mayor (solo viales)</a>` : `<button class="btn big" data-act="dcopy">Copiar pedido</button>`) : ''}</div></div>`;
+    <div class="zfoot"><span class="price">${cajas ? `${cajas} ${cajas === 1 ? 'caja' : 'cajas'} (${cajas * 10} viales) · ` : ''}Total: ${cop(tot)}</span>${ls.length ? (waLink('x') ? `<a class="btn wa big" href="${esc(waLink(dPedido(ls, tot)))}" target="_blank" rel="noopener">Enviar pedido al por mayor</a>` : `<button class="btn big" data-act="dcopy">Copiar pedido</button>`) : ''}</div></div>`;
 }
-const dPedido = (ls, tot) => [`Pedido de distribuidor — ${S.dist.nombre || ''} (${S.dist.empresa || ''}, ${S.dist.ciudad || ''})`, '', ...ls.map(p => `• ${S.dcart[p.id]} x ${p.nombre} — ${cop(S.dcart[p.id] * (Number(S.dprices[p.id].precio_unidad) || 0))}`), '', `Total: ${cop(tot)}`].join('\n');
+const dKit = p => { const dp = S.dprices[p.id] || {}; return Number(dp.precio_kit) || (Number(dp.precio_unidad) || 0) * 10; };
+const dPedido = (ls, tot) => [`Pedido al por mayor — ${S.dist.nombre || ''} (${S.dist.empresa || ''}, ${S.dist.ciudad || ''})`, '', ...ls.map(p => `• ${S.dcart[p.id]} ${S.dcart[p.id] === 1 ? 'caja' : 'cajas'} x10 (${S.dcart[p.id] * 10} viales) de ${p.nombre} — ${cop(S.dcart[p.id] * dKit(p))}`), '', `Total: ${cop(tot)}`].join('\n');
 const lockSvg = '<svg width="38" height="38" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>';
 async function loadDist() {
   if (!S.sb || !S.session) { S.dist = null; S.dprices = {}; renderZona(); return; }
@@ -390,7 +394,7 @@ document.addEventListener('click', async e => {
   else if (a === 'copy') { try { await navigator.clipboard.writeText(pedidoTexto()); toast('Pedido copiado'); } catch (x) { toast('No se pudo copiar'); } }
   else if (a === 'dinc') { S.dcart[id] = (S.dcart[id] || 0) + 1; renderZona(); }
   else if (a === 'ddec') { S.dcart[id] = Math.max(0, (S.dcart[id] || 0) - 1); renderZona(); }
-  else if (a === 'dcopy') { const ls = S.prods.filter(p => (S.dcart[p.id] || 0) > 0); try { await navigator.clipboard.writeText(dPedido(ls, ls.reduce((x, p) => x + S.dcart[p.id] * (Number(S.dprices[p.id].precio_unidad) || 0), 0))); toast('Pedido copiado'); } catch (x) { toast('No se pudo copiar'); } }
+  else if (a === 'dcopy') { const ls = S.prods.filter(p => (S.dcart[p.id] || 0) > 0); try { await navigator.clipboard.writeText(dPedido(ls, ls.reduce((x, p) => x + S.dcart[p.id] * dKit(p), 0))); toast('Pedido copiado'); } catch (x) { toast('No se pudo copiar'); } }
   else if (a === 'logout') { await S.sb.auth.signOut(); }
   else if (a === 'reset') { const em = $('#loginForm').email.value.trim(), m = $('#loginMsg'); if (!em) { m.className = 'formmsg err'; m.textContent = 'Escribe tu correo primero.'; return; } await S.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname + '#zona' }); m.className = 'formmsg ok'; m.textContent = 'Si el correo está registrado, te enviamos un enlace para cambiar la contraseña.'; }
 });
@@ -420,8 +424,8 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261203i', { cache: 'no-cache' });
-    const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || [];
+    const r = await fetch('data/productos.json?v=20261203j', { cache: 'no-cache' });
+    const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

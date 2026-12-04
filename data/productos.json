@@ -95,7 +95,8 @@
      "precio": 1350000,
      "img": "img/tirzepatide-100.webp"
     }
-   ]
+   ],
+   "guias": []
   },
   {
    "id": "retatrutide",
@@ -162,6 +163,16 @@
      "precio": 1100000,
      "img": "img/retatrutide-60.webp"
     }
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de Retatrutide",
+     "url": "guias/guia-retatrutide.pdf"
+    },
+    {
+     "titulo": "Sinergia metabólica: Retatrutide + Lipo-C + Tesamorelin",
+     "url": "guias/guia-sinergia-retatrutide-lipoc-tesamorelin.pdf"
+    }
    ]
   },
   {
@@ -198,6 +209,12 @@
    "objetivos": [
     "peso",
     "energia"
+   ],
+   "guias": [
+    {
+     "titulo": "Sinergia metabólica: Retatrutide + Lipo-C + Tesamorelin",
+     "url": "guias/guia-sinergia-retatrutide-lipoc-tesamorelin.pdf"
+    }
    ]
   },
   {
@@ -235,7 +252,17 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Guía clínica de CJC-1295 + Ipamorelin",
+     "url": "guias/guia-cjc-1295-ipamorelin.pdf"
+    },
+    {
+     "titulo": "Guía clínica de Ipamorelin",
+     "url": "guias/guia-ipamorelin.pdf"
+    }
+   ]
   },
   {
    "id": "tesamorelin",
@@ -271,6 +298,16 @@
    "objetivos": [
     "peso",
     "musculo"
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de Tesamorelin",
+     "url": "guias/guia-tesamorelin.pdf"
+    },
+    {
+     "titulo": "Sinergia metabólica: Retatrutide + Lipo-C + Tesamorelin",
+     "url": "guias/guia-sinergia-retatrutide-lipoc-tesamorelin.pdf"
+    }
    ]
   },
   {
@@ -302,7 +339,13 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Guía clínica de AOD-9604",
+     "url": "guias/guia-aod-9604.pdf"
+    }
+   ]
   },
   {
    "id": "ss-31",
@@ -338,7 +381,17 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Guía clínica de SS-31",
+     "url": "guias/guia-ss-31.pdf"
+    },
+    {
+     "titulo": "Sinergia mitocondrial: MOTS-c + SS-31",
+     "url": "guias/guia-sinergia-motsc-ss31.pdf"
+    }
+   ]
   },
   {
    "id": "mots-c",
@@ -371,7 +424,13 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Sinergia mitocondrial: MOTS-c + SS-31",
+     "url": "guias/guia-sinergia-motsc-ss31.pdf"
+    }
+   ]
   },
   {
    "id": "nad",
@@ -408,6 +467,12 @@
     "energia",
     "longevidad",
     "mente"
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de NAD+",
+     "url": "guias/guia-nad.pdf"
+    }
    ]
   },
   {
@@ -454,7 +519,8 @@
    ],
    "disponible": true,
    "precioKit": 0,
-   "precio": 0
+   "precio": 0,
+   "guias": []
   },
   {
    "id": "glutation",
@@ -490,7 +556,13 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Guía clínica de Glutatión",
+     "url": "guias/guia-glutation.pdf"
+    }
+   ]
   },
   {
    "id": "ghk-cu",
@@ -527,6 +599,12 @@
     "piel",
     "recuperacion",
     "longevidad"
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de GHK-Cu",
+     "url": "guias/guia-ghk-cu.pdf"
+    }
    ]
   },
   {
@@ -563,6 +641,12 @@
    "objetivos": [
     "recuperacion",
     "digestivo"
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de BPC-157",
+     "url": "guias/guia-bpc-157.pdf"
+    }
    ]
   },
   {
@@ -598,7 +682,17 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Guía clínica de BPC-157",
+     "url": "guias/guia-bpc-157.pdf"
+    },
+    {
+     "titulo": "Guía clínica de TB-500",
+     "url": "guias/guia-tb-500.pdf"
+    }
+   ]
   },
   {
    "id": "kpv",
@@ -630,7 +724,8 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": []
   },
   {
    "id": "glow",
@@ -670,7 +765,13 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Guía clínica de Glow 70 mg",
+     "url": "guias/guia-glow.pdf"
+    }
+   ]
   },
   {
    "id": "klow",
@@ -711,7 +812,13 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Guía clínica de Glow 70 mg",
+     "url": "guias/guia-glow.pdf"
+    }
+   ]
   },
   {
    "id": "kit-ghk-cu",
@@ -742,6 +849,12 @@
    ],
    "objetivos": [
     "piel"
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de GHK-Cu",
+     "url": "guias/guia-ghk-cu.pdf"
+    }
    ]
   },
   {
@@ -777,6 +890,12 @@
    "objetivos": [
     "mente",
     "animo"
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de Semax",
+     "url": "guias/guia-semax.pdf"
+    }
    ]
   },
   {
@@ -808,6 +927,12 @@
    "objetivos": [
     "animo",
     "mente"
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de Selank",
+     "url": "guias/guia-selank.pdf"
+    }
    ]
   },
   {
@@ -839,7 +964,8 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": []
   },
   {
    "id": "kisspeptin",
@@ -870,7 +996,13 @@
     }
    ],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": [
+    {
+     "titulo": "Guía clínica de Kisspeptina",
+     "url": "guias/guia-kisspeptin.pdf"
+    }
+   ]
   },
   {
    "id": "pt-141",
@@ -904,6 +1036,12 @@
    ],
    "objetivos": [
     "libido"
+   ],
+   "guias": [
+    {
+     "titulo": "Guía clínica de PT-141",
+     "url": "guias/guia-pt-141.pdf"
+    }
    ]
   },
   {
@@ -954,7 +1092,8 @@
    ],
    "disponible": true,
    "precioKit": 0,
-   "precio": 0
+   "precio": 0,
+   "guias": []
   },
   {
    "id": "pen",
@@ -971,7 +1110,8 @@
    "estado": "Accesorio.",
    "fuentes": [],
    "disponible": true,
-   "precioKit": 0
+   "precioKit": 0,
+   "guias": []
   }
  ],
  "secciones": [
@@ -1062,5 +1202,9 @@
    "Digestión e inflamación",
    "🫶"
   ]
- ]
+ ],
+ "guiaGeneral": {
+  "titulo": "Los péptidos: guía general",
+  "url": "guias/guia-peptidos.pdf"
+ }
 }

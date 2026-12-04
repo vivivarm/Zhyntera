@@ -452,3 +452,16 @@ html[data-theme=dark] .grad{background:linear-gradient(100deg,#3CCFA0 5%,#9FE3C6
 .tslog{white-space:nowrap}
 @media(max-width:520px){.tsl1{display:none}.tslog{padding:4px 10px;font-size:12px}.slogan{font-size:9.5px}}
 html[data-theme=dark] .aurora{opacity:.22}
+
+.distbtn{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1px solid rgba(212,176,106,.55);color:#E2C27E;background:rgba(212,176,106,.08);text-decoration:none;transition:background .2s,color .2s}
+.distbtn:hover,.distbtn:focus-visible{background:#D4B06A;color:#04140f}
+.distbtn .tip{position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;padding:8px 12px;border-radius:10px;background:#F3E7C8;color:#04140f;font-size:13px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s}
+.distbtn .tip::before{content:"";position:absolute;top:-5px;right:16px;width:10px;height:10px;background:#F3E7C8;transform:rotate(45deg)}
+.distbtn:hover .tip,.distbtn:focus-visible .tip{opacity:1;transform:none}
+@media(max-width:900px){.distbtn{margin-left:auto}.top .cartbtn{margin-left:8px}}
+/* Zyn flotante */
+.chatfab{animation:zbob 3.4s ease-in-out infinite}
+.zyn::after{content:"";position:absolute;right:14px;bottom:2px;width:52px;height:9px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(4px);animation:zshad 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes zbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes zshad{0%,100%{transform:scaleX(1);opacity:.6}50%{transform:scaleX(.65);opacity:.25}}
+@media (prefers-reduced-motion:reduce){.chatfab,.zyn::after{animation:none}}

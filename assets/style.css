@@ -511,3 +511,7 @@ html[data-theme=dark] .shero .tag{background:rgba(212,176,106,.15);color:#E8D29E
 html[data-theme=dark] .sheet{background:rgba(2,10,8,.65)}
 .carrier.intl{grid-column:1/-1;display:grid;gap:8px;border:1px solid rgba(212,176,106,.35)}
 .carrier.intl h3{margin:0;color:#F3E7C8}.carrier.intl p{margin:0}.carrier.intl .btn{justify-self:start;margin-top:6px}
+.shipnote{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(60,207,160,.1);border:1px solid rgba(60,207,160,.3);color:#CFEFE2;font-size:14px;margin:8px 0}
+.shipnote svg{color:#3CCFA0;flex:none;margin-top:1px}
+.dt{margin:14px 0 6px;font-size:15px;color:#F3E7C8}
+#drawer input.invalid{border-color:#E06C75}

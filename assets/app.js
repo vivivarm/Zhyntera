@@ -108,7 +108,7 @@ function pedidoTexto() {
   const out = [`Hola ${C.marca || 'Zynthera'}, quiero iniciar un protocolo personalizado con:`, ''];
   ls.forEach(l => out.push(`• ${l.c} x ${l.p.nombre} (${l.p.presentacion})${l.p.precio ? ' — ' + cop(l.p.precio * l.c) : ''}`));
   out.push('', 'Cada vial con su agua bacteriostática, jeringas y toallitas con alcohol.', 'Quiero asesoría y acompañamiento para mi protocolo.', '', `Total estimado: ${cop(tot)}${ls.some(l => !l.p.precio) ? ' (+ productos por cotizar)' : ''}`);
-  if (c.nom) out.push(`Nombre: ${c.nom}`); if (c.ciu) out.push(`Ciudad: ${c.ciu}`); if (c.dir) out.push(`Dirección: ${c.dir}`); if (c.not) out.push(`Notas: ${c.not}`);
+  out.push('', 'Mis datos:'); if (c.nom) out.push(`Nombre: ${c.nom}`); if (c.ciu) out.push(`Ciudad: ${c.ciu}`); if (c.dir) out.push(`Dirección: ${c.dir}`); if (c.mail) out.push(`Correo: ${c.mail}`); if (c.cel) out.push(`Celular: ${c.cel}`); if (c.not) out.push(`Notas: ${c.not}`);
   return out.join('\n');
 }
 function renderCart() {
@@ -118,11 +118,16 @@ function renderCart() {
   $('#cartBody').innerHTML = ls.length ? `${ls.map(l => `<div class="line"><img src="${esc(l.p.img)}" alt=""><div><b>${esc(l.p.nombre)}</b><div class="note">${l.p.precio ? cop(l.p.precio) : 'Por cotizar'}</div></div>
     <div class="qty"><button data-act="dec" data-id="${esc(l.p.id)}" aria-label="Quitar uno">−</button><span>${l.c}</span><button data-act="inc" data-id="${esc(l.p.id)}" aria-label="Agregar uno">+</button></div></div>`).join('')}
     <div class="tot"><span>Total estimado</span><span>${cop(tot)}</span></div>
-    <p class="note">Tu protocolo incluye por cada vial su agua bacteriostática, jeringas y toallitas con alcohol, en caja Zynthera, con asesoría y acompañamiento. El envío y la forma de pago se confirman por WhatsApp.</p>
-    <label>Tu nombre<input id="cNom" value="${esc(c.nom || '')}" autocomplete="name"></label>
-    <label>Ciudad<input id="cCiu" value="${esc(c.ciu || '')}" autocomplete="address-level2"></label>
-    <label>Dirección de envío<input id="cDir" value="${esc(c.dir || '')}" autocomplete="street-address"></label>
-    <label>Notas<textarea id="cNot">${esc(c.not || '')}</textarea></label>
+    <p class="note">Tu protocolo incluye por cada vial su agua bacteriostática, jeringas y toallitas con alcohol, en caja Zynthera, con asesoría y acompañamiento. El costo del envío y la forma de pago se confirman por WhatsApp.</p>
+    <p class="shipnote"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8" fill="currentColor"/><circle cx="17" cy="18" r="1.8" fill="currentColor"/></svg><span>En la mayoría de ciudades de Colombia tu pedido llega <b>al día hábil siguiente</b>.</span></p>
+    <h4 class="dt">Tus datos de envío</h4>
+    <label>Nombre completo*<input id="cNom" value="${esc(c.nom || '')}" autocomplete="name" required></label>
+    <label>Ciudad*<input id="cCiu" value="${esc(c.ciu || '')}" autocomplete="address-level2" required></label>
+    <label>Dirección*<input id="cDir" value="${esc(c.dir || '')}" autocomplete="street-address" required></label>
+    <label>Correo electrónico*<input id="cMail" type="email" value="${esc(c.mail || '')}" autocomplete="email" required></label>
+    <label>Número celular*<input id="cCel" type="tel" value="${esc(c.cel || '')}" autocomplete="tel" inputmode="tel" required></label>
+    <label>Notas<textarea id="cNot" placeholder="Indicaciones para la entrega, horario, etc.">${esc(c.not || '')}</textarea></label>
+    <p class="formmsg" id="cMsg" role="status"></p>
     ${wl ? `<a class="btn wa big w" id="waLink" href="${esc(wl)}" target="_blank" rel="noopener">Solicitar protocolo por WhatsApp</a>` : `<p class="note">El WhatsApp de la tienda aún no está configurado. Copia tu solicitud y envíala a nuestro asesor.</p>`}
     <button class="btn w" data-act="copy">Copiar solicitud</button>
     <button class="btn w" data-act="vaciar" style="color:var(--bad)">Vaciar protocolo</button>`
@@ -159,6 +164,7 @@ const FAQ = [
   ['¿Qué incluye la caja del protocolo?', 'Cada vial de producto (polvo liofilizado) viene con su vial de agua bacteriostática, jeringas y toallitas con alcohol, en caja Zynthera.'],
   ['¿Cuál es la diferencia con la compra al por mayor?', 'El protocolo es para clientes finales e incluye caja, accesorios y acompañamiento. La compra al por mayor es para distribuidores y mayoristas: solo los viales, en cajas de 10, con precios especiales en la zona de distribuidores y mayoristas.'],
   ['¿A dónde envían?', 'Despachamos a toda Colombia con Inter Rapidísimo, que tiene cobertura en más de 1.100 municipios, y también hacemos envíos al exterior, en especial a Latinoamérica. Te compartimos la guía para que rastrees tu envío.'],
+  ['¿Cuánto tarda en llegar mi pedido?', 'En la mayoría de ciudades de Colombia tu protocolo llega al día hábil siguiente al despacho. Los pedidos al por mayor llegan en máximo 2 a 3 días hábiles. Los envíos internacionales dependen del país de destino.'],
   ['¿Hacen envíos internacionales?', 'Sí. Escríbenos con tu país y tu pedido y te confirmamos la transportadora, el costo, los tiempos y la forma de pago. Cada país tiene sus propias normas de importación: verifica que el producto pueda ingresar al tuyo antes de comprar.'],
   ['¿Qué significa el medidor de evidencia?', 'Indica qué tan probado está cada producto en personas: desde evidencia limitada (estudios en animales o laboratorio) hasta aprobado (principio activo aprobado por una agencia sanitaria para una indicación específica).'],
   ['¿Me acompañan durante el proceso?', 'Sí. Nuestro personal está certificado en el uso de péptidos y te acompaña durante todo el proceso, en cada tratamiento y en cada protocolo.'],
@@ -269,7 +275,7 @@ function renderZona() {
   const kit = p => { const dp = S.dprices[p.id]; return Number(dp.precio_kit) || (Number(dp.precio_unidad) || 0) * 10; };
   const ls = rows.filter(p => (S.dcart[p.id] || 0) > 0), tot = ls.reduce((a, p) => a + S.dcart[p.id] * kit(p), 0), cajas = ls.reduce((a, p) => a + S.dcart[p.id], 0);
   box.innerHTML = `<div class="zdash"><div class="zhead"><div><span class="eyebrow">Zona de distribuidores y mayoristas</span><h2>Hola, ${esc(S.dist.nombre || 'distribuidor')}</h2><p class="sub" style="margin-top:6px">${esc(S.dist.empresa || '')}${S.dist.ciudad ? ' · ' + esc(S.dist.ciudad) : ''}</p></div><button class="btn" data-act="logout">Cerrar sesión</button></div>
-    <p class="znote">La venta al por mayor es por <b>cajas de 10 viales</b> (solo viales, sin accesorios). Elige cuántas cajas quieres de cada producto.</p>
+    <p class="znote">La venta al por mayor es por <b>cajas de 10 viales</b> (solo viales, sin accesorios). Elige cuántas cajas quieres de cada producto. Tus pedidos llegan en <b>máximo 2 a 3 días hábiles</b>.</p>
     <div style="overflow-x:auto"><table class="ztable"><thead><tr><th>Producto</th><th class="n">Precio público</th><th class="n">Tu precio por vial</th><th class="n">Caja x10</th><th class="n">Cajas</th></tr></thead><tbody>
     ${rows.map(p => { const dp = S.dprices[p.id], u = Number(dp.precio_unidad) || 0, save = p.precio && u ? Math.round((1 - u / p.precio) * 100) : 0;
       return `<tr><td><img src="${esc(p.img)}" alt=""><b>${esc(p.nombre)}</b><div class="note">${esc(p.presentacion)}</div></td>
@@ -356,7 +362,7 @@ async function comoPido() {
   opts([{ t: 'Ver mi protocolo', go: () => openCart(true) }, { t: 'Ver productos', go: productos }, asesorOpt('Hola, quiero asesoría para iniciar un protocolo'), { t: 'Menú', go: () => menu() }]);
 }
 async function envios() {
-  await say('Enviamos a toda Colombia con <b>Inter Rapidísimo</b>, que llega a más de 1.100 municipios, y también hacemos <b>envíos al exterior</b>, en especial a Latinoamérica. Cuando despachamos te compartimos la guía para que rastrees tu pedido.');
+  await say('Enviamos a toda Colombia con <b>Inter Rapidísimo</b>, que llega a más de 1.100 municipios, y también hacemos <b>envíos al exterior</b>, en especial a Latinoamérica. En la mayoría de ciudades de Colombia tu pedido llega al día hábil siguiente, y los pedidos al por mayor en máximo 2 a 3 días hábiles. Cuando despachamos te compartimos la guía para que rastrees tu pedido.');
   opts([{ t: '¿Cuánto cuesta el envío?', go: async () => { await say('El valor depende de tu ciudad y del tamaño del pedido. Un asesor te lo confirma con tu pedido.'); opts([asesorOpt('Hola, quiero saber el valor del envío a mi ciudad'), { t: 'Menú', go: () => menu() }]); } }, { t: 'Menú', go: () => menu() }]);
 }
 async function distribuidor() {
@@ -418,11 +424,19 @@ document.addEventListener('click', async e => {
   else if (a === 'logout') { await S.sb.auth.signOut(); }
   else if (a === 'reset') { const em = $('#loginForm').email.value.trim(), m = $('#loginMsg'); if (!em) { m.className = 'formmsg err'; m.textContent = 'Escribe tu correo primero.'; return; } await S.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname + '#zona' }); m.className = 'formmsg ok'; m.textContent = 'Si el correo está registrado, te enviamos un enlace para cambiar la contraseña.'; }
 });
+function datosPedidoOk() {
+  const req = [['cNom', v => v.trim().length > 2], ['cCiu', v => v.trim().length > 1], ['cDir', v => v.trim().length > 4], ['cMail', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())], ['cCel', v => v.replace(/\D/g, '').length >= 7]];
+  let ok = true; req.forEach(([id, f]) => { const el = $('#' + id); const bad = !el || !f(el.value); if (el) el.classList.toggle('invalid', bad); if (bad) ok = false; });
+  const m = $('#cMsg'); if (m) { m.className = ok ? 'formmsg' : 'formmsg err'; m.textContent = ok ? '' : 'Completa tus datos de envío para enviar la solicitud.'; }
+  if (!ok) { const f = $('#drawer .invalid'); if (f) f.focus(); }
+  return ok;
+}
+document.addEventListener('click', e => { const w = e.target.closest('#waLink, [data-act=copy]'); if (w && w.closest('#drawer') && !datosPedidoOk()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { S.q = t.value; renderGrid(); }
   else if (t.id === 'goalSel') { S.obj = t.value; renderFilters(); renderGrid(); if (S.obj) setTimeout(() => $('#goalInfo').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
-  else if (['cNom', 'cCiu', 'cDir', 'cNot'].includes(t.id)) { S.cli = { nom: $('#cNom').value, ciu: $('#cCiu').value, dir: $('#cDir').value, not: $('#cNot').value }; const w = $('#waLink'); if (w) w.href = waLink(pedidoTexto()); }
+  else if (['cNom', 'cCiu', 'cDir', 'cMail', 'cCel', 'cNot'].includes(t.id)) { S.cli = { nom: $('#cNom').value, ciu: $('#cCiu').value, dir: $('#cDir').value, mail: $('#cMail').value, cel: $('#cCel').value, not: $('#cNot').value }; t.classList.remove('invalid'); if ($('#cMsg') && $('#cMsg').textContent) datosPedidoOk(); const w = $('#waLink'); if (w) w.href = waLink(pedidoTexto()); }
 });
 document.addEventListener('submit', e => { if (e.target.id === 'coaForm') return submitCoa(e); if (e.target.id === 'distForm') submitDist(e); else if (e.target.id === 'loginForm') login(e); });
 document.addEventListener('keydown', e => {
@@ -471,7 +485,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206k', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206l', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

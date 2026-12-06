@@ -535,3 +535,7 @@ html[data-theme=dark] .sheet{background:rgba(2,6,10,.65)}
 .brand .wm{display:block;height:20px;width:auto;border-radius:0;box-shadow:none;filter:drop-shadow(0 1px 6px rgba(212,176,106,.25))}
 .brand small{margin-top:5px;padding-left:2px}
 @media (max-width:520px){.brand .wm{height:16px}}
+/* Letra del logo más alta y condensada (como en el pie de página) */
+.brand .wm{height:22px;width:146px;object-fit:fill}
+footer .brand .wm{height:20px;width:133px}
+@media (max-width:520px){.brand .wm{height:18px;width:120px}}

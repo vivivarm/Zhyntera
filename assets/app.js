@@ -163,7 +163,7 @@ const FAQ = [
   ['¿Me acompañan durante el proceso?', 'Sí. Nuestro personal está certificado en el uso de péptidos y te acompaña durante todo el proceso, en cada tratamiento y en cada protocolo.'],
   ['¿Por qué no publican dosis?', 'Porque no existen dosis estándar: cada cuerpo es distinto. Cada protocolo se personaliza a partir de un análisis inicial de tu caso y del concepto profesional de nuestro equipo.'],
   ['¿Cómo me vuelvo distribuidor o mayorista?', 'Diligencia la solicitud de distribuidor o mayorista. Revisamos tu información y, si es aprobada, te damos acceso a la zona de distribuidores y mayoristas con precios especiales.'],
-  ['¿Puedo ver el certificado de análisis de mi producto?', 'Sí. Compartimos el certificado de análisis (COA) del mismo lote que compras, emitido por un laboratorio independiente, con la pureza y el número de lote. Puedes verificarlo en la web del laboratorio. Solicítalo en la sección Calidad.'],
+  ['¿Puedo ver el certificado de análisis de mi producto?', 'Sí. Compartimos el certificado de análisis (COA) del mismo lote que compras, emitido por un laboratorio independiente, con la pureza y el número de lote. Puedes verificarlo en la web del laboratorio. Solicítalo en la sección Calidad con el producto, la fecha de tu compra y tu correo.'],
   ['¿Por qué los viales llegan en polvo y no listos para usar?', 'Los péptidos se despachan liofilizados (en polvo), su forma más estable, que no requiere cadena de frío durante el envío. Así ves la calidad y el color del polvo, y te acompañamos en el proceso de reconstitución.'],
   ['¿Los miligramos del vial son la dosis?', 'No. Los mg indican la cantidad de péptido que contiene el vial, no la dosis ni el volumen de líquido. La forma de uso la define tu asesor según tu análisis inicial.'],
   ['¿Qué es una mezcla, como CJC-1295 + Ipamorelin o Glow?', 'Es un vial que combina dos o más péptidos. En la ficha verás la cantidad total y los componentes; las proporciones no siempre son iguales entre ellos.'],
@@ -188,18 +188,21 @@ function renderFaq() {
 
 /* ---------------- Calidad / COA ---------------- */
 function renderCalidad() {
+  const fi = $('#coaForm [name=fecha]'); if (fi) fi.max = new Date().toISOString().slice(0, 10);
   const labs = C.laboratorios && C.laboratorios.length ? C.laboratorios : ['Janoshik Analytical'];
   $('#labs').innerHTML = labs.map(l => `<span>${esc(l)}</span>`).join('');
   $('#coaProd').innerHTML = S.grupos.filter(g => !g.accesorio).map(g => `<option>${esc(g.nombre)}</option>`).join('');
 }
 function submitCoa(e) {
   e.preventDefault();
-  const f = e.target, m = $('#coaMsg'), lote = f.lote.value.trim();
-  if (!lote) { f.lote.classList.add('invalid'); m.className = 'formmsg err'; m.textContent = 'Escribe el número de lote.'; return; }
-  f.lote.classList.remove('invalid');
-  const l = waLink(`Hola ${C.marca}, quiero el certificado de análisis (COA) de mi producto.\nProducto: ${f.producto.value}\nLote: ${lote}`);
+  const f = e.target, m = $('#coaMsg'), fecha = f.fecha.value, correo = f.correo.value.trim();
+  const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+  f.fecha.classList.toggle('invalid', !fecha); f.correo.classList.toggle('invalid', !okMail);
+  if (!fecha || !okMail) { m.className = 'formmsg err'; m.textContent = !fecha ? 'Elige la fecha de tu compra.' : 'Escribe un correo válido.'; return; }
+  const fd = new Date(fecha + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+  const l = waLink(`Hola ${C.marca}, quiero el certificado de análisis (COA) de mi producto.\nProducto: ${f.producto.value}\nFecha de compra: ${fd}\nCorreo: ${correo}`);
   m.className = 'formmsg ok';
-  m.innerHTML = l ? `<a class="btn wa w" href="${esc(l)}" target="_blank" rel="noopener">Abrir WhatsApp con tu solicitud</a>` : 'Escríbenos por el asistente Zyn con tu número de lote.';
+  m.innerHTML = l ? `<a class="btn wa w" href="${esc(l)}" target="_blank" rel="noopener">Abrir WhatsApp con tu solicitud</a>` : 'Escríbenos por el asistente Zyn con la fecha de tu compra y tu correo.';
 }
 
 /* ---------------- Testimonios (solo reales, desde data/testimonios.json) ---------------- */
@@ -466,7 +469,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206g', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206h', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

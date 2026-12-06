@@ -38,6 +38,8 @@ function addCtl(p) {
   if (c) return `<div class="qty"><button data-act="dec" data-id="${esc(p.id)}" aria-label="Quitar uno">−</button><span>${c}</span><button data-act="inc" data-id="${esc(p.id)}" aria-label="Agregar uno">+</button></div>`;
   return `<button class="btn pri" data-act="inc" data-id="${esc(p.id)}">${p.accesorio ? 'Agregar' : 'Al protocolo'}</button>`;
 }
+const conAgua = g => !g.accesorio && !['lipo-c', 'kit-ghk-cu'].includes(g.padre || g.id);
+const AGUA = '<div class="freewater"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="currentColor"/></svg><span><b>Incluye agua bacteriostática gratis</b></span></div>';
 const priceHtml = p => p.precio ? `<span class="price">${cop(p.precio)}</span>` : `<span class="price ask">Consultar precio</span>`;
 const mgOf = g => { if (g.mg) return g.mg; const pr = g.presentacion || ''; const m = pr.match(/\d+(?:[.,]\d+)?\s?mg\b(?:\s*\([^)]*\))?/i) || pr.match(/\d+(?:[.,]\d+)?\s?ml\b/i); return m ? m[0] : ''; };
 const doseChips = (g, it) => g.accesorio ? '' : `<div class="avail"><span>${g.items.length > 1 ? 'Presentaciones disponibles' : 'Presentación disponible'}</span><div class="doses" role="group" aria-label="Presentaciones disponibles">${g.items.length > 1 ? g.items.map(x => `<button class="dose" data-var="${esc(x.id)}" data-grp="${esc(g.id)}" aria-pressed="${x.id === it.id}">${esc(x.dosis)}</button>`).join('') : `<span class="dose static">${esc(mgOf(g) || 'Consultar mg')}</span>`}</div></div>`;
@@ -47,7 +49,7 @@ function card(g) {
   <div class="pb"><h3>${esc(g.nombre)}</h3><div class="pres">${esc(g.items.length > 1 ? p.dosis + ' · ' + g.presentacion : g.presentacion)}</div>${doseChips(g, p)}${evTag(g.evidencia)}
   ${(g.objetivos || []).length ? `<div class="otags">${g.objetivos.map(o => `<span>${esc(objName(o))}</span>`).join('')}</div>` : ''}
   <p class="que">${esc(g.que)}</p>
-  <div class="prow">${priceHtml(p)}</div>
+  ${conAgua(g) ? AGUA : ''}<div class="prow">${priceHtml(p)}</div>
   <div class="acts"><button class="btn" data-open="${esc(p.id)}">Ver ficha</button>${addCtl(p)}</div></div></article>`;
 }
 function renderGrid() {
@@ -76,6 +78,7 @@ function openSheet(id) {
     <div class="prow" style="margin:16px 0 14px">${priceHtml(p)}${p.precioKit ? `<span class="kit" style="color:#55665D">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
     <div style="display:grid">${addCtl(p)}</div></div></div>
     <div class="sbody">
+      ${conAgua(p) ? AGUA : ''}
       <div class="sec"><h3>QUÉ ES</h3><p>${esc(p.que)}</p>${p.nota ? `<p class="note" style="font-size:15px">${esc(p.nota)}</p>` : ''}</div>
       ${(p.objetivos || []).length ? `<div class="sec"><h3>OBJETIVOS EN ESTUDIO</h3><div class="otags">${p.objetivos.map(o => `<span>${esc(objName(o))}</span>`).join('')}</div></div>` : ''}
       ${(p.estudiado || []).length ? `<div class="sec"><h3>QUÉ SE HA ESTUDIADO</h3><ul class="goals">${(p.estudiado || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
@@ -426,7 +429,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206a', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206b', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

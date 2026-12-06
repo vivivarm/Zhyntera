@@ -472,3 +472,8 @@ html[data-theme=dark] .aurora{opacity:.22}
 .chatfab .zmark{border-color:#5AA9FF!important;box-shadow:0 14px 30px rgba(3,12,30,.55),0 0 0 4px rgba(90,169,255,.14)}
 .chatfab .zring{border-color:rgba(90,169,255,.6)}
 .chatfab .zlabel{background:#0A1F3D;color:#D6E9FF}
+.freewater{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(90,169,255,.18),rgba(90,169,255,.06));border:1px solid rgba(90,169,255,.45);color:#CFE6FF;font-size:13.5px}
+.freewater svg{color:#5AA9FF;flex:none}.freewater b{font-weight:800;letter-spacing:.01em}
+.waterbanner{display:flex;align-items:center;gap:16px;margin-top:22px;padding:18px 22px;border-radius:20px;background:linear-gradient(90deg,#0A1F3D,#0b3d2e);border:1px solid rgba(212,176,106,.45);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.waterbanner svg{color:#5AA9FF;flex:none}.waterbanner p{margin:0;display:grid;gap:4px}
+.waterbanner b{font-size:clamp(16px,2.2vw,20px);font-weight:800;color:#F3E7C8}.waterbanner span{color:#CFE0D8;font-size:14.5px}

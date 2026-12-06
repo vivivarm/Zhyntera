@@ -1,6 +1,6 @@
-# Zynthera Performance · Sitio web
+# Zynthera Labs · Sitio web
 
-Sitio de catálogo de Zynthera Performance: fichas de producto con fuentes científicas, pedidos por WhatsApp, envíos con Inter Rapidísimo, formulario de distribuidores, zona privada de distribuidores y asistente "Zyn".
+Sitio de catálogo de Zynthera Labs: fichas de producto con fuentes científicas, pedidos por WhatsApp, envíos con Inter Rapidísimo, formulario de distribuidores, zona privada de distribuidores y asistente "Zyn".
 
 Publicado con **GitHub Pages**: `https://vivivarm.github.io/Zhyntera/`
 

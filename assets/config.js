@@ -2,7 +2,7 @@
    CONFIGURACIÓN DE ZYNTHERA — edita solo este archivo
    ========================================================= */
 window.ZYN_CONFIG = {
-  marca: "Zynthera Performance",
+  marca: "Zynthera Labs",
   lema: "Potenciando tu evolución física",
   anioFundacion: 2024,
 

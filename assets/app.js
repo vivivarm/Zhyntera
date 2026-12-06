@@ -360,7 +360,7 @@ async function envios() {
   opts([{ t: '¿Cuánto cuesta el envío?', go: async () => { await say('El valor depende de tu ciudad y del tamaño del pedido. Un asesor te lo confirma con tu pedido.'); opts([asesorOpt('Hola, quiero saber el valor del envío a mi ciudad'), { t: 'Menú', go: () => menu() }]); } }, { t: 'Menú', go: () => menu() }]);
 }
 async function distribuidor() {
-  await say('¡Qué bien! La compra <b>al por mayor</b> es para distribuidores y mayoristas (estéticas, centros de bienestar y emprendedores): solo los viales, en cajas de 10, con precios especiales en tu zona privada, material de marca y capacitación.');
+  await say('¡Qué bien! La compra <b>al por mayor</b> es para distribuidores y mayoristas en Colombia y otros países (estéticas, centros de bienestar y emprendedores): solo los viales, en cajas de 10, con precios especiales en tu zona privada, material de marca y capacitación.');
   opts([{ t: 'Diligenciar solicitud', go: () => { toggleChat(false); location.hash = '#distribuidores'; } }, { t: 'Ya soy distribuidor o mayorista', go: () => { toggleChat(false); location.hash = '#zona'; } }, asesorOpt('Hola, quiero ser distribuidor o mayorista de Zynthera'), { t: 'Menú', go: () => menu() }]);
 }
 async function acompana() {
@@ -471,7 +471,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206i', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206j', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

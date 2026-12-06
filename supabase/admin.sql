@@ -73,3 +73,56 @@ create policy "fotos catalogo lectura" on storage.objects for select using (buck
 drop policy if exists "fotos catalogo admin" on storage.objects;
 create policy "fotos catalogo admin" on storage.objects for all to authenticated
   using (bucket_id = 'catalogo' and public.is_admin()) with check (bucket_id = 'catalogo' and public.is_admin());
+
+-- 6) Pedidos de protocolo (la página los guarda; solo administradores los ven)
+create table if not exists pedidos (
+  id        bigint generated always as identity primary key,
+  creado    timestamptz default now(),
+  nombre    text not null,
+  ciudad    text,
+  direccion text,
+  correo    text,
+  celular   text,
+  notas     text,
+  items     jsonb not null default '[]',
+  total     numeric default 0,
+  estado    text default 'nuevo',
+  guia      text
+);
+alter table pedidos enable row level security;
+drop policy if exists "cualquiera crea pedido" on pedidos;
+create policy "cualquiera crea pedido" on pedidos for insert to anon, authenticated with check (estado = 'nuevo' and guia is null);
+drop policy if exists "admin pedidos" on pedidos;
+create policy "admin pedidos" on pedidos for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant insert on pedidos to anon, authenticated;
+grant select, update, delete on pedidos to authenticated;
+
+-- 7) Biblioteca de certificados de análisis (COA)
+create table if not exists coas (
+  id             bigint generated always as identity primary key,
+  creado         timestamptz default now(),
+  producto_id    text not null,
+  producto       text,
+  lote           text,
+  laboratorio    text,
+  fecha_analisis date,
+  pureza         text,
+  archivo_url    text not null,
+  publicado      boolean default true
+);
+alter table coas enable row level security;
+drop policy if exists "coas publicos" on coas;
+create policy "coas publicos" on coas for select using (publicado or public.is_admin());
+drop policy if exists "admin coas" on coas;
+create policy "admin coas" on coas for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select on coas to anon, authenticated;
+grant insert, update, delete on coas to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
+insert into storage.buckets (id, name, public) values ('coa', 'coa', true)
+on conflict (id) do update set public = true;
+drop policy if exists "coa lectura" on storage.objects;
+create policy "coa lectura" on storage.objects for select using (bucket_id = 'coa');
+drop policy if exists "coa admin" on storage.objects;
+create policy "coa admin" on storage.objects for all to authenticated
+  using (bucket_id = 'coa' and public.is_admin()) with check (bucket_id = 'coa' and public.is_admin());

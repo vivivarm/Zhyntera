@@ -88,6 +88,7 @@ function openSheet(id) {
       ${(p.estudiado || []).length ? `<div class="sec"><h3>QUÉ SE HA ESTUDIADO</h3><ul class="goals">${(p.estudiado || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
       ${p.dato ? `<div class="fact"><b class="grad">${esc(p.dato.valor)}</b>${esc(p.dato.texto)}</div>` : ''}
       ${p.accesorio ? '' : `<div class="sec"><h3>ESTADO REGULATORIO</h3><div class="status">${dots(p.evidencia)}<span>${esc(p.estado)}</span></div></div>`}
+      ${p.accesorio ? '' : (() => { const cs = (S.coas || []).filter(c => c.producto_id === p.padre); return `<div class="sec"><h3>CERTIFICADOS DE ANÁLISIS (COA)</h3>${cs.length ? `<div class="gdl">${cs.map(coaRow).join('')}</div>` : ''}<p class="note" style="margin-top:10px;font-size:14px">${cs.length ? 'Cada certificado corresponde a un lote. ' : ''}¿Quieres el COA del lote de tu compra? <a href="#calidad" data-act="closesheet">Solicítalo aquí</a>.</p></div>`; })()}
       ${p.accesorio ? '' : `<div class="sec"><h3>GUÍAS CLÍNICAS PARA DESCARGAR</h3><div class="gdl">${[...(p.guias || []), ...(S.guiaGeneral ? [S.guiaGeneral] : [])].map(gd => `<a class="gdoc" href="${esc(gd.url)}" target="_blank" rel="noopener" download><span class="gpdf">PDF</span><span><b>${esc(gd.titulo)}</b><small>Información clínica · sin dosis</small></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('')}</div><p class="note" style="margin-top:10px;font-size:14px">Las guías no incluyen dosis: tu protocolo lo define nuestro equipo tras tu análisis inicial.</p></div>`}
       ${(p.fuentes || []).length ? `<div class="sec"><h3>FUENTES</h3><ol class="src">${(p.fuentes || []).map(s => safeUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titulo)}</a></li>` : '').join('')}</ol></div>` : ''}
       <p class="note">${esc(C.aviso)}</p>
@@ -214,6 +215,15 @@ function submitCoa(e) {
 }
 
 /* ---------------- Testimonios (solo reales, desde data/testimonios.json) ---------------- */
+async function loadCoas() {
+  if (!S.sb) return;
+  try { const { data } = await S.sb.from('coas').select('producto_id,producto,lote,laboratorio,fecha_analisis,pureza,archivo_url').eq('publicado', true).order('fecha_analisis', { ascending: false, nullsFirst: false }); S.coas = data || []; renderCoaLib(); if (S.sheet) openSheet(S.sheet); } catch (e) {}
+}
+const coaRow = c => `<a class="gdoc" href="${esc(c.archivo_url)}" target="_blank" rel="noopener"><span class="gpdf">COA</span><span><b>${esc(c.producto || '')}${c.lote ? ' · Lote ' + esc(c.lote) : ''}</b><small>${esc([c.laboratorio, c.pureza ? 'Pureza ' + c.pureza : '', c.fecha_analisis ? new Date(c.fecha_analisis + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }) : ''].filter(Boolean).join(' · '))}</small></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
+function renderCoaLib() {
+  const w = $('#coaLibWrap'); if (!w) return; const cs = S.coas || [];
+  w.hidden = !cs.length; $('#coaLib').innerHTML = cs.slice(0, 12).map(coaRow).join('');
+}
 async function loadTestimoniosDb() {
   if (!S.sb) return;
   try { const { data } = await S.sb.from('testimonios').select('nombre,ciudad,tipo,texto').eq('publicado', true).eq('autorizado', true).order('creado', { ascending: false }); if (data && data.length) { S.testDb = data; renderTestimonios(); } } catch (e) {}
@@ -431,7 +441,15 @@ function datosPedidoOk() {
   if (!ok) { const f = $('#drawer .invalid'); if (f) f.focus(); }
   return ok;
 }
-document.addEventListener('click', e => { const w = e.target.closest('#waLink, [data-act=copy]'); if (w && w.closest('#drawer') && !datosPedidoOk()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('click', e => { const w = e.target.closest('#waLink, [data-act=copy]'); if (!w || !w.closest('#drawer')) return; if (!datosPedidoOk()) { e.preventDefault(); e.stopImmediatePropagation(); return; } savePedido(); }, true);
+function savePedido() {
+  if (!S.sb) return;
+  const c = S.cli || {}, ls = lines();
+  const items = ls.map(l => ({ id: l.p.id, nombre: l.p.nombre, cantidad: l.c, precio: l.p.precio || 0 }));
+  const key = JSON.stringify([c, items]); if (S.lastPedido === key) return; S.lastPedido = key;
+  const total = items.reduce((a, i) => a + i.cantidad * i.precio, 0);
+  S.sb.from('pedidos').insert({ nombre: (c.nom || '').trim(), ciudad: (c.ciu || '').trim(), direccion: (c.dir || '').trim(), correo: (c.mail || '').trim(), celular: (c.cel || '').trim(), notas: (c.not || '').trim(), items, total }).then(({ error }) => { if (error) { console.warn('pedido no guardado', error.message); S.lastPedido = null; } });
+}
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { S.q = t.value; renderGrid(); }
@@ -485,7 +503,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206m', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206n', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
@@ -500,7 +518,7 @@ async function init() {
       const timeout = new Promise(r => setTimeout(() => r({ data: null }), 8000));
       const { data: cat } = await Promise.race([S.sb.from('catalogo').select('datos,orden').eq('activo', true).order('orden'), timeout]);
       if (cat && cat.length) { setCatalog(cat.map(r => r.datos)); for (const k in S.cart) if (!byId(k)) delete S.cart[k]; renderHero(); renderAll(); renderCalidad(); }
-      loadTestimoniosDb();
+      loadTestimoniosDb(); loadCoas();
     } catch (e) { console.error(e); }
   }
   if (location.hash.startsWith('#p-')) openSheet(location.hash.slice(3));

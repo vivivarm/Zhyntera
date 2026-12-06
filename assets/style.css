@@ -516,3 +516,4 @@ html[data-theme=dark] .sheet{background:rgba(2,10,8,.65)}
 .dt{margin:14px 0 6px;font-size:15px;color:#F3E7C8}
 #drawer input.invalid{border-color:#E06C75}
 .fline{margin:8px 0 0;font-size:13px;color:rgba(232,210,158,.8)}.fline b{color:#E2C27E;font-weight:600}
+.coalib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:700px){.coalib{grid-template-columns:minmax(0,1fr)}}

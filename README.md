@@ -65,4 +65,4 @@ En `assets/config.js`, lista `laboratorios`. Agrega solo los laboratorios de los
 3. Corre `supabase/hacerme-admin.sql` cambiando el correo por el tuyo.
 4. Entra a `https://vivivarm.github.io/Zhyntera/admin.html`, inicia sesión y pulsa **Cargar catálogo actual** (solo la primera vez).
 
-Desde el panel: catálogo (precios, presentaciones, fotos, agotado, ocultar, nuevos productos), precios mayoristas por caja de 10, solicitudes, distribuidores y testimonios. La página pública lee el catálogo de Supabase; si no puede, usa `data/productos.json` como respaldo.
+Desde el panel: pedidos de protocolo (estado y guía), catálogo (precios, presentaciones, fotos, agotado, ocultar, nuevos productos), precios mayoristas por caja de 10, solicitudes, distribuidores, biblioteca de COA y testimonios. La página pública lee el catálogo de Supabase; si no puede, usa `data/productos.json` como respaldo.

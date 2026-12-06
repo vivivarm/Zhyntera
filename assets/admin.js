@@ -38,7 +38,7 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
   $$('.panel').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.tab);
 }));
 
-async function loadAll() { await Promise.all([loadCat(), loadSol(), loadDist(), loadTest()]); await loadPrecios(); }
+async function loadAll() { await Promise.all([loadCat(), loadSol(), loadDist(), loadTest(), loadPed()]); await Promise.all([loadPrecios(), loadCoa()]); }
 
 /* ---------- Catálogo ---------- */
 const items = g => (g.variantes && g.variantes.length) ? g.variantes.map(v => ({ id: v.id, nombre: `${g.nombre} ${v.dosis}`, precio: v.precio, img: v.img })) : [{ id: g.id, nombre: g.nombre, precio: g.precio, img: g.img }];
@@ -263,6 +263,63 @@ function editTest(t) {
     const { error } = isNew ? await A.sb.from('testimonios').insert(d) : await A.sb.from('testimonios').update(d).eq('id', t.id);
     if (error) { $('#tmsg').className = 'msg err'; $('#tmsg').textContent = error.message; return; }
     closeModal(); toast('Testimonio guardado'); loadTest(); };
+  openModal();
+}
+
+/* ---------- Pedidos ---------- */
+const PEST = { nuevo: ['Nuevo', 'wait'], confirmado: ['Confirmado', 'wait'], pagado: ['Pagado', 'ok'], despachado: ['Despachado', 'ok'], entregado: ['Entregado', 'ok'], cancelado: ['Cancelado', 'no'] };
+async function loadPed() {
+  const { data, error } = await A.sb.from('pedidos').select('*').order('creado', { ascending: false }).limit(300);
+  const P = $('#p-ped'); if (error) { P.innerHTML = `<div class="empty">No se pudieron leer los pedidos: ${esc(error.message)}<br>¿Ya corriste la versión más reciente de <code>supabase/admin.sql</code>?</div>`; return; }
+  A.ped = data || []; $('#pedN').textContent = A.ped.filter(p => p.estado === 'nuevo').length || '';
+  const filtro = A.pedF || 'activos';
+  const vis = A.ped.filter(p => filtro === 'todos' || (filtro === 'activos' ? !['entregado', 'cancelado'].includes(p.estado) : p.estado === filtro));
+  P.innerHTML = `<div class="bar"><h2>Pedidos de protocolo</h2><select id="pedF" style="width:auto">${[['activos', 'Pendientes'], ['todos', 'Todos'], ...Object.entries(PEST).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<option value="${k}" ${k === filtro ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+  <p class="help">Cada vez que un cliente toca «Solicitar protocolo por WhatsApp», el pedido queda guardado aquí. Actualiza su estado y agrega la guía cuando lo despaches.</p>` +
+  (vis.length ? `<div class="list">${vis.map(p => { const e = PEST[p.estado] || PEST.nuevo; const tel = String(p.celular || '').replace(/\D/g, ''); const wa = tel ? 'https://wa.me/' + (tel.length === 10 ? '57' + tel : tel) : '';
+    return `<div class="row" style="align-items:flex-start"><div class="info"><b>#${p.id} · ${esc(p.nombre)} · ${cop(p.total)}</b><small>${new Date(p.creado).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' })} · ${esc(p.ciudad || '')}</small>
+      <small style="display:block;color:var(--ink);margin-top:4px">${(p.items || []).map(i => `${i.cantidad} × ${esc(i.nombre)}`).join('<br>')}</small>
+      <small style="display:block;margin-top:4px">${esc(p.direccion || '')} · ${esc(p.celular || '')} · ${esc(p.correo || '')}</small>${p.notas ? `<small style="display:block">Notas: ${esc(p.notas)}</small>` : ''}${p.guia ? `<small style="display:block;color:var(--gold2)">Guía: ${esc(p.guia)}</small>` : ''}</div>
+      <span class="pill ${e[1]}">${e[0]}</span><div class="acts">${wa ? `<a class="btn sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<select data-pest="${p.id}" style="min-height:34px;width:auto">${Object.entries(PEST).map(([k, v]) => `<option value="${k}" ${k === p.estado ? 'selected' : ''}>${v[0]}</option>`).join('')}</select><button class="btn sm" data-pguia="${p.id}">${p.guia ? 'Cambiar guía' : 'Agregar guía'}</button></div></div>`; }).join('')}</div>` : '<div class="empty">No hay pedidos en esta vista.</div>');
+  $('#pedF').onchange = e => { A.pedF = e.target.value; loadPed(); };
+  $$('[data-pest]', P).forEach(s => s.onchange = async () => { const { error } = await A.sb.from('pedidos').update({ estado: s.value }).eq('id', s.dataset.pest); if (error) return alert(error.message); toast('Estado actualizado'); loadPed(); });
+  $$('[data-pguia]', P).forEach(b => b.onclick = async () => { const p = A.ped.find(x => String(x.id) === b.dataset.pguia); const g = prompt('Número de guía de Inter Rapidísimo (u otra transportadora):', p.guia || ''); if (g === null) return; const upd = { guia: g.trim() || null }; if (g.trim() && ['nuevo', 'confirmado', 'pagado'].includes(p.estado)) upd.estado = 'despachado'; const { error } = await A.sb.from('pedidos').update(upd).eq('id', p.id); if (error) return alert(error.message); toast('Guía guardada'); loadPed(); });
+}
+
+/* ---------- COA ---------- */
+async function loadCoa() {
+  const { data, error } = await A.sb.from('coas').select('*').order('creado', { ascending: false });
+  const P = $('#p-coa'); if (error) { P.innerHTML = `<div class="empty">No se pudo leer la biblioteca de COA: ${esc(error.message)}<br>¿Ya corriste la versión más reciente de <code>supabase/admin.sql</code>?</div>`; return; }
+  A.coa = data || [];
+  P.innerHTML = `<div class="bar"><h2>Biblioteca de COA</h2><button class="btn gold" id="cNew">+ Subir COA</button></div><p class="help">Los COA publicados aparecen en la ficha de cada producto y en la sección Calidad, para que el cliente los descargue.</p>` +
+    (A.coa.length ? `<div class="list">${A.coa.map(c => `<div class="row ${c.publicado ? '' : 'off'}"><div class="info"><b>${esc(c.producto || c.producto_id)}${c.lote ? ' · Lote ' + esc(c.lote) : ''}</b><small>${esc([c.laboratorio, c.pureza ? 'Pureza ' + c.pureza : '', c.fecha_analisis].filter(Boolean).join(' · '))}</small></div><span class="pill ${c.publicado ? 'ok' : 'wait'}">${c.publicado ? 'Publicado' : 'Oculto'}</span><div class="acts"><a class="btn sm" href="${esc(c.archivo_url)}" target="_blank" rel="noopener">Ver</a><button class="btn sm" data-cpub="${c.id}">${c.publicado ? 'Ocultar' : 'Publicar'}</button><button class="btn sm danger" data-cdel="${c.id}">Eliminar</button></div></div>`).join('')}</div>` : '<div class="empty">Aún no hay COA. Sube el primero.</div>');
+  $('#cNew').onclick = newCoa;
+  $$('[data-cpub]', P).forEach(b => b.onclick = async () => { const c = A.coa.find(x => String(x.id) === b.dataset.cpub); const { error } = await A.sb.from('coas').update({ publicado: !c.publicado }).eq('id', c.id); if (error) return alert(error.message); toast('Actualizado'); loadCoa(); });
+  $$('[data-cdel]', P).forEach(b => b.onclick = async () => { if (!confirm('¿Eliminar este COA? No se puede deshacer.')) return; const { error } = await A.sb.from('coas').delete().eq('id', b.dataset.cdel); if (error) return alert(error.message); toast('Eliminado'); loadCoa(); });
+}
+function newCoa() {
+  const prods = (A.cat.length ? A.cat.map(r => r.datos) : A.base.productos).filter(g => !g.accesorio);
+  $('#mbody').innerHTML = `<h2 id="mTitle">Subir COA</h2><form id="cf">
+    <label>Producto<select name="prod">${prods.map(g => `<option value="${esc(g.id)}">${esc(g.nombre)}</option>`).join('')}</select></label>
+    <div class="grid2"><label>Presentación (opcional)<input name="pres" placeholder="Ej: 10 mg"></label><label>Número de lote<input name="lote" placeholder="Ej: MBOP4771"></label>
+    <label>Laboratorio<input name="lab" list="labsL" placeholder="Janoshik Analytical"><datalist id="labsL">${(C.laboratorios || []).map(l => `<option value="${esc(l)}">`).join('')}</datalist></label><label>Fecha del análisis<input name="fecha" type="date"></label>
+    <label>Pureza HPLC<input name="pureza" placeholder="99,52 %"></label></div>
+    <label>Archivo del certificado (PDF o imagen)<input name="file" type="file" accept="application/pdf,image/*" required></label>
+    <div class="checks"><label><input type="checkbox" name="pub" checked>Publicar en la página</label></div>
+    <p class="msg" id="cmsg"></p><div class="mfoot"><button type="button" class="btn" id="ccancel">Cancelar</button><button class="btn pri">Subir</button></div></form>`;
+  $('#ccancel').onclick = closeModal;
+  $('#cf').onsubmit = async e => { e.preventDefault(); const f = e.target, m = $('#cmsg'), file = f.file.files[0];
+    if (!file) { m.className = 'msg err'; m.textContent = 'Elige el archivo del certificado.'; return; }
+    if (file.size > 15e6) { m.className = 'msg err'; m.textContent = 'El archivo pesa más de 15 MB.'; return; }
+    m.className = 'msg'; m.textContent = 'Subiendo…';
+    const g = prods.find(x => x.id === f.prod.value); const ext = (file.name.split('.').pop() || 'pdf').toLowerCase();
+    const path = `${g.id}/${slug(f.lote.value || 'lote')}-${Date.now()}.${ext}`;
+    const up = await A.sb.storage.from('coa').upload(path, file, { contentType: file.type || 'application/pdf' });
+    if (up.error) { m.className = 'msg err'; m.textContent = 'No se pudo subir: ' + up.error.message; return; }
+    const url = A.sb.storage.from('coa').getPublicUrl(path).data.publicUrl;
+    const { error } = await A.sb.from('coas').insert({ producto_id: g.id, producto: g.nombre + (f.pres.value.trim() ? ' ' + f.pres.value.trim() : ''), lote: f.lote.value.trim() || null, laboratorio: f.lab.value.trim() || null, fecha_analisis: f.fecha.value || null, pureza: f.pureza.value.trim() || null, archivo_url: url, publicado: f.pub.checked });
+    if (error) { m.className = 'msg err'; m.textContent = error.message; return; }
+    closeModal(); toast('COA subido'); loadCoa(); };
   openModal();
 }
 

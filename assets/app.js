@@ -183,7 +183,7 @@ const FAQ = [
 function renderFaq() {
   $('#faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   $('#lema').textContent = C.lema || '';
-  $('#legal').textContent = `© ${new Date().getFullYear()} ${C.marca || 'Zynthera Labs'}. ${C.aviso || ''}`;
+  $('#legal').textContent = `© ${new Date().getFullYear()} ${C.marca || 'Zynthera Labs'}, una línea de negocio de Zynthera Performance. ${C.aviso || ''}`;
   const fc = $('#fContact'); let h = '<h4>Contacto</h4>';
   if (tel()) h += `<a href="${esc(waLink('Hola, quiero información de Zynthera'))}" target="_blank" rel="noopener">WhatsApp +${esc(tel().replace(/^(57)(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4'))}</a>`;
   if (C.ciudad) h += `<span>${esc(C.ciudad)}</span>`;
@@ -485,7 +485,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206l', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206m', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

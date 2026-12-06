@@ -135,7 +135,7 @@ function addToCart(id, d) {
 
 /* ---------------- Hero ---------------- */
 function renderHero() {
-  const pick = ['ghk-cu', 'retatrutide-20', 'bpc-157'].map(byId).filter(Boolean);
+  const pick = ['ghk-cu', 'retatrutide-20', 'glow'].map(byId).filter(Boolean);
   const hs = [270, 330, 270];
   $('#vials').innerHTML = pick.map((p, i) => `<button data-open="${esc(p.id)}" style="--h:${hs[i]}px;z-index:${[1,3,1][i]}" aria-label="Ver ficha de ${esc(p.nombre)}"><img src="${esc(p.img)}" alt=""></button>`).join('');
   $('#stN').textContent = S.grupos.length;
@@ -429,7 +429,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206c', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206d', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

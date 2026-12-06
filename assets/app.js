@@ -93,7 +93,7 @@ function openSheet(id) {
       ${(p.fuentes || []).length ? `<div class="sec"><h3>FUENTES</h3><ol class="src">${(p.fuentes || []).map(s => safeUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titulo)}</a></li>` : '').join('')}</ol></div>` : ''}
       <p class="note">${esc(C.aviso)}</p>
     </div>`;
-  $('#sheet').classList.add('on'); $('#sbox').scrollTop = 0; S.sheet = id;
+  $('#sheet').classList.add('on'); $('#sbox').scrollTop = 0; if (S.sheet !== id) track('producto', p.nombre); S.sheet = id;
   document.body.style.overflow = 'hidden';
   if (location.hash !== '#p-' + id) history.replaceState(null, '', '#p-' + id);
 }
@@ -138,6 +138,7 @@ const openCart = o => { $('#drawer').classList.toggle('open', o); $('#shade').cl
 function addToCart(id, d) {
   const p = byId(id); if (!p || (!p.disponible && d > 0)) return;
   const v = (S.cart[id] || 0) + d;
+  if (d > 0) track('carrito', p.nombre);
   if (v <= 0) delete S.cart[id]; else S.cart[id] = v;
   saveCart(); renderGrid(); renderCart(); if (S.sheet) openSheet(S.sheet);
   if (d > 0) toast(`${p.nombre} agregado a tu protocolo`);
@@ -448,6 +449,7 @@ function savePedido() {
   const items = ls.map(l => ({ id: l.p.id, nombre: l.p.nombre, cantidad: l.c, precio: l.p.precio || 0 }));
   const key = JSON.stringify([c, items]); if (S.lastPedido === key) return; S.lastPedido = key;
   const total = items.reduce((a, i) => a + i.cantidad * i.precio, 0);
+  track('pedido', `${items.length} productos`);
   S.sb.from('pedidos').insert({ nombre: (c.nom || '').trim(), ciudad: (c.ciu || '').trim(), direccion: (c.dir || '').trim(), correo: (c.mail || '').trim(), celular: (c.cel || '').trim(), notas: (c.not || '').trim(), items, total }).then(({ error }) => { if (error) { console.warn('pedido no guardado', error.message); S.lastPedido = null; } });
 }
 document.addEventListener('input', e => {
@@ -467,6 +469,33 @@ setTimeout(() => { let seen = false; try { seen = sessionStorage.getItem('zyn-hi
 $('#chatClose').addEventListener('click', () => toggleChat(false));
 $('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); });
 $('#nav').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false); if (a.getAttribute('href') === location.hash) route(); } });
+
+/* ---------------- Medición de visitas (sin cookies; solo el panel puede verla) ---------------- */
+const TZP = { Bogota: 'Colombia', Mexico_City: 'México', Monterrey: 'México', Cancun: 'México', Tijuana: 'México', Merida: 'México', Lima: 'Perú', Guayaquil: 'Ecuador', Caracas: 'Venezuela', Santiago: 'Chile', Buenos_Aires: 'Argentina', Cordoba: 'Argentina', Mendoza: 'Argentina', Panama: 'Panamá', Costa_Rica: 'Costa Rica', Guatemala: 'Guatemala', El_Salvador: 'El Salvador', Tegucigalpa: 'Honduras', Managua: 'Nicaragua', Santo_Domingo: 'Rep. Dominicana', Puerto_Rico: 'Puerto Rico', Montevideo: 'Uruguay', Asuncion: 'Paraguay', La_Paz: 'Bolivia', Sao_Paulo: 'Brasil', Havana: 'Cuba', Madrid: 'España', Canary: 'España', New_York: 'Estados Unidos', Chicago: 'Estados Unidos', Denver: 'Estados Unidos', Los_Angeles: 'Estados Unidos', Phoenix: 'Estados Unidos', Toronto: 'Canadá' };
+const TK = (() => {
+  let off = false, ses = '', pais = '', origen = 'Directo';
+  try { off = localStorage.getItem('zyn-nomedir') === '1'; } catch (x) {}
+  try { ses = sessionStorage.getItem('zyn-s') || ''; if (!ses) { ses = Math.random().toString(36).slice(2, 12); sessionStorage.setItem('zyn-s', ses); } } catch (x) { ses = Math.random().toString(36).slice(2, 12); }
+  try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; pais = TZP[tz.split('/').pop()] || (tz.startsWith('Europe/') ? 'Europa' : tz) || ''; } catch (x) {}
+  try {
+    const u = new URLSearchParams(location.search).get('utm_source');
+    let o = u || sessionStorage.getItem('zyn-o') || '';
+    if (!o && document.referrer) { const h = new URL(document.referrer).hostname; if (h !== location.hostname) o = h; }
+    if (o) sessionStorage.setItem('zyn-o', o);
+    const m = o.toLowerCase();
+    origen = !m ? 'Directo' : /instagram/.test(m) ? 'Instagram' : /facebook|fb\./.test(m) ? 'Facebook' : /google/.test(m) ? 'Google' : /whatsapp|wa\.me/.test(m) ? 'WhatsApp' : /tiktok/.test(m) ? 'TikTok' : /bing/.test(m) ? 'Bing' : m.slice(0, 60);
+  } catch (x) {}
+  const disp = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Celular' : /iPad|Tablet/i.test(navigator.userAgent) ? 'Tablet' : 'Computador';
+  return { off, ses, pais, origen, disp, cola: [] };
+})();
+function track(evento, detalle) {
+  if (TK.off) return;
+  const row = { sesion: TK.ses, evento, detalle: String(detalle || '').slice(0, 120), pais: TK.pais.slice(0, 60), origen: TK.origen, dispositivo: TK.disp };
+  if (!S.sb) { TK.cola.push(row); return; }
+  S.sb.from('visitas').insert(row).then(() => {}, () => {});
+}
+function flushTrack() { if (S.sb && TK.cola.length) { const rs = TK.cola.splice(0); S.sb.from('visitas').insert(rs).then(() => {}, () => {}); } }
+document.addEventListener('click', e => { const a = e.target.closest('a[href*="wa.me/"]'); if (a) track('whatsapp', (a.textContent || '').trim().slice(0, 60) || 'WhatsApp'); }, true);
 const VIEWS = { inicio: ['inicio', 'explora', 'testimonios'], catalogo: ['catalogo', 'evidencia'], comprar: ['modalidades'], calidad: ['calidad', 'real'], nosotros: ['historia', 'testimonios'], envios: ['envios'], distribuidores: ['distribuidores', 'zona'], faq: ['faq'] };
 const SECV = {}; Object.entries(VIEWS).forEach(([v, ids]) => ids.forEach(id => { if (!SECV[id]) SECV[id] = v; }));
 SECV.testimonios = 'nosotros';
@@ -482,7 +511,7 @@ function route2(v, target, scroll) {
   document.querySelectorAll('main > section[id]').forEach(s => { s.hidden = !show.has(s.id); });
   const mq = document.querySelector('.marquee'); if (mq) mq.hidden = v !== 'inicio';
   document.querySelectorAll('.nav a[data-view]').forEach(a => a.classList.toggle('active', a.dataset.view === v));
-  const changed = curView !== v; curView = v; requestAnimationFrame(() => document.querySelectorAll('main section:not([hidden]) .reveal').forEach(e => e.classList.add('in')));
+  const changed = curView !== v; if (changed) track('vista', v); curView = v; requestAnimationFrame(() => document.querySelectorAll('main section:not([hidden]) .reveal').forEach(e => e.classList.add('in')));
   document.querySelectorAll('main .reveal').forEach(e => e.classList.add('in'));
   if (!scroll) return;
   const el = target && document.getElementById(target);
@@ -503,7 +532,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206n', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206o', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
@@ -513,6 +542,7 @@ async function init() {
   if (C.supabaseUrl && C.supabaseAnonKey && window.supabase) {
     try {
       S.sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+      flushTrack();
       renderZona();
       S.sb.auth.onAuthStateChange((_ev, sess) => { S.session = sess; S.dcart = {}; loadDist(); });
       const timeout = new Promise(r => setTimeout(() => r({ data: null }), 8000));

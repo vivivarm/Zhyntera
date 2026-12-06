@@ -38,7 +38,7 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
   $$('.panel').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.tab);
 }));
 
-async function loadAll() { await Promise.all([loadCat(), loadSol(), loadDist(), loadTest(), loadPed()]); await Promise.all([loadPrecios(), loadCoa()]); }
+async function loadAll() { await Promise.all([loadCat(), loadSol(), loadDist(), loadTest(), loadPed()]); await Promise.all([loadPrecios(), loadCoa()]); loadVis(); }
 
 /* ---------- Catálogo ---------- */
 const items = g => (g.variantes && g.variantes.length) ? g.variantes.map(v => ({ id: v.id, nombre: `${g.nombre} ${v.dosis}`, precio: v.precio, img: v.img })) : [{ id: g.id, nombre: g.nombre, precio: g.precio, img: g.img }];
@@ -324,3 +324,34 @@ function newCoa() {
 }
 
 start();
+
+/* ---------- Visitas ---------- */
+const VNOM = { inicio: 'Inicio', catalogo: 'Catálogo', comprar: 'Cómo comprar', calidad: 'Calidad', nosotros: 'Nosotros', envios: 'Envíos', distribuidores: 'Distribuidores y mayoristas', faq: 'Preguntas' };
+const noMedir = () => { try { return localStorage.getItem('zyn-nomedir') === '1'; } catch (x) { return false; } };
+async function loadVis() {
+  const P = $('#p-vis'), dias = A.visD || 30;
+  const desde = new Date(Date.now() - dias * 864e5).toISOString();
+  P.innerHTML = '<div class="empty">Cargando visitas…</div>';
+  let rows = [], from = 0;
+  while (true) {
+    const { data, error } = await A.sb.from('visitas').select('creado,sesion,evento,detalle,pais,origen,dispositivo').gte('creado', desde).order('creado', { ascending: false }).range(from, from + 999);
+    if (error) { P.innerHTML = `<div class="empty">No se pudieron leer las visitas: ${esc(error.message)}<br>¿Ya corriste la versión más reciente de <code>supabase/admin.sql</code>?</div>`; return; }
+    rows = rows.concat(data || []); if (!data || data.length < 1000 || rows.length >= 20000) break; from += 1000;
+  }
+  const ses = new Set(rows.map(r => r.sesion)), ev = e => rows.filter(r => r.evento === e);
+  const conWa = new Set(ev('whatsapp').map(r => r.sesion)).size;
+  const cuenta = (list, key, uniq) => { const m = {}; list.forEach(r => { const k = key(r) || 'Sin dato'; if (uniq) (m[k] = m[k] || new Set()).add(r.sesion); else m[k] = (m[k] || 0) + 1; }); return Object.entries(m).map(([k, v]) => [k, uniq ? v.size : v]).sort((a, b) => b[1] - a[1]); };
+  const barras = (t, list, n = 10) => { const top = list.slice(0, n), max = Math.max(1, ...top.map(x => x[1])); return `<div class="card vbox"><h3>${t}</h3>${top.length ? top.map(([k, v]) => `<div class="vrow"><span>${esc(k)}</span><b>${v}</b><i style="width:${Math.round(v / max * 100)}%"></i></div>`).join('') : '<p class="mut">Sin datos todavía.</p>'}</div>`; };
+  const porDia = {}; for (let i = dias - 1; i >= 0; i--) porDia[new Date(Date.now() - i * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Bogota' })] = new Set();
+  rows.forEach(r => { const d = new Date(r.creado).toLocaleDateString('en-CA', { timeZone: 'America/Bogota' }); if (porDia[d]) porDia[d].add(r.sesion); });
+  const dv = Object.entries(porDia), dmax = Math.max(1, ...dv.map(x => x[1].size));
+  const kpi = (n, t) => `<div class="kpi"><b>${typeof n === 'number' ? n.toLocaleString('es-CO') : n}</b><span>${t}</span></div>`;
+  P.innerHTML = `<div class="bar"><h2>Visitas</h2><select id="visD" style="width:auto">${[[7, 'Últimos 7 días'], [30, 'Últimos 30 días'], [90, 'Últimos 90 días']].map(([k, t]) => `<option value="${k}" ${k === dias ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+  <p class="help">Solo tú ves esta información. No usa cookies ni guarda datos personales: cada visitante es una sesión anónima. El país es aproximado (por la zona horaria del dispositivo).</p>
+  <div class="kpis">${kpi(ses.size, 'Visitantes')}${kpi(ev('producto').length, 'Fichas de producto abiertas')}${kpi(ev('carrito').length, 'Productos agregados al protocolo')}${kpi(ev('whatsapp').length, 'Clics en WhatsApp')}${kpi(ev('pedido').length, 'Pedidos enviados')}${kpi((ses.size ? Math.round(conWa / ses.size * 100) : 0) + ' %', 'Visitantes que escribieron por WhatsApp')}</div>
+  <div class="card vbox"><h3>Visitantes por día</h3><div class="vdias">${dv.map(([d, v]) => `<i title="${d}: ${v.size}" style="height:${Math.max(2, Math.round(v.size / dmax * 100))}%"></i>`).join('')}</div><div class="vdl"><span>${dv[0][0]}</span><span>${dv[dv.length - 1][0]}</span></div></div>
+  <div class="vgrid">${barras('Productos más vistos', cuenta(ev('producto'), r => r.detalle))}${barras('Más agregados al protocolo', cuenta(ev('carrito'), r => r.detalle))}${barras('Países (visitantes)', cuenta(rows, r => r.pais, true))}${barras('De dónde llegan', cuenta(rows, r => r.origen, true))}${barras('Secciones visitadas', cuenta(ev('vista'), r => VNOM[r.detalle] || r.detalle))}${barras('Dispositivo', cuenta(rows, r => r.dispositivo, true))}</div>
+  <div class="card" style="margin-top:14px"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="noMedir" ${noMedir() ? 'checked' : ''} style="width:auto"> No contar mis propias visitas en este dispositivo</label><p class="help" style="margin:6px 0 0">Actívalo en tu celular y en tu computador para que tus visitas no se mezclen con las de los clientes.</p></div>`;
+  $('#visD').onchange = e => { A.visD = Number(e.target.value); loadVis(); };
+  $('#noMedir').onchange = e => { try { e.target.checked ? localStorage.setItem('zyn-nomedir', '1') : localStorage.removeItem('zyn-nomedir'); } catch (x) {} toast(e.target.checked ? 'Tus visitas ya no se cuentan en este dispositivo' : 'Tus visitas se vuelven a contar'); };
+}

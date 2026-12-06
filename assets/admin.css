@@ -63,3 +63,16 @@ td input{min-height:38px;padding:6px 10px}
 .empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
 .help{font-size:13px;color:var(--mut);margin:-6px 0 12px}
 @media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.row{flex-wrap:wrap}.row .acts{width:100%;justify-content:flex-start}.auser span{display:none}}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font:700 28px Inter;color:var(--gold2)}
+.kpi span{font-size:13px;color:var(--mut)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.vbox h3{margin:0 0 12px;font-size:15px}
+.vrow{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:5px;border-radius:8px;overflow:hidden;font-size:14px}
+.vrow span,.vrow b{position:relative;z-index:1}
+.vrow i{position:absolute;left:0;top:0;bottom:0;background:rgba(201,162,74,.16);border-radius:8px}
+.vdias{display:flex;align-items:flex-end;gap:2px;height:120px}
+.vdias i{flex:1;background:var(--gold);border-radius:3px 3px 0 0;min-width:2px;opacity:.85}
+.vdl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}

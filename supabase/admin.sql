@@ -126,3 +126,29 @@ create policy "coa lectura" on storage.objects for select using (bucket_id = 'co
 drop policy if exists "coa admin" on storage.objects;
 create policy "coa admin" on storage.objects for all to authenticated
   using (bucket_id = 'coa' and public.is_admin()) with check (bucket_id = 'coa' and public.is_admin());
+
+-- 8) Medición de visitas (sin cookies). El sitio solo puede registrar; solo el admin puede leer.
+create table if not exists visitas (
+  id          bigint generated always as identity primary key,
+  creado      timestamptz default now(),
+  sesion      text,
+  evento      text not null,
+  detalle     text,
+  pais        text,
+  origen      text,
+  dispositivo text
+);
+create index if not exists visitas_creado on visitas (creado desc);
+alter table visitas enable row level security;
+drop policy if exists "registrar visita" on visitas;
+create policy "registrar visita" on visitas for insert to anon, authenticated
+  with check (evento in ('vista','producto','carrito','whatsapp','pedido')
+    and coalesce(length(detalle),0) <= 120 and coalesce(length(sesion),0) <= 40
+    and coalesce(length(pais),0) <= 60 and coalesce(length(origen),0) <= 60 and coalesce(length(dispositivo),0) <= 20);
+drop policy if exists "admin visitas" on visitas;
+create policy "admin visitas" on visitas for select to authenticated using (public.is_admin());
+drop policy if exists "admin borra visitas" on visitas;
+create policy "admin borra visitas" on visitas for delete to authenticated using (public.is_admin());
+grant insert on visitas to anon, authenticated;
+grant select, delete on visitas to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;

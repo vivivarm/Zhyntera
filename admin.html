@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/admin.css?v=20261206b">
+<link rel="stylesheet" href="assets/admin.css?v=20261206c">
 </head>
 <body>
 <header class="ahead">
@@ -38,6 +38,7 @@
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="ped" aria-selected="true">Pedidos <span class="badge" id="pedN"></span></button>
       <button role="tab" data-tab="cat">Catálogo</button>
+      <button role="tab" data-tab="vis">Visitas</button>
       <button role="tab" data-tab="pm">Precios mayoristas</button>
       <button role="tab" data-tab="sol">Solicitudes <span class="badge" id="solN"></span></button>
       <button role="tab" data-tab="dist">Distribuidores</button>
@@ -50,6 +51,7 @@
     <div class="panel" id="p-sol" hidden></div>
     <div class="panel" id="p-dist" hidden></div>
     <div class="panel" id="p-coa" hidden></div>
+    <div class="panel" id="p-vis" hidden></div>
     <div class="panel" id="p-test" hidden></div>
   </section>
 </main>
@@ -59,6 +61,6 @@
 
 <script src="assets/config.js?v=20261206b"></script>
 <script src="assets/vendor/supabase.js?v=20261206b"></script>
-<script src="assets/admin.js?v=20261206b"></script>
+<script src="assets/admin.js?v=20261206c"></script>
 </body>
 </html>

@@ -144,7 +144,7 @@ function renderHero() {
     st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; v.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
     st.addEventListener('mouseleave', () => v.style.transform = '');
   }
-  const words = ['Protocolos 100 % personalizados', 'Pureza HPLC 99 % garantizada', 'COA del lote que compras, verificable en el laboratorio', 'Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores', 'Medidor de evidencia en cada producto'];
+  const words = ['Protocolos 100 % personalizados', 'Pureza HPLC 99 % garantizada', 'COA del lote que compras, verificable en el laboratorio', 'Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores y mayoristas', 'Medidor de evidencia en cada producto'];
   $('#mtrack').innerHTML = [...words, ...words].map(w => `<span>${esc(w)}</span>`).join('');
   $('#legend').innerHTML = [4,3,2,1].map(n => `<div class="lg reveal"><span class="n">0${n}</span>${dots(n)}<h3>${esc(S.niveles[n][0])}</h3><p>${esc(S.niveles[n][1])}</p></div>`).join('');
 }
@@ -153,12 +153,12 @@ function renderHero() {
 const FAQ = [
   ['¿Cómo funciona un protocolo?', 'Eliges los productos con el botón «Al protocolo» y nos envías la solicitud por WhatsApp. Un asesor revisa tu caso, diseña tu protocolo personalizado y te acompaña hasta alcanzar tus objetivos.'],
   ['¿Qué incluye la caja del protocolo?', 'Cada vial de producto (polvo liofilizado) viene con su vial de agua bacteriostática, jeringas y toallitas con alcohol, en caja Zynthera.'],
-  ['¿Cuál es la diferencia con la compra al por mayor?', 'El protocolo es para clientes finales e incluye caja, accesorios y acompañamiento. La compra al por mayor es para distribuidores: solo los viales, con precios especiales en la zona de distribuidores.'],
+  ['¿Cuál es la diferencia con la compra al por mayor?', 'El protocolo es para clientes finales e incluye caja, accesorios y acompañamiento. La compra al por mayor es para distribuidores y mayoristas: solo los viales, en cajas de 10, con precios especiales en la zona de distribuidores y mayoristas.'],
   ['¿A dónde envían?', 'Despachamos a toda Colombia con Inter Rapidísimo, que tiene cobertura en más de 1.100 municipios. Te compartimos la guía para que rastrees tu envío.'],
   ['¿Qué significa el medidor de evidencia?', 'Indica qué tan probado está cada producto en personas: desde evidencia limitada (estudios en animales o laboratorio) hasta aprobado (principio activo aprobado por una agencia sanitaria para una indicación específica).'],
   ['¿Me acompañan durante el proceso?', 'Sí. Nuestro personal está certificado en el uso de péptidos y te acompaña durante todo el proceso, en cada tratamiento y en cada protocolo.'],
   ['¿Por qué no publican dosis?', 'Porque no existen dosis estándar: cada cuerpo es distinto. Cada protocolo se personaliza a partir de un análisis inicial de tu caso y del concepto profesional de nuestro equipo.'],
-  ['¿Cómo me vuelvo distribuidor?', 'Diligencia la solicitud de distribuidor. Revisamos tu información y, si es aprobada, te damos acceso a la zona de distribuidores con precios especiales.'],
+  ['¿Cómo me vuelvo distribuidor o mayorista?', 'Diligencia la solicitud de distribuidor o mayorista. Revisamos tu información y, si es aprobada, te damos acceso a la zona de distribuidores y mayoristas con precios especiales.'],
   ['¿Puedo ver el certificado de análisis de mi producto?', 'Sí. Compartimos el certificado de análisis (COA) del mismo lote que compras, emitido por un laboratorio independiente, con la pureza y el número de lote. Puedes verificarlo en la web del laboratorio. Solicítalo en la sección Calidad.'],
   ['¿Por qué los viales llegan en polvo y no listos para usar?', 'Los péptidos se despachan liofilizados (en polvo), su forma más estable, que no requiere cadena de frío durante el envío. Así ves la calidad y el color del polvo, y te acompañamos en el proceso de reconstitución.'],
   ['¿Los miligramos del vial son la dosis?', 'No. Los mg indican la cantidad de péptido que contiene el vial, no la dosis ni el volumen de líquido. La forma de uso la define tu asesor según tu análisis inicial.'],
@@ -229,32 +229,32 @@ async function submitDist(e) {
 function renderZona() {
   const box = $('#zonaBox');
   if (!S.sb) {
-    box.innerHTML = `<div class="zcard"><div><div class="lock">${lockSvg}</div><span class="eyebrow">Zona distribuidores</span><h2>Tu espacio con precios especiales</h2>
-    <p class="sub">Los distribuidores aprobados ingresan aquí para ver su lista de precios y enviar pedidos al por mayor.</p></div>
-    <div class="card"><h3>Ingreso</h3><p class="note" style="margin:10px 0 16px">La zona de distribuidores se está configurando. Mientras tanto, solicita tu acceso con el formulario de distribuidores.</p>
+    box.innerHTML = `<div class="zcard"><div><div class="lock">${lockSvg}</div><span class="eyebrow">Zona de distribuidores y mayoristas</span><h2>Tu espacio con precios especiales</h2>
+    <p class="sub">Los distribuidores y mayoristas aprobados ingresan aquí para ver su lista de precios y enviar pedidos al por mayor.</p></div>
+    <div class="card"><h3>Ingreso</h3><p class="note" style="margin:10px 0 16px">La zona de distribuidores y mayoristas se está configurando. Mientras tanto, solicita tu acceso con el formulario de distribuidores y mayoristas.</p>
     <a class="btn pri big w" href="#distribuidores">Solicitar acceso</a></div></div>`;
     return;
   }
   if (!S.session) {
-    box.innerHTML = `<div class="zcard"><div><div class="lock">${lockSvg}</div><span class="eyebrow">Zona distribuidores</span><h2>Tu espacio con precios especiales</h2>
+    box.innerHTML = `<div class="zcard"><div><div class="lock">${lockSvg}</div><span class="eyebrow">Zona de distribuidores y mayoristas</span><h2>Tu espacio con precios especiales</h2>
     <p class="sub">Ingresa con el correo y la contraseña que te asignamos al aprobar tu solicitud.</p></div>
-    <form class="card form" id="loginForm"><h3>Ingreso de distribuidores</h3>
+    <form class="card form" id="loginForm"><h3>Ingreso de distribuidores y mayoristas</h3>
     <label>Correo<input name="email" type="email" required autocomplete="username"></label>
     <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
     <button class="btn pri big w" type="submit">Ingresar</button>
     <button class="btn w" type="button" data-act="reset">Olvidé mi contraseña</button>
     <p class="formmsg" id="loginMsg" role="status"></p>
-    <p class="note">¿Aún no eres distribuidor? <a href="#distribuidores">Solicita tu acceso</a>.</p></form></div>`;
+    <p class="note">¿Aún no eres distribuidor o mayorista? <a href="#distribuidores">Solicita tu acceso</a>.</p></form></div>`;
     return;
   }
   if (!S.dist) {
-    box.innerHTML = `<div class="card"><h3>Tu cuenta está en revisión</h3><p class="note" style="margin:10px 0 16px">Ingresaste como ${esc(S.session.user.email)}, pero tu cuenta aún no está activa como distribuidor. Te avisaremos cuando quede aprobada.</p><button class="btn" data-act="logout">Cerrar sesión</button></div>`;
+    box.innerHTML = `<div class="card"><h3>Tu cuenta está en revisión</h3><p class="note" style="margin:10px 0 16px">Ingresaste como ${esc(S.session.user.email)}, pero tu cuenta aún no está activa como distribuidor o mayorista. Te avisaremos cuando quede aprobada.</p><button class="btn" data-act="logout">Cerrar sesión</button></div>`;
     return;
   }
   const rows = S.prods.filter(p => S.dprices[p.id]);
   const kit = p => { const dp = S.dprices[p.id]; return Number(dp.precio_kit) || (Number(dp.precio_unidad) || 0) * 10; };
   const ls = rows.filter(p => (S.dcart[p.id] || 0) > 0), tot = ls.reduce((a, p) => a + S.dcart[p.id] * kit(p), 0), cajas = ls.reduce((a, p) => a + S.dcart[p.id], 0);
-  box.innerHTML = `<div class="zdash"><div class="zhead"><div><span class="eyebrow">Zona distribuidores</span><h2>Hola, ${esc(S.dist.nombre || 'distribuidor')}</h2><p class="sub" style="margin-top:6px">${esc(S.dist.empresa || '')}${S.dist.ciudad ? ' · ' + esc(S.dist.ciudad) : ''}</p></div><button class="btn" data-act="logout">Cerrar sesión</button></div>
+  box.innerHTML = `<div class="zdash"><div class="zhead"><div><span class="eyebrow">Zona de distribuidores y mayoristas</span><h2>Hola, ${esc(S.dist.nombre || 'distribuidor')}</h2><p class="sub" style="margin-top:6px">${esc(S.dist.empresa || '')}${S.dist.ciudad ? ' · ' + esc(S.dist.ciudad) : ''}</p></div><button class="btn" data-act="logout">Cerrar sesión</button></div>
     <p class="znote">La venta al por mayor es por <b>cajas de 10 viales</b> (solo viales, sin accesorios). Elige cuántas cajas quieres de cada producto.</p>
     <div style="overflow-x:auto"><table class="ztable"><thead><tr><th>Producto</th><th class="n">Precio público</th><th class="n">Tu precio por vial</th><th class="n">Caja x10</th><th class="n">Cajas</th></tr></thead><tbody>
     ${rows.map(p => { const dp = S.dprices[p.id], u = Number(dp.precio_unidad) || 0, save = p.precio && u ? Math.round((1 - u / p.precio) * 100) : 0;
@@ -302,7 +302,7 @@ function opts(list, input) {
 const asesorOpt = (m = 'Hola, quiero hablar con un asesor de Zynthera') => ({ t: 'Hablar con un asesor', wa: 1, go: () => asesor(m) });
 const menuOpts = () => [
   { t: 'Tengo un objetivo', go: objetivos }, { t: 'Ver productos', go: productos }, { t: 'Protocolos', go: comoPido }, { t: 'Envíos', go: envios },
-  { t: 'Ser distribuidor', go: distribuidor }, { t: 'Acompañamiento', go: acompana }, asesorOpt()
+  { t: 'Distribuidores y mayoristas', go: distribuidor }, { t: 'Acompañamiento', go: acompana }, asesorOpt()
 ];
 async function menu(text = '¿En qué más te ayudo?') { await say(text); opts(menuOpts(), true); }
 async function start() {
@@ -346,8 +346,8 @@ async function envios() {
   opts([{ t: '¿Cuánto cuesta el envío?', go: async () => { await say('El valor depende de tu ciudad y del tamaño del pedido. Un asesor te lo confirma con tu pedido.'); opts([asesorOpt('Hola, quiero saber el valor del envío a mi ciudad'), { t: 'Menú', go: () => menu() }]); } }, { t: 'Menú', go: () => menu() }]);
 }
 async function distribuidor() {
-  await say('¡Qué bien! La compra <b>al por mayor</b> es para estéticas, centros de bienestar y emprendedores: solo los viales, con precios especiales en tu zona privada, material de marca y capacitación.');
-  opts([{ t: 'Llenar solicitud', go: () => { toggleChat(false); location.hash = '#distribuidores'; } }, { t: 'Ya soy distribuidor', go: () => { toggleChat(false); location.hash = '#zona'; } }, asesorOpt('Hola, quiero ser distribuidor de Zynthera'), { t: 'Menú', go: () => menu() }]);
+  await say('¡Qué bien! La compra <b>al por mayor</b> es para distribuidores y mayoristas (estéticas, centros de bienestar y emprendedores): solo los viales, en cajas de 10, con precios especiales en tu zona privada, material de marca y capacitación.');
+  opts([{ t: 'Diligenciar solicitud', go: () => { toggleChat(false); location.hash = '#distribuidores'; } }, { t: 'Ya soy distribuidor o mayorista', go: () => { toggleChat(false); location.hash = '#zona'; } }, asesorOpt('Hola, quiero ser distribuidor o mayorista de Zynthera'), { t: 'Menú', go: () => menu() }]);
 }
 async function acompana() {
   await say('Nuestro personal está certificado en el uso de péptidos. No trabajamos con dosis estándar: cada protocolo se personaliza a partir de un análisis inicial de tu caso, y te acompañamos en todo el proceso hasta alcanzar tus objetivos.');
@@ -356,7 +356,7 @@ async function acompana() {
 async function asesor(m) {
   const l = waLink(m);
   if (l) { await say(`Te conecto con un asesor por WhatsApp. <a href="${esc(l)}" target="_blank" rel="noopener">Abrir WhatsApp</a>`); window.open(l, '_blank', 'noopener'); }
-  else await say('Nuestro WhatsApp de atención se está configurando. Mientras tanto puedes dejar tu pedido listo o llenar la solicitud de distribuidor.');
+  else await say('Nuestro WhatsApp de atención se está configurando. Mientras tanto puedes dejar tu pedido listo o diligenciar la solicitud de distribuidor o mayorista.');
   opts([{ t: 'Menú', go: () => menu() }]);
 }
 const KW = [[/objetivo|bajar|peso|adelgaz|grasa|piel|dorm|sueñ|energ|memoria|ansiedad|libido|lesi/, objetivos], [/env[ií]o|inter|rapid|domicil|lleg/, envios], [/distribu|mayor|est[ée]tica|revend/, distribuidor], [/pedid|compr|pag|precio|cu[aá]nto/, comoPido], [/acompa|protocolo|tratamiento|asesor|certific/, acompana], [/producto|cat[aá]logo|p[ée]ptido/, productos]];
@@ -429,7 +429,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206b', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206c', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

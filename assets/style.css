@@ -477,3 +477,5 @@ html[data-theme=dark] .aurora{opacity:.22}
 .waterbanner{display:flex;align-items:center;gap:16px;margin-top:22px;padding:18px 22px;border-radius:20px;background:linear-gradient(90deg,#0A1F3D,#0b3d2e);border:1px solid rgba(212,176,106,.45);box-shadow:0 14px 34px rgba(0,0,0,.3)}
 .waterbanner svg{color:#5AA9FF;flex:none}.waterbanner p{margin:0;display:grid;gap:4px}
 .waterbanner b{font-size:clamp(16px,2.2vw,20px);font-weight:800;color:#F3E7C8}.waterbanner span{color:#CFE0D8;font-size:14.5px}
+.top .nav a{white-space:nowrap}
+@media(min-width:901px) and (max-width:1240px){.top .nav a{padding:8px 7px;font-size:13px}}@media(min-width:901px) and (max-width:990px){.top .nav a{padding:6px 5px;font-size:12px}.brand small{letter-spacing:.2em}}

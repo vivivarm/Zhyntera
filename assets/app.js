@@ -59,7 +59,7 @@ function renderGrid() {
   const list = S.grupos.filter(ok);
   const ob = $('#goalInfo');
   if (S.obj) { const w = waLink(`Hola, mi objetivo es: ${objName(S.obj)}. Quiero asesoría para armar mi protocolo personalizado.`);
-    ob.hidden = false; ob.innerHTML = `<div><b>${list.length} ${list.length === 1 ? 'producto estudiado' : 'productos estudiados'} para: ${esc(objName(S.obj))}</b><span>Tu protocolo no se arma solo con el objetivo: parte de un análisis inicial de tu caso y del concepto de nuestro equipo, sin dosis estándar.</span></div>${w ? `<a class="btn wa" href="${esc(w)}" target="_blank" rel="noopener">Quiero asesoría para este objetivo</a>` : ''}<button class="btn" data-obj="">Ver todo</button>`; }
+    ob.hidden = false; ob.innerHTML = `<div><b>${list.length} ${list.length === 1 ? 'producto estudiado' : 'productos estudiados'} para: ${esc(objName(S.obj))}</b><span>Tu protocolo no se arma solo con el objetivo: parte de un análisis inicial clínico y del concepto de nuestro equipo. La dosis se personaliza según tu objetivo, tu estado de salud y tu estilo de vida.</span></div>${w ? `<a class="btn wa" href="${esc(w)}" target="_blank" rel="noopener">Quiero asesoría para este objetivo</a>` : ''}<button class="btn" data-obj="">Ver todo</button>`; }
   else ob.hidden = true;
   if (!list.length) { $('#grid').innerHTML = `<div class="empty">No encontramos productos con ese filtro. Prueba otra búsqueda o pregúntale a Zyn, nuestro asistente.</div>`; return; }
   const filtering = !!(S.obj || q || S.ev);
@@ -148,7 +148,7 @@ function renderHero() {
     st.addEventListener('mousemove', e => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; v.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
     st.addEventListener('mouseleave', () => v.style.transform = '');
   }
-  const words = ['Protocolos 100 % personalizados', 'Pureza HPLC 99 % garantizada', 'COA del lote que compras, verificable en el laboratorio', 'Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores y mayoristas', 'Medidor de evidencia en cada producto'];
+  const words = ['Protocolos 100 % personalizados', 'Envíos a Colombia y al exterior', 'Pureza HPLC 99 % garantizada', 'COA del lote que compras, verificable en el laboratorio', 'Protocolos con acompañamiento completo', 'Fichas con fuentes científicas', 'Envíos a toda Colombia con Inter Rapidísimo', 'Personal certificado en péptidos', 'Acompañamiento en todo tu proceso', 'Programa de distribuidores y mayoristas', 'Medidor de evidencia en cada producto'];
   $('#mtrack').innerHTML = [...words, ...words].map(w => `<span>${esc(w)}</span>`).join('');
   $('#legend').innerHTML = [4,3,2,1].map(n => `<div class="lg reveal"><span class="n">0${n}</span>${dots(n)}<h3>${esc(S.niveles[n][0])}</h3><p>${esc(S.niveles[n][1])}</p></div>`).join('');
 }
@@ -158,14 +158,15 @@ const FAQ = [
   ['¿Cómo funciona un protocolo?', 'Eliges los productos con el botón «Al protocolo» y nos envías la solicitud por WhatsApp. Un asesor revisa tu caso, diseña tu protocolo personalizado y te acompaña hasta alcanzar tus objetivos.'],
   ['¿Qué incluye la caja del protocolo?', 'Cada vial de producto (polvo liofilizado) viene con su vial de agua bacteriostática, jeringas y toallitas con alcohol, en caja Zynthera.'],
   ['¿Cuál es la diferencia con la compra al por mayor?', 'El protocolo es para clientes finales e incluye caja, accesorios y acompañamiento. La compra al por mayor es para distribuidores y mayoristas: solo los viales, en cajas de 10, con precios especiales en la zona de distribuidores y mayoristas.'],
-  ['¿A dónde envían?', 'Despachamos a toda Colombia con Inter Rapidísimo, que tiene cobertura en más de 1.100 municipios. Te compartimos la guía para que rastrees tu envío.'],
+  ['¿A dónde envían?', 'Despachamos a toda Colombia con Inter Rapidísimo, que tiene cobertura en más de 1.100 municipios, y también hacemos envíos al exterior, en especial a Latinoamérica. Te compartimos la guía para que rastrees tu envío.'],
+  ['¿Hacen envíos internacionales?', 'Sí. Escríbenos con tu país y tu pedido y te confirmamos la transportadora, el costo, los tiempos y la forma de pago. Cada país tiene sus propias normas de importación: verifica que el producto pueda ingresar al tuyo antes de comprar.'],
   ['¿Qué significa el medidor de evidencia?', 'Indica qué tan probado está cada producto en personas: desde evidencia limitada (estudios en animales o laboratorio) hasta aprobado (principio activo aprobado por una agencia sanitaria para una indicación específica).'],
   ['¿Me acompañan durante el proceso?', 'Sí. Nuestro personal está certificado en el uso de péptidos y te acompaña durante todo el proceso, en cada tratamiento y en cada protocolo.'],
-  ['¿Por qué no publican dosis?', 'Porque no existen dosis estándar: cada cuerpo es distinto. Cada protocolo se personaliza a partir de un análisis inicial de tu caso y del concepto profesional de nuestro equipo.'],
+  ['¿Por qué no publican dosis?', 'Porque no existen dosis estándar: cada cuerpo es distinto. Cada protocolo parte de un análisis inicial clínico, y la dosis es completamente personalizada según tu objetivo, tu estado de salud y tu estilo de vida (rutina, actividad física, alimentación y descanso), con el concepto profesional de nuestro equipo.'],
   ['¿Cómo me vuelvo distribuidor o mayorista?', 'Diligencia la solicitud de distribuidor o mayorista. Revisamos tu información y, si es aprobada, te damos acceso a la zona de distribuidores y mayoristas con precios especiales.'],
   ['¿Puedo ver el certificado de análisis de mi producto?', 'Sí. Compartimos el certificado de análisis (COA) del mismo lote que compras, emitido por un laboratorio independiente, con la pureza y el número de lote. Puedes verificarlo en la web del laboratorio. Solicítalo en la sección Calidad con el producto, la fecha de tu compra y tu correo.'],
   ['¿Por qué los viales llegan en polvo y no listos para usar?', 'Los péptidos se despachan liofilizados (en polvo), su forma más estable, que no requiere cadena de frío durante el envío. Así ves la calidad y el color del polvo, y te acompañamos en el proceso de reconstitución.'],
-  ['¿Los miligramos del vial son la dosis?', 'No. Los mg indican la cantidad de péptido que contiene el vial, no la dosis ni el volumen de líquido. La forma de uso la define tu asesor según tu análisis inicial.'],
+  ['¿Los miligramos del vial son la dosis?', 'No. Los mg indican la cantidad de péptido que contiene el vial, no la dosis ni el volumen de líquido. La forma de uso la define nuestro equipo según tu análisis inicial clínico.'],
   ['¿Qué es una mezcla, como CJC-1295 + Ipamorelin o Glow?', 'Es un vial que combina dos o más péptidos. En la ficha verás la cantidad total y los componentes; las proporciones no siempre son iguales entre ellos.'],
   ['¿Puedo pedir documentación antes de comprar?', 'Sí. Puedes solicitar el COA antes de tu compra; siempre corresponde al mismo lote del producto que recibes.'],
   ['¿Cómo debo guardar mis viales?', 'En polvo (liofilizados) guárdalos en un lugar fresco, seco y protegido de la luz. Una vez reconstituidos, tu asesor te indica cómo conservarlos.'],
@@ -188,6 +189,7 @@ function renderFaq() {
 
 /* ---------------- Calidad / COA ---------------- */
 function renderCalidad() {
+  const ib = $('#intlBtn'); if (ib) { const l = waLink('Hola, quiero cotizar un envío internacional.\nPaís:\nCiudad:\nProductos:'); if (l) ib.href = l; else ib.hidden = true; }
   const fi = $('#coaForm [name=fecha]'); if (fi) fi.max = new Date().toISOString().slice(0, 10);
   const labs = C.laboratorios && C.laboratorios.length ? C.laboratorios : ['Janoshik Analytical'];
   $('#labs').innerHTML = labs.map(l => `<span>${esc(l)}</span>`).join('');
@@ -225,7 +227,7 @@ async function submitDist(e) {
   let ok = true;
   $$('#distForm [required]').forEach(i => { const bad = i.type === 'checkbox' ? !i.checked : !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)); i.classList.toggle('invalid', bad); if (bad) ok = false; });
   if (!ok) { msg.classList.add('err'); msg.textContent = 'Revisa los campos marcados.'; return; }
-  const d = Object.fromEntries(new FormData(f)); delete d.acepto;
+  const d = Object.fromEntries(new FormData(f)); delete d.acepto; if (d.pais) { d.ciudad = `${d.ciudad.trim()}, ${d.pais}`; delete d.pais; }
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
   let saved = false;
   if (S.sb) { try { const { error } = await S.sb.from('solicitudes_distribuidor').insert(d); saved = !error; if (error) console.error('Supabase:', error); } catch (x) { console.error(x); } }
@@ -339,7 +341,7 @@ async function objetivos() {
 async function porObj(k) {
   const ps = S.grupos.filter(g => (g.objetivos || []).includes(k));
   S.obj = k; S.cat = 'Todas'; renderFilters(); renderGrid();
-  await say(`Para <b>${esc(objName(k))}</b> se han estudiado: ${ps.map(p => esc(p.nombre)).join(', ')}.<br><br>Ojo: cada protocolo es personalizado y parte de un análisis inicial, sin dosis estándar. Ya te filtré el catálogo con este objetivo.`);
+  await say(`Para <b>${esc(objName(k))}</b> se han estudiado: ${ps.map(p => esc(p.nombre)).join(', ')}.<br><br>Ojo: cada protocolo parte de un análisis inicial clínico y la dosis se personaliza según tu objetivo, tu estado de salud y tu estilo de vida. Ya te filtré el catálogo con este objetivo.`);
   opts([...ps.map(p => ({ t: p.nombre, go: () => producto(p.id) })), asesorOpt(`Hola, mi objetivo es: ${objName(k)}. Quiero asesoría para armar mi protocolo.`), { t: 'Otro objetivo', go: objetivos }]);
 }
 async function producto(id) {
@@ -354,7 +356,7 @@ async function comoPido() {
   opts([{ t: 'Ver mi protocolo', go: () => openCart(true) }, { t: 'Ver productos', go: productos }, asesorOpt('Hola, quiero asesoría para iniciar un protocolo'), { t: 'Menú', go: () => menu() }]);
 }
 async function envios() {
-  await say('Enviamos a toda Colombia con <b>Inter Rapidísimo</b>, que llega a más de 1.100 municipios. Cuando despachamos te compartimos la guía para que rastrees tu pedido.');
+  await say('Enviamos a toda Colombia con <b>Inter Rapidísimo</b>, que llega a más de 1.100 municipios, y también hacemos <b>envíos al exterior</b>, en especial a Latinoamérica. Cuando despachamos te compartimos la guía para que rastrees tu pedido.');
   opts([{ t: '¿Cuánto cuesta el envío?', go: async () => { await say('El valor depende de tu ciudad y del tamaño del pedido. Un asesor te lo confirma con tu pedido.'); opts([asesorOpt('Hola, quiero saber el valor del envío a mi ciudad'), { t: 'Menú', go: () => menu() }]); } }, { t: 'Menú', go: () => menu() }]);
 }
 async function distribuidor() {
@@ -362,7 +364,7 @@ async function distribuidor() {
   opts([{ t: 'Diligenciar solicitud', go: () => { toggleChat(false); location.hash = '#distribuidores'; } }, { t: 'Ya soy distribuidor o mayorista', go: () => { toggleChat(false); location.hash = '#zona'; } }, asesorOpt('Hola, quiero ser distribuidor o mayorista de Zynthera'), { t: 'Menú', go: () => menu() }]);
 }
 async function acompana() {
-  await say('Nuestro personal está certificado en el uso de péptidos. No trabajamos con dosis estándar: cada protocolo se personaliza a partir de un análisis inicial de tu caso, y te acompañamos en todo el proceso hasta alcanzar tus objetivos.');
+  await say('Nuestro personal está certificado en el uso de péptidos. No trabajamos con dosis estándar: cada protocolo parte de un análisis inicial clínico y la dosis se personaliza según tu objetivo, tu estado de salud y tu estilo de vida. Te acompañamos en todo el proceso hasta alcanzar tus objetivos.');
   opts([asesorOpt('Hola, quiero acompañamiento con mi proceso'), { t: 'Menú', go: () => menu() }]);
 }
 async function asesor(m) {
@@ -469,7 +471,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206h', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206i', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

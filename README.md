@@ -2,7 +2,7 @@
 
 Sitio de catálogo de Zynthera Labs: fichas de producto con fuentes científicas, pedidos por WhatsApp, envíos con Inter Rapidísimo, formulario de distribuidores, zona privada de distribuidores y asistente "Zyn".
 
-Publicado con **GitHub Pages**: `https://vivivarm.github.io/Zhyntera/`
+Publicado con **GitHub Pages**: `https://zyntheraperformance.com/`
 
 ## Archivos importantes
 
@@ -27,7 +27,7 @@ whatsapp: "573001234567",
 2. Ve a **SQL Editor > New query**, pega todo `supabase/schema.sql` y pulsa **Run**.
 3. Ve a **Project Settings > API** y copia **Project URL** y la clave **anon public**.
 4. Pégalas en `assets/config.js` en `supabaseUrl` y `supabaseAnonKey`. La clave *anon* es pública por diseño; **nunca** pegues la clave `service_role`.
-5. En **Authentication > URL Configuration**, pon en *Site URL*: `https://vivivarm.github.io/Zhyntera/`.
+5. En **Authentication > URL Configuration**, pon en *Site URL*: `https://zyntheraperformance.com/`.
 
 ### Aprobar a un distribuidor
 
@@ -63,6 +63,6 @@ En `assets/config.js`, lista `laboratorios`. Agrega solo los laboratorios de los
 1. En Supabase > SQL Editor corre `supabase/admin.sql` (crea las tablas `catalogo`, `testimonios`, `admins`, el bucket de fotos y los permisos).
 2. Crea tu usuario en Authentication > Users > Add user (marca *Auto confirm*).
 3. Corre `supabase/hacerme-admin.sql` cambiando el correo por el tuyo.
-4. Entra a `https://vivivarm.github.io/Zhyntera/admin.html`, inicia sesión y pulsa **Cargar catálogo actual** (solo la primera vez).
+4. Entra a `https://zyntheraperformance.com/admin.html`, inicia sesión y pulsa **Cargar catálogo actual** (solo la primera vez).
 
 Desde el panel: pedidos de protocolo (estado y guía), catálogo (precios, presentaciones, fotos, agotado, ocultar, nuevos productos), precios mayoristas por caja de 10, solicitudes, distribuidores, biblioteca de COA y testimonios. La página pública lee el catálogo de Supabase; si no puede, usa `data/productos.json` como respaldo.

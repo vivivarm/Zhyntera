@@ -26,7 +26,7 @@
    "precio": 0,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/tirzepatide.webp?v=9",
+   "img": "img/tirzepatide.webp?v=10",
    "evidencia": 4,
    "que": "Un péptido que activa dos receptores hormonales (GIP y GLP-1) que controlan el apetito y el azúcar en sangre. Es el principio activo de Mounjaro y Zepbound.",
    "estudiado": [
@@ -57,43 +57,43 @@
      "id": "tirzepatide-10",
      "dosis": "10 mg",
      "precio": 450000,
-     "img": "img/tirzepatide-10.webp?v=9"
+     "img": "img/tirzepatide-10.webp?v=10"
     },
     {
      "id": "tirzepatide-20",
      "dosis": "20 mg",
      "precio": 550000,
-     "img": "img/tirzepatide-20.webp?v=9"
+     "img": "img/tirzepatide-20.webp?v=10"
     },
     {
      "id": "tirzepatide-30",
      "dosis": "30 mg",
      "precio": 700000,
-     "img": "img/tirzepatide-30.webp?v=9"
+     "img": "img/tirzepatide-30.webp?v=10"
     },
     {
      "id": "tirzepatide-40",
      "dosis": "40 mg",
      "precio": 850000,
-     "img": "img/tirzepatide-40.webp?v=9"
+     "img": "img/tirzepatide-40.webp?v=10"
     },
     {
      "id": "tirzepatide-60",
      "dosis": "60 mg",
      "precio": 1000000,
-     "img": "img/tirzepatide-60.webp?v=9"
+     "img": "img/tirzepatide-60.webp?v=10"
     },
     {
      "id": "tirzepatide-80",
      "dosis": "80 mg",
      "precio": 1150000,
-     "img": "img/tirzepatide-80.webp?v=9"
+     "img": "img/tirzepatide-80.webp?v=10"
     },
     {
      "id": "tirzepatide-100",
      "dosis": "100 mg",
      "precio": 1350000,
-     "img": "img/tirzepatide-100.webp?v=9"
+     "img": "img/tirzepatide-100.webp?v=10"
     }
    ],
    "guias": []
@@ -106,7 +106,7 @@
    "precio": 0,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/retatrutide.webp?v=9",
+   "img": "img/retatrutide.webp?v=10",
    "evidencia": 3,
    "que": "Una molécula experimental que imita a tres hormonas naturales (GIP, GLP-1 y glucagón). Juntas regulan el hambre, la saciedad y el gasto de energía del cuerpo.",
    "estudiado": [
@@ -137,31 +137,31 @@
      "id": "retatrutide-10",
      "dosis": "10 mg",
      "precio": 500000,
-     "img": "img/retatrutide-10.webp?v=9"
+     "img": "img/retatrutide-10.webp?v=10"
     },
     {
      "id": "retatrutide-20",
      "dosis": "20 mg",
      "precio": 600000,
-     "img": "img/retatrutide-20.webp?v=9"
+     "img": "img/retatrutide-20.webp?v=10"
     },
     {
      "id": "retatrutide-30",
      "dosis": "30 mg",
      "precio": 750000,
-     "img": "img/retatrutide-30.webp?v=9"
+     "img": "img/retatrutide-30.webp?v=10"
     },
     {
      "id": "retatrutide-40",
      "dosis": "40 mg",
      "precio": 900000,
-     "img": "img/retatrutide-40.webp?v=9"
+     "img": "img/retatrutide-40.webp?v=10"
     },
     {
      "id": "retatrutide-60",
      "dosis": "60 mg",
      "precio": 1100000,
-     "img": "img/retatrutide-60.webp?v=9"
+     "img": "img/retatrutide-60.webp?v=10"
     }
    ],
    "guias": [
@@ -184,7 +184,7 @@
    "precio": 0,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/cagrilintide.webp?v=9",
+   "img": "img/cagrilintide.webp?v=10",
    "evidencia": 3,
    "objetivos": [
     "peso"
@@ -220,7 +220,7 @@
    "precio": 400000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/lipo-c.webp?v=9",
+   "img": "img/lipo-c.webp?v=10",
    "evidencia": 1,
    "que": "Una mezcla de nutrientes lipotrópicos: L-carnitina, metionina, inositol, colina y vitaminas B5, B6 y B12. Participan en la forma en que el hígado procesa y transporta la grasa.",
    "estudiado": [
@@ -255,11 +255,11 @@
    ],
    "galeria": [
     {
-     "img": "img/lipo-c.webp?v=9",
+     "img": "img/lipo-c.webp?v=10",
      "txt": "Presentación roja"
     },
     {
-     "img": "img/lipo-c-amarillo.webp?v=9",
+     "img": "img/lipo-c-amarillo.webp?v=10",
      "txt": "Presentación amarilla"
     }
    ],
@@ -271,7 +271,7 @@
    "categoria": "GH · Hormona de crecimiento",
    "presentacion": "Vial 3 ml · 10 mg (5 mg + 5 mg)",
    "precio": 500000,
-   "img": "img/cjc-ipa.webp?v=9",
+   "img": "img/cjc-ipa.webp?v=10",
    "evidencia": 2,
    "objetivos": [
     "musculo",
@@ -320,7 +320,7 @@
    "precio": 500000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/tesamorelin.webp?v=9",
+   "img": "img/tesamorelin.webp?v=10",
    "evidencia": 4,
    "que": "Una versión sintética de la hormona que le indica al cerebro liberar hormona de crecimiento (GHRH). Actúa de forma selectiva sobre la grasa interna del abdomen, la que rodea los órganos.",
    "estudiado": [
@@ -364,7 +364,7 @@
    "categoria": "GH · Hormona de crecimiento",
    "presentacion": "Vial 3 ml · 10 mg",
    "precio": 500000,
-   "img": "img/aod-9604.webp?v=9",
+   "img": "img/aod-9604.webp?v=10",
    "evidencia": 2,
    "objetivos": [
     "peso"
@@ -401,7 +401,7 @@
    "categoria": "Mitocondria y bioenergética",
    "presentacion": "Vial 3 ml · polvo liofilizado",
    "precio": 500000,
-   "img": "img/ss-31.webp?v=9",
+   "img": "img/ss-31.webp?v=10",
    "evidencia": 4,
    "objetivos": [
     "energia",
@@ -448,7 +448,7 @@
    "categoria": "Mitocondria y bioenergética",
    "presentacion": "Vial 3 ml · polvo liofilizado",
    "precio": 500000,
-   "img": "img/mots-c.webp?v=9",
+   "img": "img/mots-c.webp?v=10",
    "evidencia": 1,
    "objetivos": [
     "energia",
@@ -490,7 +490,7 @@
    "precio": 450000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/nad.webp?v=9",
+   "img": "img/nad.webp?v=10",
    "evidencia": 2,
    "que": "Una coenzima que está en todas las células. Es clave para que la mitocondria produzca energía y para reparar el ADN. Sus niveles bajan con la edad.",
    "estudiado": [
@@ -530,7 +530,7 @@
    "nombre": "5-Amino-1MQ",
    "categoria": "Mitocondria y bioenergética",
    "presentacion": "Vial · polvo liofilizado",
-   "img": "img/5-amino-5.webp?v=9",
+   "img": "img/5-amino-5.webp?v=10",
    "evidencia": 1,
    "objetivos": [
     "peso",
@@ -541,13 +541,13 @@
      "id": "5-amino-5",
      "dosis": "5 mg",
      "precio": 450000,
-     "img": "img/5-amino-5.webp?v=9"
+     "img": "img/5-amino-5.webp?v=10"
     },
     {
      "id": "5-amino-50",
      "dosis": "50 mg",
      "precio": 650000,
-     "img": "img/5-amino-50.webp?v=9"
+     "img": "img/5-amino-50.webp?v=10"
     }
    ],
    "que": "Una molécula pequeña que bloquea la enzima NNMT, muy activa en el tejido graso. Al bloquearla, la célula conserva más NAD+ y gasta más energía.",
@@ -578,7 +578,7 @@
    "categoria": "Longevidad y reparación",
    "presentacion": "Vial · 1500 mg",
    "precio": 500000,
-   "img": "img/glutation.webp?v=9",
+   "img": "img/glutation.webp?v=10",
    "evidencia": 2,
    "objetivos": [
     "piel",
@@ -622,7 +622,7 @@
    "precio": 400000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/ghk-cu.webp?v=9",
+   "img": "img/ghk-cu.webp?v=10",
    "evidencia": 2,
    "que": "Un péptido de tres aminoácidos unido a cobre. Está de forma natural en la sangre y la saliva, y su nivel baja con la edad. Funciona como una señal de reparación para la piel.",
    "estudiado": [
@@ -665,7 +665,7 @@
    "precio": 450000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/bpc-157.webp?v=9",
+   "img": "img/bpc-157.webp?v=10",
    "evidencia": 1,
    "que": "Un fragmento de 15 aminoácidos derivado de una proteína del jugo gástrico. Se estudia por su posible papel en la reparación de tejidos.",
    "estudiado": [
@@ -705,7 +705,7 @@
    "categoria": "Longevidad y reparación",
    "presentacion": "Vial 3 ml · 10 mg",
    "precio": 550000,
-   "img": "img/bpc-tb.webp?v=9",
+   "img": "img/bpc-tb.webp?v=10",
    "evidencia": 1,
    "objetivos": [
     "recuperacion"
@@ -750,7 +750,7 @@
    "categoria": "Longevidad y reparación",
    "presentacion": "Vial 3 ml · polvo liofilizado",
    "precio": 500000,
-   "img": "img/kpv.webp?v=9",
+   "img": "img/kpv.webp?v=10",
    "evidencia": 1,
    "objetivos": [
     "digestivo",
@@ -784,7 +784,7 @@
    "categoria": "Longevidad y reparación",
    "presentacion": "Vial 3 ml · 70 mg (GHK-Cu + BPC-157 + TB-500)",
    "precio": 600000,
-   "img": "img/glow.webp?v=9",
+   "img": "img/glow.webp?v=10",
    "evidencia": 1,
    "objetivos": [
     "piel",
@@ -831,7 +831,7 @@
    "categoria": "Longevidad y reparación",
    "presentacion": "Vial 3 ml · 80 mg (GHK-Cu + BPC-157 + TB-500 + KPV)",
    "precio": 650000,
-   "img": "img/klow.webp?v=9",
+   "img": "img/klow.webp?v=10",
    "evidencia": 1,
    "objetivos": [
     "piel",
@@ -881,7 +881,7 @@
    "precio": 0,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/kit-ghk-cu.webp?v=9",
+   "img": "img/kit-ghk-cu.webp?v=10",
    "evidencia": 2,
    "que": "Rutina facial de dos pasos (sérum + crema) con péptido de cobre (cobre tripéptido-1), niacinamida, hialuronato de sodio, ceramida NP y centella asiática.",
    "estudiado": [
@@ -919,7 +919,7 @@
    "precio": 450000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/semax.webp?v=9",
+   "img": "img/semax.webp?v=10",
    "evidencia": 2,
    "que": "Un péptido sintético derivado de un fragmento de la hormona ACTH, desarrollado en Rusia.",
    "estudiado": [
@@ -960,7 +960,7 @@
    "precio": 450000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/selank.webp?v=9",
+   "img": "img/selank.webp?v=10",
    "evidencia": 2,
    "que": "Un péptido sintético de 7 aminoácidos, desarrollado en Rusia, que se estudia por su posible efecto contra la ansiedad.",
    "estudiado": [
@@ -995,7 +995,7 @@
    "categoria": "Cerebro y neuroprotección",
    "presentacion": "Vial 3 ml · polvo liofilizado",
    "precio": 500000,
-   "img": "img/dsip.webp?v=9",
+   "img": "img/dsip.webp?v=10",
    "evidencia": 2,
    "objetivos": [
     "sueno"
@@ -1028,7 +1028,7 @@
    "categoria": "Cerebro y neuroprotección",
    "presentacion": "Vial 3 ml · polvo liofilizado",
    "precio": 500000,
-   "img": "img/kisspeptin.webp?v=9",
+   "img": "img/kisspeptin.webp?v=10",
    "evidencia": 2,
    "objetivos": [
     "libido"
@@ -1068,7 +1068,7 @@
    "precio": 500000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/pt-141.webp?v=9",
+   "img": "img/pt-141.webp?v=10",
    "evidencia": 4,
    "que": "Un péptido que activa receptores de melanocortina en el cerebro, relacionados con el deseo sexual. Es el principio activo de Vyleesi (bremelanotida).",
    "estudiado": [
@@ -1105,7 +1105,7 @@
    "nombre": "Epitalon",
    "categoria": "Cerebro y neuroprotección",
    "presentacion": "Vial · polvo liofilizado",
-   "img": "img/epitalon-10.webp?v=9",
+   "img": "img/epitalon-10.webp?v=10",
    "evidencia": 1,
    "objetivos": [
     "longevidad",
@@ -1116,13 +1116,13 @@
      "id": "epitalon-10",
      "dosis": "10 mg",
      "precio": 450000,
-     "img": "img/epitalon-10.webp?v=9"
+     "img": "img/epitalon-10.webp?v=10"
     },
     {
      "id": "epitalon-50",
      "dosis": "50 mg",
      "precio": 650000,
-     "img": "img/epitalon-50.webp?v=9"
+     "img": "img/epitalon-50.webp?v=10"
     }
    ],
    "que": "Un tetrapéptido sintético basado en un extracto de la glándula pineal. Se estudia por su relación con la telomerasa y los ritmos de melatonina.",
@@ -1160,7 +1160,7 @@
    "precio": 30000,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/agua-bacteriostatica.webp?v=9",
+   "img": "img/agua-bacteriostatica.webp?v=10",
    "evidencia": 0,
    "objetivos": [],
    "accesorio": true,
@@ -1176,7 +1176,7 @@
    "categoria": "Accesorios",
    "presentacion": "Bolígrafo aplicador reutilizable",
    "precio": 370000,
-   "img": "img/pen.webp?v=9",
+   "img": "img/pen.webp?v=10",
    "evidencia": 0,
    "objetivos": [],
    "accesorio": true,

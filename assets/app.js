@@ -532,7 +532,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206o', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206p', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

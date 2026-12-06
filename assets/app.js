@@ -27,7 +27,7 @@ const evTag = n => n && S.niveles[n] ? `<span class="ev">${dots(n)}${esc(S.nivel
 /* ---------------- Catálogo ---------------- */
 function renderFilters() {
   const cats = ['Todas', ...S.secciones.map(s => s.nombre)];
-  $('#cats').innerHTML = cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === S.cat}">${esc(c)}</button>`).join('');
+  if ($('#cats')) $('#cats').innerHTML = cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === S.cat}">${esc(c)}</button>`).join('');
   $('#evs').innerHTML = [0,4,3,2,1].map(n => `<button class="chip ev" data-ev="${n}" aria-pressed="${n === S.ev}">${n ? dots(n) + esc(S.niveles[n][0]) : 'Toda la evidencia'}</button>`).join('');
   const sel = $('#goalSel'); if (sel && !sel.options.length) sel.innerHTML = '<option value="">Selecciona tu objetivo…</option>' + S.objetivos.map(([k, t, e]) => `<option value="${esc(k)}">${e} ${esc(t)}</option>`).join('');
   if (sel) sel.value = S.obj;
@@ -62,8 +62,12 @@ function renderGrid() {
     ob.hidden = false; ob.innerHTML = `<div><b>${list.length} ${list.length === 1 ? 'producto estudiado' : 'productos estudiados'} para: ${esc(objName(S.obj))}</b><span>Tu protocolo no se arma solo con el objetivo: parte de un análisis inicial de tu caso y del concepto de nuestro equipo, sin dosis estándar.</span></div>${w ? `<a class="btn wa" href="${esc(w)}" target="_blank" rel="noopener">Quiero asesoría para este objetivo</a>` : ''}<button class="btn" data-obj="">Ver todo</button>`; }
   else ob.hidden = true;
   if (!list.length) { $('#grid').innerHTML = `<div class="empty">No encontramos productos con ese filtro. Prueba otra búsqueda o pregúntale a Zyn, nuestro asistente.</div>`; return; }
-  $('#grid').innerHTML = S.secciones.map(s => { const gs = list.filter(g => g.categoria === s.nombre); if (!gs.length) return '';
-    return `<section class="secblk" aria-label="${esc(s.nombre)}"><div class="sechead"><span class="secic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SECIC[s.ic] || ''}</svg></span><div><h3>${esc(s.nombre)}</h3><small>${esc(s.sub)}</small></div><span class="secn">${gs.length}</span></div><div class="grid">${gs.map(card).join('')}</div></section>`; }).join('');
+  const filtering = !!(S.obj || q || S.ev);
+  S.open = S.open || new Set();
+  $('#grid').innerHTML = S.secciones.map((s, i) => { const gs = list.filter(g => g.categoria === s.nombre); if (!gs.length) return '';
+    const open = filtering || S.open.has(s.nombre); const sid = 'sec' + i;
+    const thumbs = gs.slice(0, 4).map(g => `<img src="${esc(curItem(g).img)}" alt="" loading="lazy">`).join('');
+    return `<section class="secblk ${open ? 'open' : ''}" aria-label="${esc(s.nombre)}"><button class="sechead" data-sec="${esc(s.nombre)}" aria-expanded="${open}" aria-controls="${sid}"><span class="secic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SECIC[s.ic] || ''}</svg></span><span class="sect"><b>${esc(s.nombre)}</b><small>${esc(s.sub)}</small></span><span class="secthumbs" aria-hidden="true">${thumbs}</span><span class="secn">${gs.length} ${gs.length === 1 ? 'producto' : 'productos'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="secbody" id="${sid}" ${open ? '' : 'hidden'}><div class="grid">${open ? gs.map(card).join('') : ''}</div></div></section>`; }).join('');
   observe();
 }
 function renderAll() { renderFilters(); renderGrid(); renderCart(); }
@@ -94,7 +98,7 @@ function openSheet(id) {
 }
 function closeSheet() {
   $('#sheet').classList.remove('on'); S.sheet = null; document.body.style.overflow = '';
-  if (location.hash.startsWith('#p-')) history.replaceState(null, '', '#catalogo');
+  if (location.hash.startsWith('#p-')) history.replaceState(null, '', '#' + (curView === 'inicio' ? 'inicio' : curView === 'catalogo' ? 'catalogo' : (VIEWS[curView] || ['inicio'])[0]));
 }
 
 /* ---------------- Carrito ---------------- */
@@ -381,7 +385,8 @@ document.addEventListener('click', async e => {
   const gb = e.target.closest('[data-g]'); if (gb) { const g = $('#gallery'); g.scrollBy({ left: +gb.dataset.g * g.clientWidth * 0.8, behavior: 'smooth' }); return; }
   if (e.target.id === 'sheet') return closeSheet();
   if (e.target.closest('[data-chat]')) { e.preventDefault(); return toggleChat(true); }
-  const b = e.target.closest('[data-act],[data-cat],[data-ev],[data-open],[data-obj],[data-var],[data-svar]'); if (!b) return;
+  const b = e.target.closest('[data-act],[data-cat],[data-ev],[data-open],[data-obj],[data-var],[data-svar],[data-sec]'); if (!b) return;
+  if (b.dataset.sec) { S.open = S.open || new Set(); const n = b.dataset.sec; S.open.has(n) ? S.open.delete(n) : S.open.add(n); renderGrid(); const h = [...document.querySelectorAll('.sechead')].find(x => x.dataset.sec === n); if (h && S.open.has(n)) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (b.dataset.var) { S.sel[b.dataset.grp] = b.dataset.var; return renderGrid(); }
   if (b.dataset.svar) { S.sel[b.dataset.grp] = b.dataset.svar; renderGrid(); return openSheet(b.dataset.svar); }
   if (b.dataset.obj !== undefined && !b.dataset.act) { S.obj = b.dataset.obj; renderFilters(); renderGrid(); return; }
@@ -419,8 +424,31 @@ $('#zbubble').addEventListener('click', e => { $('#zbubble').hidden = true; if (
 setTimeout(() => { let seen = false; try { seen = sessionStorage.getItem('zyn-hi') === '1'; sessionStorage.setItem('zyn-hi', '1'); } catch (x) {} if (!seen && !chat.open) $('#zbubble').hidden = false; }, 3500);
 $('#chatClose').addEventListener('click', () => toggleChat(false));
 $('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); });
-$('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false); } });
-window.addEventListener('hashchange', () => { const h = location.hash; if (h.startsWith('#p-')) openSheet(h.slice(3)); });
+$('#nav').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false); if (a.getAttribute('href') === location.hash) route(); } });
+const VIEWS = { inicio: ['inicio', 'explora', 'testimonios'], catalogo: ['catalogo', 'evidencia'], comprar: ['modalidades'], calidad: ['calidad', 'real'], nosotros: ['historia', 'testimonios'], envios: ['envios'], distribuidores: ['distribuidores', 'zona'], faq: ['faq'] };
+const SECV = {}; Object.entries(VIEWS).forEach(([v, ids]) => ids.forEach(id => { if (!SECV[id]) SECV[id] = v; }));
+SECV.testimonios = 'nosotros';
+let curView = '';
+function route(scroll = true) {
+  const h = location.hash.slice(1);
+  if (h.startsWith('p-')) { if (!curView) route2('catalogo', null, false); return; }
+  const v = SECV[h] || (VIEWS[h] ? h : 'inicio');
+  route2(v, h, scroll);
+}
+function route2(v, target, scroll) {
+  const show = new Set(VIEWS[v]);
+  document.querySelectorAll('main > section[id]').forEach(s => { s.hidden = !show.has(s.id); });
+  const mq = document.querySelector('.marquee'); if (mq) mq.hidden = v !== 'inicio';
+  document.querySelectorAll('.nav a[data-view]').forEach(a => a.classList.toggle('active', a.dataset.view === v));
+  const changed = curView !== v; curView = v; requestAnimationFrame(() => document.querySelectorAll('main section:not([hidden]) .reveal').forEach(e => e.classList.add('in')));
+  document.querySelectorAll('main .reveal').forEach(e => e.classList.add('in'));
+  if (!scroll) return;
+  const el = target && document.getElementById(target);
+  if (el && target !== VIEWS[v][0]) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+  else window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
+}
+window.addEventListener('hashchange', () => { const h = location.hash; if (h.startsWith('#p-')) openSheet(h.slice(3)); else { $('#nav')?.classList.remove('open'); route(); } });
+route(false);
 
 /* ---------------- Animaciones al hacer scroll ---------------- */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -40px' }) : null;
@@ -429,7 +457,7 @@ function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : 
 /* ---------------- Inicio ---------------- */
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206e', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206f', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
     S.prods = S.grupos.flatMap(g => g.items);

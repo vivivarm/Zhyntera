@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administración · Zynthera Performance</title>
+<link rel="icon" href="img/favicon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/admin.css?v=20261206a">
+</head>
+<body>
+<header class="ahead">
+  <a class="abrand" href="./" title="Ver la página"><img src="img/logo-180.png?v=3" alt="" width="38" height="38"><span><b>ZYNTHERA</b><small>Panel de administración</small></span></a>
+  <div class="auser" id="auser" hidden><span id="aemail"></span><button class="btn sm" id="logout">Salir</button></div>
+</header>
+
+<main class="awrap">
+  <section id="login" class="card login" hidden>
+    <h1>Ingreso de administradores</h1>
+    <p class="mut">Usa el correo y la contraseña de tu usuario administrador.</p>
+    <form id="loginForm">
+      <label>Correo<input name="email" type="email" autocomplete="username" required></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn pri big" type="submit">Ingresar</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="noadmin" class="card login" hidden>
+    <h1>Tu usuario no es administrador</h1>
+    <p class="mut">Entraste como <b id="naEmail"></b>, pero ese usuario no tiene permisos de administración. Corre el archivo <code>supabase/hacerme-admin.sql</code> con este correo en Supabase y vuelve a entrar.</p>
+    <button class="btn" id="logout2">Salir</button>
+  </section>
+
+  <section id="app" hidden>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="cat" aria-selected="true">Catálogo</button>
+      <button role="tab" data-tab="pm">Precios mayoristas</button>
+      <button role="tab" data-tab="sol">Solicitudes <span class="badge" id="solN"></span></button>
+      <button role="tab" data-tab="dist">Distribuidores</button>
+      <button role="tab" data-tab="test">Testimonios</button>
+    </nav>
+    <div class="panel" id="p-cat"></div>
+    <div class="panel" id="p-pm" hidden></div>
+    <div class="panel" id="p-sol" hidden></div>
+    <div class="panel" id="p-dist" hidden></div>
+    <div class="panel" id="p-test" hidden></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div id="mbody"></div></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="assets/config.js?v=20261206a"></script>
+<script src="assets/vendor/supabase.js?v=20261206a"></script>
+<script src="assets/admin.js?v=20261206a"></script>
+</body>
+</html>

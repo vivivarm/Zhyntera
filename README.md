@@ -57,3 +57,12 @@ Edita `data/testimonios.json`. Cada testimonio necesita la autorización de la p
 ## Laboratorios de los COA
 
 En `assets/config.js`, lista `laboratorios`. Agrega solo los laboratorios de los que tengas certificados.
+
+## 4. Panel de administración (`/admin.html`)
+
+1. En Supabase > SQL Editor corre `supabase/admin.sql` (crea las tablas `catalogo`, `testimonios`, `admins`, el bucket de fotos y los permisos).
+2. Crea tu usuario en Authentication > Users > Add user (marca *Auto confirm*).
+3. Corre `supabase/hacerme-admin.sql` cambiando el correo por el tuyo.
+4. Entra a `https://vivivarm.github.io/Zhyntera/admin.html`, inicia sesión y pulsa **Cargar catálogo actual** (solo la primera vez).
+
+Desde el panel: catálogo (precios, presentaciones, fotos, agotado, ocultar, nuevos productos), precios mayoristas por caja de 10, solicitudes, distribuidores y testimonios. La página pública lee el catálogo de Supabase; si no puede, usa `data/productos.json` como respaldo.

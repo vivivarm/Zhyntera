@@ -203,9 +203,14 @@ function submitCoa(e) {
 }
 
 /* ---------------- Testimonios (solo reales, desde data/testimonios.json) ---------------- */
+async function loadTestimoniosDb() {
+  if (!S.sb) return;
+  try { const { data } = await S.sb.from('testimonios').select('nombre,ciudad,tipo,texto').eq('publicado', true).eq('autorizado', true).order('creado', { ascending: false }); if (data && data.length) { S.testDb = data; renderTestimonios(); } } catch (e) {}
+}
 async function renderTestimonios() {
   let t = [];
   try { const r = await fetch('data/testimonios.json?v=' + Date.now()); t = (await r.json()).filter(x => x.autorizado); } catch (e) {}
+  t = [...(S.testDb || []), ...t];
   const cta = `<div class="tcta"><div><h3>¿Ya trabajaste con nosotros?</h3><p class="note" style="margin-top:6px">Cuéntanos tu experiencia y, con tu autorización, la publicamos aquí.</p></div>${tel() ? `<a class="btn pri" href="${esc(waLink('Hola, quiero compartir mi experiencia con Zynthera'))}" target="_blank" rel="noopener">Compartir mi experiencia</a>` : ''}</div>`;
   $('#tgrid').innerHTML = t.map(x => `<figure class="tcard"><q>${esc(x.texto)}</q><figcaption class="who"><span class="av">${esc((x.nombre || '?').charAt(0))}</span><span><b>${esc(x.nombre)}</b>${esc([x.tipo, x.ciudad].filter(Boolean).join(' · '))}</span></figcaption></figure>`).join('') + cta;
 }
@@ -455,12 +460,15 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.
 function observe() { $$('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
 
 /* ---------------- Inicio ---------------- */
+function setCatalog(list) {
+  S.grupos = list.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
+  S.prods = S.grupos.flatMap(g => g.items);
+}
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261206f', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261206g', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
-    S.grupos = d.productos.map(g => ({ ...g, items: (g.variantes && g.variantes.length ? g.variantes.map(v => ({ ...g, ...v, nombre: `${g.nombre} ${v.dosis}`, presentacion: `${v.dosis} · ${g.presentacion}` })) : [{ ...g }]).map(i => { delete i.variantes; i.padre = g.id; return i; }) }));
-    S.prods = S.grupos.flatMap(g => g.items);
+    setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
   for (const k in S.cart) if (!byId(k)) delete S.cart[k];
   renderHero(); renderAll(); renderFaq(); renderZona(); renderCalidad(); renderTestimonios();
@@ -471,9 +479,9 @@ async function init() {
       renderZona();
       S.sb.auth.onAuthStateChange((_ev, sess) => { S.session = sess; S.dcart = {}; loadDist(); });
       const timeout = new Promise(r => setTimeout(() => r({ data: null }), 8000));
-      const { data: pub } = await Promise.race([S.sb.from('productos_publicos').select('id,precio,precio_kit,disponible'), timeout]);
-      (pub || []).forEach(r => { const p = S.prods.find(x => x.id === r.id); if (p) { if (Number(r.precio) > 0) p.precio = Number(r.precio); p.precioKit = Number(r.precio_kit) || 0; p.disponible = r.disponible !== false; } });
-      if (pub) renderAll();
+      const { data: cat } = await Promise.race([S.sb.from('catalogo').select('datos,orden').eq('activo', true).order('orden'), timeout]);
+      if (cat && cat.length) { setCatalog(cat.map(r => r.datos)); for (const k in S.cart) if (!byId(k)) delete S.cart[k]; renderHero(); renderAll(); renderCalidad(); }
+      loadTestimoniosDb();
     } catch (e) { console.error(e); }
   }
   if (location.hash.startsWith('#p-')) openSheet(location.hash.slice(3));

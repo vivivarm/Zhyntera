@@ -26,7 +26,7 @@
    "precio": 0,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/tirzepatide.webp?v=10",
+   "img": "img/tirzepatide-10.webp?v=10",
    "evidencia": 4,
    "que": "Un péptido que activa dos receptores hormonales (GIP y GLP-1) que controlan el apetito y el azúcar en sangre. Es el principio activo de Mounjaro y Zepbound.",
    "estudiado": [
@@ -106,7 +106,7 @@
    "precio": 0,
    "precioKit": 0,
    "disponible": true,
-   "img": "img/retatrutide.webp?v=10",
+   "img": "img/retatrutide-10.webp?v=10",
    "evidencia": 3,
    "que": "Una molécula experimental que imita a tres hormonas naturales (GIP, GLP-1 y glucagón). Juntas regulan el hambre, la saciedad y el gasto de energía del cuerpo.",
    "estudiado": [

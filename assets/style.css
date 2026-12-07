@@ -76,7 +76,7 @@ button{cursor:pointer}
 .cartbtn span{background:var(--gold);color:#2A1D05;border-radius:99px;padding:0 7px;font-size:13px}
 .menu{display:none;width:44px;height:44px;border:0;background:none;flex-direction:column;justify-content:center;gap:6px;align-items:center}
 .menu span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s}
-@media(max-width:1280px){
+@media(max-width:1440px){
   .menu{display:flex}
   .nav{position:fixed;inset:106px 0 auto;flex-direction:column;background:var(--solid);padding:12px max(5vw,18px) 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-130%);transition:transform .25s;margin:0}
   .nav.open{transform:none}
@@ -458,7 +458,7 @@ html[data-theme=dark] .aurora{opacity:.22}
 .distbtn .tip{position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;padding:8px 12px;border-radius:10px;background:#F3E7C8;color:#030D15;font-size:13px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s}
 .distbtn .tip::before{content:"";position:absolute;top:-5px;right:16px;width:10px;height:10px;background:#F3E7C8;transform:rotate(45deg)}
 .distbtn:hover .tip,.distbtn:focus-visible .tip{opacity:1;transform:none}
-@media(max-width:1280px){.top .cartbtn{margin-left:auto}.distbtn{margin-left:8px}}
+@media(max-width:1440px){.top .cartbtn{margin-left:auto}.distbtn{margin-left:8px}}
 /* Zyn flotante */
 .chatfab{animation:zbob 3.4s ease-in-out infinite}
 .zyn::after{content:"";position:absolute;right:14px;bottom:2px;width:52px;height:9px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(4px);animation:zshad 3.4s ease-in-out infinite;pointer-events:none}
@@ -536,10 +536,10 @@ html[data-theme=dark] .sheet{background:rgba(2,6,10,.65)}
 .brand small{margin-top:5px;padding-left:2px}
 @media (max-width:520px){.brand .wm{height:16px}}
 /* Letra del logo más alta y condensada (como en el pie de página) */
-.brand .wm{height:22px;width:146px;object-fit:fill}
-footer .brand .wm{height:20px;width:133px}
-@media (max-width:520px){.brand .wm{height:18px;width:120px}}
+.brand .wm{height:22px;width:152px;object-fit:fill}
+footer .brand .wm{height:20px;width:139px}
+@media (max-width:520px){.brand .wm{height:18px;width:125px}}
 
 /* Menú de escritorio: compacto y sin cruces */
-@media(min-width:1281px){.nav{gap:2px}.top .nav a{padding:9px 11px;font-size:14.5px}}
-@media(min-width:901px) and (max-width:1280px){.nav{left:auto;right:max(5vw,18px);width:340px;border:1px solid var(--line);border-radius:0 0 18px 18px}}
+@media(min-width:1441px){.nav{gap:4px}.top .nav a{padding:8px 9px;font-size:14px}.top .cartbtn{margin-left:14px}}
+@media(min-width:901px) and (max-width:1440px){.nav{left:auto;right:max(5vw,18px);width:340px;border:1px solid var(--line);border-radius:0 0 18px 18px}}

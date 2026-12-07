@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" id="css" href="assets/style.css?v=20261207e">
-<script>(function(){var t=new URLSearchParams(location.search).get("tema");if(t&&t!=="azul"&&/^[a-z]+$/.test(t))document.getElementById("css").href="assets/tema-"+t+".css?v=20261207e";})();</script>
+<link rel="stylesheet" id="css" href="assets/style.css?v=20261207f">
+<script>(function(){var t=new URLSearchParams(location.search).get("tema");if(t&&t!=="azul"&&/^[a-z]+$/.test(t))document.getElementById("css").href="assets/tema-"+t+".css?v=20261207f";})();</script>
 </head>
 <body>
 <a class="skip" href="#catalogo">Saltar al catálogo</a>
@@ -22,7 +22,7 @@
 <header class="top" id="top">
   <div class="topstrip"><div class="wrap ts">
     <span class="slogan"><i aria-hidden="true"></i>Potenciando tu evolución física</span>
-    <div class="tsr"><span class="tsinfo">Envíos a Colombia y al exterior · Pureza HPLC 99 %</span></div>
+    <div class="tsr"><a class="tstrack" href="#rastreo">Rastrear mi pedido</a><span class="tsinfo">Envíos a Colombia y al exterior · Pureza HPLC 99 %</span></div>
   </div></div>
   <div class="bar wrap">
     <a class="brand" href="#inicio"><img src="img/logo-180.png?v=4" alt="" width="36" height="36"><span><img class="wm" src="img/wordmark-zynthera.png?v=2" alt="Zynthera" width="164" height="20"><small>LABS</small></span></a>
@@ -273,6 +273,13 @@
       </div>
       <small class="mut-light">Inter Rapidísimo es una marca de su respectivo propietario. Zynthera usa su servicio de mensajería.</small>
     </div>
+    <div class="carrier track" id="rastreo">
+      <span class="eyebrow">Rastrea tu pedido</span>
+      <h3>¿Dónde va mi pedido?</h3>
+      <p>Escribe el número de guía que te enviamos por WhatsApp. Lo copiamos y abrimos la página de rastreo de Inter Rapidísimo en una pestaña nueva: solo pégalo y consulta.</p>
+      <form class="trackf" id="trackForm"><input name="guia" inputmode="numeric" placeholder="Número de guía (ej. 700123456789)" aria-label="Número de guía"><button class="btn pri" type="submit">Rastrear</button></form>
+      <p class="formmsg" id="trackMsg" role="status"></p>
+    </div>
     <div class="carrier intl">
       <span class="eyebrow">Envíos internacionales</span>
       <h3>Latinoamérica y otros destinos</h3>
@@ -348,7 +355,7 @@
 <footer class="foot">
   <div class="wrap fgrid">
     <div><a class="brand" href="#inicio"><img src="img/logo-180.png?v=4" alt="" width="36" height="36"><span><img class="wm" src="img/wordmark-zynthera.png?v=2" alt="Zynthera" width="164" height="20"><small>LABS</small></span></a><p id="lema" class="mut-light"></p><p class="fline">Zynthera Labs es una línea de negocio de <b>Zynthera Performance</b>.</p></div>
-    <div><h4>Explora</h4><a href="#catalogo">Catálogo</a><a href="#calidad">Calidad y COA</a><a href="politicas.html">Políticas</a><a href="#historia">Nosotros</a><a href="#envios">Envíos</a><a href="#distribuidores">Distribuidores y mayoristas</a></div>
+    <div><h4>Explora</h4><a href="#catalogo">Catálogo</a><a href="#calidad">Calidad y COA</a><a href="politicas.html">Políticas</a><a href="#historia">Nosotros</a><a href="#envios">Envíos</a><a href="#rastreo">Rastrear mi pedido</a><a href="#distribuidores">Distribuidores y mayoristas</a></div>
     <div><h4>Recursos científicos</h4><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem</a><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://medlineplus.gov/spanish/" target="_blank" rel="noopener">MedlinePlus en español</a><a href="https://scielo.org/es/" target="_blank" rel="noopener">SciELO</a></div>
     <div id="fContact"><h4>Contacto</h4></div>
   </div>
@@ -383,8 +390,8 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/config.js?v=20261207e"></script>
-<script src="assets/vendor/supabase.js?v=20261207e" defer></script>
-<script src="assets/app.js?v=20261207e" defer></script>
+<script src="assets/config.js?v=20261207f"></script>
+<script src="assets/vendor/supabase.js?v=20261207f" defer></script>
+<script src="assets/app.js?v=20261207f" defer></script>
 </body>
 </html>

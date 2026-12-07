@@ -16,6 +16,10 @@ const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('
 const S = { prods: [], grupos: [], secciones: [], objetivos: [], obj: '', sel: {}, niveles: {}, cat: 'Todas', ev: 0, q: '', cart: {}, sb: null, session: null, dist: null, dprices: {}, dcart: {} };
 try { S.cart = JSON.parse(localStorage.getItem('zyn-cart') || '{}') || {}; } catch (e) { S.cart = {}; }
 const saveCart = () => { try { localStorage.setItem('zyn-cart', JSON.stringify(S.cart)); } catch (e) {} };
+try { S.cli = JSON.parse(localStorage.getItem('zyn-cli') || 'null') || undefined; } catch (e) {}
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const fechaCorta = iso => { try { return new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'long' }); } catch (e) { return ''; } };
 const byId = id => S.prods.find(p => p.id === id) || (S.grupos.find(g => g.id === id) || {}).items?.[0];
 const grp = id => S.grupos.find(g => g.id === id);
 const curItem = g => g.items.find(i => i.id === S.sel[g.id]) || g.items[0];
@@ -132,9 +136,15 @@ function renderCart() {
     ${wl ? `<a class="btn wa big w" id="waLink" href="${esc(wl)}" target="_blank" rel="noopener">Solicitar protocolo por WhatsApp</a>` : `<p class="note">El WhatsApp de la tienda aún no está configurado. Copia tu solicitud y envíala a nuestro asesor.</p>`}
     <button class="btn w" data-act="copy">Copiar solicitud</button>
     <button class="btn w" data-act="vaciar" style="color:var(--bad)">Vaciar protocolo</button>`
-    : `<div class="empty">Tu protocolo está vacío.<br>Elige productos desde el catálogo con el botón «Al protocolo».</div>`;
+    : `<div class="empty">Tu protocolo está vacío.<br>Elige productos desde el catálogo con el botón «Al protocolo».</div>${ultimoHtml()}`;
 }
-const openCart = o => { $('#drawer').classList.toggle('open', o); $('#shade').classList.toggle('on', o); document.body.style.overflow = o ? 'hidden' : ''; };
+function ultimoHtml() {
+  const u = lsGet('zyn-ultimo'); if (!u || !u.cart) return '';
+  const it = Object.entries(u.cart).map(([id, c]) => [byId(id), c]).filter(([p, c]) => p && c > 0);
+  if (!it.length) return '';
+  return `<div class="repeat"><h4>Tu último pedido${u.fecha ? ' · ' + esc(fechaCorta(u.fecha)) : ''}</h4><ul>${it.map(([p, c]) => `<li>${c} × ${esc(p.nombre)}${p.disponible ? '' : ' <span class="note">(agotado)</span>'}</li>`).join('')}</ul><button class="btn pri w" data-act="repetir">Repetir mi último pedido</button></div>`;
+}
+const openCart = o => { if (o) renderCart(); $('#drawer').classList.toggle('open', o); $('#shade').classList.toggle('on', o); document.body.style.overflow = o ? 'hidden' : ''; };
 function addToCart(id, d) {
   const p = byId(id); if (!p || (!p.disponible && d > 0)) return;
   const v = (S.cart[id] || 0) + d;
@@ -288,6 +298,7 @@ function renderZona() {
   const ls = rows.filter(p => (S.dcart[p.id] || 0) > 0), tot = ls.reduce((a, p) => a + S.dcart[p.id] * kit(p), 0), cajas = ls.reduce((a, p) => a + S.dcart[p.id], 0);
   const esD = S.dist.nivel === 'distribuidor', minC = esD ? MIN_DIST : 1, falta = cajas > 0 && cajas < minC;
   box.innerHTML = `<div class="zdash"><div class="zhead"><div><span class="eyebrow">Zona de distribuidores y mayoristas · Nivel ${esD ? 'Distribuidor' : 'Mayorista'}</span><h2>Hola, ${esc(S.dist.nombre || 'distribuidor')}</h2><p class="sub" style="margin-top:6px">${esc(S.dist.empresa || '')}${S.dist.ciudad ? ' · ' + esc(S.dist.ciudad) : ''}</p></div><button class="btn" data-act="logout">Cerrar sesión</button></div>
+    ${!cajas && (lsGet('zyn-dult-' + (S.session?.user?.id || '')) || {}).cart ? `<div class="repeat z"><span>¿Quieres pedir lo mismo de la última vez${(lsGet('zyn-dult-' + S.session.user.id) || {}).fecha ? ' (' + esc(fechaCorta(lsGet('zyn-dult-' + S.session.user.id).fecha)) + ')' : ''}?</span><button class="btn pri" data-act="drepetir">Repetir mi último pedido</button></div>` : ''}
     <p class="znote">Tu nivel es <b>${esD ? 'Distribuidor' : 'Mayorista'}</b>: pedido mínimo de <b>${minC} ${minC === 1 ? 'caja' : 'cajas'} de 10 viales</b> (solo viales, sin accesorios). Elige cuántas cajas quieres de cada producto. Tus pedidos llegan en <b>máximo 2 a 3 días hábiles</b>.${esD ? '' : ` Con compras desde ${MIN_DIST} cajas por pedido puedes pasar al nivel Distribuidor, con mejores precios.`}</p>
     <div style="overflow-x:auto"><table class="ztable"><thead><tr><th>Producto</th><th class="n">Precio público</th><th class="n">Tu precio por vial</th><th class="n">Caja x10</th><th class="n">Cajas</th></tr></thead><tbody>
     ${rows.map(p => { const dp = S.dprices[p.id], u = Number(dp.precio_unidad) || 0, save = p.precio && u ? Math.round((1 - u / p.precio) * 100) : 0;
@@ -322,6 +333,18 @@ async function login(e) {
   if (error) { m.classList.add('err'); m.textContent = 'Correo o contraseña incorrectos.'; }
 }
 
+
+document.addEventListener('click', e => { const a = e.target.closest('#zonaBox .zfoot a.btn.wa, #zonaBox [data-act="dcopy"]'); if (a && S.session && Object.keys(S.dcart).length) lsSet('zyn-dult-' + S.session.user.id, { cart: { ...S.dcart }, fecha: new Date().toISOString() }); }, true);
+/* ---------------- Rastreo de pedido (Inter Rapidísimo) ---------------- */
+const INTER_URL = 'https://siguetuenvio.interrapidisimo.com/';
+$('#trackForm')?.addEventListener('submit', async e => {
+  e.preventDefault(); const g = e.target.guia.value.replace(/\D/g, ''), m = $('#trackMsg'); m.className = 'formmsg';
+  const w = window.open(INTER_URL, '_blank', 'noopener');
+  if (g) { let ok = false; try { await navigator.clipboard.writeText(g); ok = true; } catch (x) {} m.classList.add('ok'); m.textContent = ok ? `Copiamos tu guía ${g}. En la página de Inter Rapidísimo, pégala en "Número de guía" y toca Consultar.` : `Escribe tu guía ${g} en la página de Inter Rapidísimo y toca Consultar.`; }
+  else { m.classList.add('ok'); m.textContent = 'Abrimos la página de Inter Rapidísimo. Escribe ahí tu número de guía.'; }
+  if (!w) location.href = INTER_URL;
+  track('vista', 'rastreo');
+});
 /* ---------------- Asistente Zyn ---------------- */
 const chat = { open: false, started: false };
 const cb = () => $('#cbody');
@@ -434,6 +457,8 @@ document.addEventListener('click', async e => {
   else if (a === 'closesheet') closeSheet();
   else if (a === 'simg') { $('#simg').src = b.dataset.src; $$('.sthumbs button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
   else if (a === 'vaciar') { S.cart = {}; saveCart(); renderAll(); }
+  else if (a === 'repetir') { const u = lsGet('zyn-ultimo') || {}; S.cart = {}; Object.entries(u.cart || {}).forEach(([k, c]) => { const p = byId(k); if (p && p.disponible && c > 0) S.cart[k] = c; }); saveCart(); renderAll(); toast(Object.keys(S.cart).length ? 'Listo: cargamos tu último pedido. Revisa tus datos y envíalo.' : 'Los productos de tu último pedido no están disponibles ahora'); }
+  else if (a === 'drepetir') { const u = lsGet('zyn-dult-' + (S.session?.user?.id || '')) || {}; S.dcart = {}; Object.entries(u.cart || {}).forEach(([k, c]) => { if (S.dprices[k] && c > 0) S.dcart[k] = c; }); renderZona(); toast('Cargamos tu último pedido al por mayor'); }
   else if (a === 'copy') { try { await navigator.clipboard.writeText(pedidoTexto()); toast('Pedido copiado'); } catch (x) { toast('No se pudo copiar'); } }
   else if (a === 'dinc') { S.dcart[id] = (S.dcart[id] || 0) + 1; renderZona(); }
   else if (a === 'ddec') { S.dcart[id] = Math.max(0, (S.dcart[id] || 0) - 1); renderZona(); }
@@ -456,13 +481,14 @@ function savePedido() {
   const key = JSON.stringify([c, items]); if (S.lastPedido === key) return; S.lastPedido = key;
   const total = items.reduce((a, i) => a + i.cantidad * i.precio, 0);
   track('pedido', `${items.length} productos`);
+  lsSet('zyn-ultimo', { cart: { ...S.cart }, fecha: new Date().toISOString() });
   S.sb.from('pedidos').insert({ nombre: (c.nom || '').trim(), ciudad: (c.ciu || '').trim(), direccion: (c.dir || '').trim(), correo: (c.mail || '').trim(), celular: (c.cel || '').trim(), notas: (c.not || '').trim(), items, total }).then(({ error }) => { if (error) { console.warn('pedido no guardado', error.message); S.lastPedido = null; } });
 }
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { S.q = t.value; renderGrid(); }
   else if (t.id === 'goalSel') { S.obj = t.value; renderFilters(); renderGrid(); if (S.obj) setTimeout(() => $('#goalInfo').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
-  else if (['cNom', 'cCiu', 'cDir', 'cMail', 'cCel', 'cNot'].includes(t.id)) { S.cli = { nom: $('#cNom').value, ciu: $('#cCiu').value, dir: $('#cDir').value, mail: $('#cMail').value, cel: $('#cCel').value, not: $('#cNot').value }; t.classList.remove('invalid'); if ($('#cMsg') && $('#cMsg').textContent) datosPedidoOk(); const w = $('#waLink'); if (w) w.href = waLink(pedidoTexto()); }
+  else if (['cNom', 'cCiu', 'cDir', 'cMail', 'cCel', 'cNot'].includes(t.id)) { S.cli = { nom: $('#cNom').value, ciu: $('#cCiu').value, dir: $('#cDir').value, mail: $('#cMail').value, cel: $('#cCel').value, not: $('#cNot').value }; lsSet('zyn-cli', { ...S.cli, not: '' }); t.classList.remove('invalid'); if ($('#cMsg') && $('#cMsg').textContent) datosPedidoOk(); const w = $('#waLink'); if (w) w.href = waLink(pedidoTexto()); }
 });
 document.addEventListener('submit', e => { if (e.target.id === 'coaForm') return submitCoa(e); if (e.target.id === 'distForm') submitDist(e); else if (e.target.id === 'loginForm') login(e); });
 document.addEventListener('keydown', e => {
@@ -504,7 +530,7 @@ function flushTrack() { if (S.sb && TK.cola.length) { const rs = TK.cola.splice(
 document.addEventListener('click', e => { const a = e.target.closest('a[href*="wa.me/"]'); if (a) track('whatsapp', (a.textContent || '').trim().slice(0, 60) || 'WhatsApp'); }, true);
 const VIEWS = { inicio: ['inicio', 'explora', 'testimonios'], catalogo: ['catalogo', 'evidencia'], comprar: ['modalidades'], calidad: ['calidad', 'real'], nosotros: ['historia', 'testimonios'], envios: ['envios'], distribuidores: ['distribuidores', 'zona'], faq: ['faq'] };
 const SECV = {}; Object.entries(VIEWS).forEach(([v, ids]) => ids.forEach(id => { if (!SECV[id]) SECV[id] = v; }));
-SECV.testimonios = 'nosotros';
+SECV.testimonios = 'nosotros'; SECV.rastreo = 'envios';
 let curView = '';
 function route(scroll = true) {
   const h = location.hash.slice(1);
@@ -538,7 +564,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261207e', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261207f', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

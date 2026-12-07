@@ -245,7 +245,7 @@ async function submitDist(e) {
   $$('#distForm [required]').forEach(i => { const bad = i.type === 'checkbox' ? !i.checked : !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)); i.classList.toggle('invalid', bad); if (bad) ok = false; });
   if (!ok) { msg.classList.add('err'); msg.textContent = 'Revisa los campos marcados.'; return; }
   const d = Object.fromEntries(new FormData(f)); delete d.acepto; if (d.pais) { d.ciudad = `${d.ciudad.trim()}, ${d.pais}`; delete d.pais; }
-  const extra = `Pedido inicial: ${d.inicial} · Redes/web: ${d.redes}`; d.mensaje = d.mensaje ? `${extra}\n${d.mensaje}` : extra; delete d.inicial; delete d.redes;
+  const extra = `Pedido inicial: ${d.inicial}${d.redes && d.redes.trim() ? ' · Redes/web: ' + d.redes.trim() : ''}`; d.mensaje = d.mensaje ? `${extra}\n${d.mensaje}` : extra; delete d.inicial; delete d.redes;
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
   let saved = false;
   if (S.sb) { try { const { error } = await S.sb.from('solicitudes_distribuidor').insert(d); saved = !error; if (error) console.error('Supabase:', error); } catch (x) { console.error(x); } }
@@ -533,7 +533,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261207c', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261207d', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

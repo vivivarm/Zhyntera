@@ -66,3 +66,6 @@ En `assets/config.js`, lista `laboratorios`. Agrega solo los laboratorios de los
 4. Entra a `https://zyntheraperformance.com/admin.html`, inicia sesión y pulsa **Cargar catálogo actual** (solo la primera vez).
 
 Desde el panel: pedidos de protocolo (estado y guía), catálogo (precios, presentaciones, fotos, agotado, ocultar, nuevos productos), precios mayoristas por caja de 10, solicitudes, distribuidores, biblioteca de COA y testimonios. La página pública lee el catálogo de Supabase; si no puede, usa `data/productos.json` como respaldo.
+
+## Páginas de producto
+Cada producto tiene su página propia (zyntheraperformance.com/<id>/), generada desde `data/productos.json` con `python3 tools/paginas.py`. Al cambiar productos o precios en el JSON, vuelve a correr ese comando; también actualiza `sitemap.xml`.

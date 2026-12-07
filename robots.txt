@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /supabase/
+Disallow: /tools/
+Sitemap: https://zyntheraperformance.com/sitemap.xml

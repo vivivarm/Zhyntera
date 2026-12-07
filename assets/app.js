@@ -84,7 +84,7 @@ function openSheet(id) {
     <div><span class="tag" style="position:static">${esc(p.categoria)}</span><h2 style="margin-top:12px">${esc(g.nombre)}</h2>
     <p class="pres" style="margin:8px 0 12px">${esc(g.items.length > 1 ? p.dosis + ' · ' + g.presentacion : g.presentacion)}</p>${doseChips(g, p).replace(/data-var/g, 'data-svar')}${evTag(p.evidencia)}
     <div class="prow" style="margin:16px 0 14px">${priceHtml(p)}${p.precioKit ? `<span class="kit" style="color:#55665D">Kit x10 ${cop(p.precioKit)}</span>` : ''}</div>
-    <div style="display:grid">${addCtl(p)}</div></div></div>
+    <div style="display:grid">${addCtl(p)}</div><button class="btn sm sharebtn" data-act="share" data-pid="${esc(g.id || p.padre || p.id)}" data-pn="${esc(g.nombre || p.nombre)}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Compartir este producto</button></div></div>
     <div class="sbody">
       ${conAgua(p) ? AGUA : ''}
       <div class="sec"><h3>QUÉ ES</h3><p>${esc(p.que)}</p>${p.nota ? `<p class="note" style="font-size:15px">${esc(p.nota)}</p>` : ''}</div>
@@ -457,6 +457,7 @@ document.addEventListener('click', async e => {
   else if (a === 'closesheet') closeSheet();
   else if (a === 'simg') { $('#simg').src = b.dataset.src; $$('.sthumbs button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
   else if (a === 'vaciar') { S.cart = {}; saveCart(); renderAll(); }
+  else if (a === 'share') { const u = `${location.origin}/${b.dataset.pid}/`, n = b.dataset.pn; if (navigator.share) { try { await navigator.share({ title: `${n} · Zynthera Labs`, url: u }); } catch (x) {} } else { try { await navigator.clipboard.writeText(u); toast('Enlace copiado: ' + u); } catch (x) { prompt('Copia el enlace:', u); } } }
   else if (a === 'repetir') { const u = lsGet('zyn-ultimo') || {}; S.cart = {}; Object.entries(u.cart || {}).forEach(([k, c]) => { const p = byId(k); if (p && p.disponible && c > 0) S.cart[k] = c; }); saveCart(); renderAll(); toast(Object.keys(S.cart).length ? 'Listo: cargamos tu último pedido. Revisa tus datos y envíalo.' : 'Los productos de tu último pedido no están disponibles ahora'); }
   else if (a === 'drepetir') { const u = lsGet('zyn-dult-' + (S.session?.user?.id || '')) || {}; S.dcart = {}; Object.entries(u.cart || {}).forEach(([k, c]) => { if (S.dprices[k] && c > 0) S.dcart[k] = c; }); renderZona(); toast('Cargamos tu último pedido al por mayor'); }
   else if (a === 'copy') { try { await navigator.clipboard.writeText(pedidoTexto()); toast('Pedido copiado'); } catch (x) { toast('No se pudo copiar'); } }
@@ -564,13 +565,14 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261207f', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261207g', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
   for (const k in S.cart) if (!byId(k)) delete S.cart[k];
   renderHero(); renderAll(); renderFaq(); renderZona(); renderCalidad(); renderTestimonios();
   $$('section h2, .pillars article, .carrier, #distForm, .mode').forEach(el => el.classList.add('reveal')); observe();
+  if (location.hash.startsWith('#p-')) openSheet(location.hash.slice(3));
   if (C.supabaseUrl && C.supabaseAnonKey && window.supabase) {
     try {
       S.sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
@@ -583,7 +585,7 @@ async function init() {
       loadTestimoniosDb(); loadCoas();
     } catch (e) { console.error(e); }
   }
-  if (location.hash.startsWith('#p-')) openSheet(location.hash.slice(3));
+  if (location.hash.startsWith('#p-') && S.sheet) openSheet(location.hash.slice(3));
 }
 init();
 })();

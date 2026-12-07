@@ -176,21 +176,29 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal
 
 /* ---------- Precios mayoristas ---------- */
 async function loadPrecios() {
-  const { data, error } = await A.sb.from('precios_distribuidor').select('producto_id,precio_unidad,precio_kit,minimo');
-  A.precios = {}; (data || []).forEach(r => A.precios[r.producto_id] = r);
+  const [r1, r2] = await Promise.all([A.sb.from('precios_distribuidor').select('producto_id,precio_unidad,precio_kit,minimo'), A.sb.from('precios_mayorista').select('producto_id,precio_unidad,precio_kit,minimo')]);
+  A.precios = {}; (r1.data || []).forEach(r => A.precios[r.producto_id] = r);
+  A.preciosM = {}; (r2.data || []).forEach(r => A.preciosM[r.producto_id] = r);
   const P = $('#p-pm');
-  if (error) { P.innerHTML = `<div class="empty">No se pudieron leer los precios: ${esc(error.message)}</div>`; return; }
+  if (r1.error) { P.innerHTML = `<div class="empty">No se pudieron leer los precios: ${esc(r1.error.message)}</div>`; return; }
+  const sinM = !!r2.error;
   const rows = A.cat.filter(r => r.activo).flatMap(r => items(r.datos).map(i => ({ ...i, grupo: r.datos.nombre })));
+  const cell = (k, id, v, ph) => `<input data-${k}="${esc(id)}" inputmode="numeric" value="${v || ''}" placeholder="${ph || ''}">`;
   P.innerHTML = `<div class="bar"><h2>Precios mayoristas</h2><button class="btn pri" id="pmSave">Guardar cambios</button></div>
-  <p class="help">Venta por cajas de 10 viales. Si dejas vacío el precio de la caja, se calcula como 10 × el precio por vial. Estos precios solo los ven los distribuidores y mayoristas aprobados.</p>
-  <div class="card tw" style="padding:8px 12px"><table><thead><tr><th>Producto</th><th>Público</th><th>Precio por vial</th><th>Caja x10</th></tr></thead><tbody>${rows.map(i => { const p = A.precios[i.id] || {};
-    return `<tr><td>${esc(i.nombre)}</td><td class="mut">${i.precio ? cop(i.precio) : '—'}</td><td><input data-pu="${esc(i.id)}" inputmode="numeric" value="${p.precio_unidad || ''}"></td><td><input data-pk="${esc(i.id)}" inputmode="numeric" value="${p.precio_kit || ''}" placeholder="${p.precio_unidad ? p.precio_unidad * 10 : ''}"></td></tr>`; }).join('')}</tbody></table></div>`;
-  $$('[data-pu]', P).forEach(inp => inp.oninput = () => { const k = $(`[data-pk="${CSS.escape(inp.dataset.pu)}"]`, P); k.placeholder = num(inp.value) ? num(inp.value) * 10 : ''; });
+  <p class="help">Dos niveles, por cajas de 10 viales. <b>Distribuidor</b>: pedido mínimo de 3 cajas y el mejor precio. <b>Mayorista</b>: pedido mínimo de 1 caja. Cada cuenta solo ve los precios de su nivel. Si dejas vacío el precio de la caja, se calcula como 10 × el precio por vial.</p>
+  ${sinM ? '<p class="help" style="color:var(--gold2)">Para activar el nivel Mayorista, corre otra vez <code>supabase/admin.sql</code> en Supabase.</p>' : ''}
+  <div class="card tw" style="padding:8px 12px"><table><thead><tr><th>Producto</th><th>Público</th><th>Distribuidor<br><small>por vial</small></th><th>Distribuidor<br><small>caja x10</small></th>${sinM ? '' : '<th>Mayorista<br><small>por vial</small></th><th>Mayorista<br><small>caja x10</small></th>'}</tr></thead><tbody>${rows.map(i => { const p = A.precios[i.id] || {}, m = A.preciosM[i.id] || {};
+    return `<tr><td>${esc(i.nombre)}</td><td class="mut">${i.precio ? cop(i.precio) : '—'}</td><td>${cell('pu', i.id, p.precio_unidad)}</td><td>${cell('pk', i.id, p.precio_kit, p.precio_unidad ? p.precio_unidad * 10 : '')}</td>${sinM ? '' : `<td>${cell('mu', i.id, m.precio_unidad)}</td><td>${cell('mk', i.id, m.precio_kit, m.precio_unidad ? m.precio_unidad * 10 : '')}</td>`}</tr>`; }).join('')}</tbody></table></div>`;
+  [['pu', 'pk'], ['mu', 'mk']].forEach(([u, k]) => $$(`[data-${u}]`, P).forEach(inp => inp.oninput = () => { const kk = $(`[data-${k}="${CSS.escape(inp.dataset[u])}"]`, P); if (kk) kk.placeholder = num(inp.value) ? num(inp.value) * 10 : ''; }));
   $('#pmSave').onclick = async () => {
-    const up = rows.map(i => { const u = num($(`[data-pu="${CSS.escape(i.id)}"]`, P).value), k = num($(`[data-pk="${CSS.escape(i.id)}"]`, P).value); return { producto_id: i.id, precio_unidad: u, precio_kit: k || u * 10, minimo: 1 }; });
+    const val = (k, id) => { const e = $(`[data-${k}="${CSS.escape(id)}"]`, P); return e ? num(e.value) : 0; };
+    const up = rows.map(i => { const u = val('pu', i.id), k = val('pk', i.id); return { producto_id: i.id, precio_unidad: u, precio_kit: k || u * 10, minimo: 3 }; });
     await ensurePublic(A.cat.filter(r => r.activo).map(r => r.datos));
     const { error } = await A.sb.from('precios_distribuidor').upsert(up, { onConflict: 'producto_id' });
-    if (error) return alert('No se pudo guardar: ' + error.message); toast('Precios guardados'); loadPrecios();
+    if (error) return alert('No se pudo guardar: ' + error.message);
+    if (!sinM) { const upM = rows.map(i => { const u = val('mu', i.id), k = val('mk', i.id); return { producto_id: i.id, precio_unidad: u, precio_kit: k || u * 10, minimo: 1 }; });
+      const r = await A.sb.from('precios_mayorista').upsert(upM, { onConflict: 'producto_id' }); if (r.error) return alert('No se pudieron guardar los precios Mayorista: ' + r.error.message); }
+    toast('Precios guardados'); loadPrecios();
   };
 }
 
@@ -213,8 +221,8 @@ async function loadDist() {
   const P = $('#p-dist'); if (error) { P.innerHTML = `<div class="empty">No se pudieron leer los distribuidores: ${esc(error.message)}</div>`; return; }
   A.dist = data || [];
   P.innerHTML = `<div class="bar"><h2>Distribuidores y mayoristas</h2><button class="btn gold" id="dNew">+ Agregar distribuidor</button></div>
-  <p class="help">Para agregar uno: 1) en Supabase ve a <b>Authentication → Users → Add user</b>, escribe su correo y una contraseña temporal (marca <i>Auto confirm</i>); 2) copia su <b>User UID</b>; 3) pégalo aquí con “Agregar distribuidor”.</p>` +
-  (A.dist.length ? `<div class="list">${A.dist.map(d => `<div class="row ${d.activo ? '' : 'off'}"><div class="info"><b>${esc(d.nombre || 'Sin nombre')} ${d.empresa ? '· ' + esc(d.empresa) : ''}</b><small>${esc([d.ciudad, d.telefono].filter(Boolean).join(' · '))}</small></div><span class="pill ${d.activo ? 'ok' : 'no'}">${d.activo ? 'Activo' : 'Inactivo'}</span><div class="acts"><button class="btn sm" data-dedit="${d.user_id}">Editar</button><button class="btn sm" data-dact="${d.user_id}">${d.activo ? 'Desactivar' : 'Activar'}</button></div></div>`).join('')}</div>` : '<div class="empty">Aún no hay distribuidores.</div>');
+  <p class="help">Antes de aprobar, revisa su Instagram o negocio y haz una videollamada corta para confirmar a quién le vende. Para agregar uno: 1) en Supabase ve a <b>Authentication → Users → Add user</b>, escribe su correo y una contraseña temporal (marca <i>Auto confirm</i>); 2) copia su <b>User UID</b>; 3) pégalo aquí con “Agregar distribuidor”.</p>` +
+  (A.dist.length ? `<div class="list">${A.dist.map(d => `<div class="row ${d.activo ? '' : 'off'}"><div class="info"><b>${esc(d.nombre || 'Sin nombre')} ${d.empresa ? '· ' + esc(d.empresa) : ''}</b><small>${esc([d.ciudad, d.telefono].filter(Boolean).join(' · '))}</small></div><span class="pill wait">${d.nivel === 'distribuidor' ? 'Distribuidor' : 'Mayorista'}</span><span class="pill ${d.activo ? 'ok' : 'no'}">${d.activo ? 'Activo' : 'Inactivo'}</span><div class="acts"><button class="btn sm" data-dedit="${d.user_id}">Editar</button><button class="btn sm" data-dact="${d.user_id}">${d.activo ? 'Desactivar' : 'Activar'}</button></div></div>`).join('')}</div>` : '<div class="empty">Aún no hay distribuidores.</div>');
   $('#dNew').onclick = () => editDist(null);
   $$('[data-dedit]', P).forEach(b => b.onclick = () => editDist(A.dist.find(d => d.user_id === b.dataset.dedit)));
   $$('[data-dact]', P).forEach(b => b.onclick = async () => { const d = A.dist.find(x => x.user_id === b.dataset.dact); const { error } = await A.sb.from('distribuidores').update({ activo: !d.activo }).eq('user_id', d.user_id); if (error) return alert(error.message); toast(d.activo ? 'Desactivado' : 'Activado'); loadDist(); });
@@ -224,13 +232,14 @@ function editDist(d) {
   $('#mbody').innerHTML = `<h2 id="mTitle">${isNew ? 'Agregar distribuidor' : 'Editar distribuidor'}</h2><form id="df">
     <label>User UID (de Supabase Authentication)<input name="uid" value="${esc(d.user_id)}" ${isNew ? '' : 'readonly'} required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label>
     <div class="grid2"><label>Nombre<input name="nombre" value="${esc(d.nombre)}"></label><label>Empresa / estética<input name="empresa" value="${esc(d.empresa)}"></label><label>Ciudad<input name="ciudad" value="${esc(d.ciudad)}"></label><label>Teléfono<input name="telefono" value="${esc(d.telefono)}"></label></div>
-    <div class="checks"><label><input type="checkbox" name="activo" ${d.activo ? 'checked' : ''}>Activo (puede ver precios mayoristas)</label></div>
+    <label>Nivel<select name="nivel"><option value="mayorista" ${d.nivel !== 'distribuidor' ? 'selected' : ''}>Mayorista (desde 1 caja)</option><option value="distribuidor" ${d.nivel === 'distribuidor' ? 'selected' : ''}>Distribuidor (desde 3 cajas, mejor precio)</option></select></label>
+    <div class="checks"><label><input type="checkbox" name="activo" ${d.activo ? 'checked' : ''}>Activo (puede ver los precios de su nivel)</label></div>
     <p class="msg" id="dmsg"></p><div class="mfoot">${isNew ? '' : '<button type="button" class="btn danger" id="ddel">Quitar acceso</button>'}<button type="button" class="btn" id="dcancel">Cancelar</button><button class="btn pri">Guardar</button></div></form>`;
   $('#dcancel').onclick = closeModal;
   if (!isNew) $('#ddel').onclick = async () => { if (!confirm('¿Quitar a este distribuidor? Ya no podrá ver precios mayoristas.')) return; const { error } = await A.sb.from('distribuidores').delete().eq('user_id', d.user_id); if (error) return alert(error.message); closeModal(); toast('Acceso quitado'); loadDist(); };
   $('#df').onsubmit = async e => { e.preventDefault(); const f = e.target, uid = f.uid.value.trim();
     if (!/^[0-9a-f-]{36}$/i.test(uid)) { $('#dmsg').className = 'msg err'; $('#dmsg').textContent = 'El UID no es válido. Cópialo de Authentication → Users.'; return; }
-    const { error } = await A.sb.from('distribuidores').upsert({ user_id: uid, nombre: f.nombre.value.trim(), empresa: f.empresa.value.trim(), ciudad: f.ciudad.value.trim(), telefono: f.telefono.value.trim(), activo: f.activo.checked }, { onConflict: 'user_id' });
+    const { error } = await A.sb.from('distribuidores').upsert({ user_id: uid, nombre: f.nombre.value.trim(), empresa: f.empresa.value.trim(), ciudad: f.ciudad.value.trim(), telefono: f.telefono.value.trim(), activo: f.activo.checked, nivel: f.nivel.value }, { onConflict: 'user_id' });
     if (error) { $('#dmsg').className = 'msg err'; $('#dmsg').textContent = /foreign key/i.test(error.message) ? 'Ese UID no existe en Authentication. Revisa que lo copiaste bien.' : error.message; return; }
     closeModal(); toast('Distribuidor guardado'); loadDist(); };
   openModal();

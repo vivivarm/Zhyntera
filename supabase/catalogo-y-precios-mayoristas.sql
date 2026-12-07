@@ -44,3 +44,14 @@ insert into precios_distribuidor (producto_id, precio_unidad, precio_kit, minimo
 insert into precios_distribuidor (producto_id, precio_unidad, precio_kit, minimo) values ('epitalon-50', 550000, 5500000, 1) on conflict (producto_id) do update set precio_unidad = excluded.precio_unidad, precio_kit = excluded.precio_kit, minimo = excluded.minimo;
 insert into precios_distribuidor (producto_id, precio_unidad, precio_kit, minimo) values ('pen', 270000, 2700000, 1) on conflict (producto_id) do update set precio_unidad = excluded.precio_unidad, precio_kit = excluded.precio_kit, minimo = excluded.minimo;
 insert into precios_distribuidor (producto_id, precio_unidad, precio_kit, minimo) values ('agua-bacteriostatica', 20000, 200000, 1) on conflict (producto_id) do update set precio_unidad = excluded.precio_unidad, precio_kit = excluded.precio_kit, minimo = excluded.minimo;
+
+-- Nivel Mayorista (si ya corriste admin.sql): precio Distribuidor + $50.000 por vial (agua + $5.000). Solo llena los que estén vacíos.
+do $$ begin
+  if to_regclass('public.precios_mayorista') is not null then
+    insert into precios_mayorista (producto_id, precio_unidad, precio_kit, minimo)
+      select producto_id, precio_unidad + case when precio_unidad < 100000 then 5000 else 50000 end,
+             (precio_unidad + case when precio_unidad < 100000 then 5000 else 50000 end) * 10, 1
+      from precios_distribuidor where coalesce(precio_unidad, 0) > 0
+    on conflict (producto_id) do nothing;
+  end if;
+end $$;

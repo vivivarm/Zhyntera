@@ -245,7 +245,7 @@ async function submitDist(e) {
   $$('#distForm [required]').forEach(i => { const bad = i.type === 'checkbox' ? !i.checked : !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)); i.classList.toggle('invalid', bad); if (bad) ok = false; });
   if (!ok) { msg.classList.add('err'); msg.textContent = 'Revisa los campos marcados.'; return; }
   const d = Object.fromEntries(new FormData(f)); delete d.acepto; if (d.pais) { d.ciudad = `${d.ciudad.trim()}, ${d.pais}`; delete d.pais; }
-  const extra = `Pedido inicial: ${d.inicial}${d.redes && d.redes.trim() ? ' · Redes/web: ' + d.redes.trim() : ''}`; d.mensaje = d.mensaje ? `${extra}\n${d.mensaje}` : extra; delete d.inicial; delete d.redes;
+  const extra = `Nivel: ${d.nivel} · Pedido inicial: ${d.inicial}${d.redes && d.redes.trim() ? ' · Redes/web: ' + d.redes.trim() : ''}`; d.mensaje = d.mensaje ? `${extra}\n${d.mensaje}` : extra; delete d.inicial; delete d.redes; delete d.nivel;
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
   let saved = false;
   if (S.sb) { try { const { error } = await S.sb.from('solicitudes_distribuidor').insert(d); saved = !error; if (error) console.error('Supabase:', error); } catch (x) { console.error(x); } }
@@ -286,8 +286,9 @@ function renderZona() {
   const rows = S.prods.filter(p => S.dprices[p.id]);
   const kit = p => { const dp = S.dprices[p.id]; return Number(dp.precio_kit) || (Number(dp.precio_unidad) || 0) * 10; };
   const ls = rows.filter(p => (S.dcart[p.id] || 0) > 0), tot = ls.reduce((a, p) => a + S.dcart[p.id] * kit(p), 0), cajas = ls.reduce((a, p) => a + S.dcart[p.id], 0);
-  box.innerHTML = `<div class="zdash"><div class="zhead"><div><span class="eyebrow">Zona de distribuidores y mayoristas</span><h2>Hola, ${esc(S.dist.nombre || 'distribuidor')}</h2><p class="sub" style="margin-top:6px">${esc(S.dist.empresa || '')}${S.dist.ciudad ? ' · ' + esc(S.dist.ciudad) : ''}</p></div><button class="btn" data-act="logout">Cerrar sesión</button></div>
-    <p class="znote">La venta al por mayor es por <b>cajas de 10 viales</b> (solo viales, sin accesorios). Elige cuántas cajas quieres de cada producto. Tus pedidos llegan en <b>máximo 2 a 3 días hábiles</b>.</p>
+  const esD = S.dist.nivel === 'distribuidor', minC = esD ? MIN_DIST : 1, falta = cajas > 0 && cajas < minC;
+  box.innerHTML = `<div class="zdash"><div class="zhead"><div><span class="eyebrow">Zona de distribuidores y mayoristas · Nivel ${esD ? 'Distribuidor' : 'Mayorista'}</span><h2>Hola, ${esc(S.dist.nombre || 'distribuidor')}</h2><p class="sub" style="margin-top:6px">${esc(S.dist.empresa || '')}${S.dist.ciudad ? ' · ' + esc(S.dist.ciudad) : ''}</p></div><button class="btn" data-act="logout">Cerrar sesión</button></div>
+    <p class="znote">Tu nivel es <b>${esD ? 'Distribuidor' : 'Mayorista'}</b>: pedido mínimo de <b>${minC} ${minC === 1 ? 'caja' : 'cajas'} de 10 viales</b> (solo viales, sin accesorios). Elige cuántas cajas quieres de cada producto. Tus pedidos llegan en <b>máximo 2 a 3 días hábiles</b>.${esD ? '' : ` Con compras desde ${MIN_DIST} cajas por pedido puedes pasar al nivel Distribuidor, con mejores precios.`}</p>
     <div style="overflow-x:auto"><table class="ztable"><thead><tr><th>Producto</th><th class="n">Precio público</th><th class="n">Tu precio por vial</th><th class="n">Caja x10</th><th class="n">Cajas</th></tr></thead><tbody>
     ${rows.map(p => { const dp = S.dprices[p.id], u = Number(dp.precio_unidad) || 0, save = p.precio && u ? Math.round((1 - u / p.precio) * 100) : 0;
       return `<tr><td><img src="${esc(p.img)}" alt=""><b>${esc(p.nombre)}</b><div class="note">${esc(p.presentacion)}</div></td>
@@ -295,19 +296,23 @@ function renderZona() {
       <td class="n" data-l="Caja x10:"><b>${kit(p) ? cop(kit(p)) : '—'}</b></td>
       <td class="n"><div class="qty"><button data-act="ddec" data-id="${esc(p.id)}" aria-label="Quitar una caja">−</button><span>${S.dcart[p.id] || 0}</span><button data-act="dinc" data-id="${esc(p.id)}" aria-label="Agregar una caja">+</button></div></td></tr>`; }).join('') || '<tr><td colspan="5" class="note">Aún no hay precios cargados para tu cuenta.</td></tr>'}
     </tbody></table></div>
-    <div class="zfoot"><span class="price">${cajas ? `${cajas} ${cajas === 1 ? 'caja' : 'cajas'} (${cajas * 10} viales) · ` : ''}Total: ${cop(tot)}</span>${ls.length ? (waLink('x') ? `<a class="btn wa big" href="${esc(waLink(dPedido(ls, tot)))}" target="_blank" rel="noopener">Enviar pedido al por mayor</a>` : `<button class="btn big" data-act="dcopy">Copiar pedido</button>`) : ''}</div></div>`;
+    <div class="zfoot"><span class="price">${cajas ? `${cajas} ${cajas === 1 ? 'caja' : 'cajas'} (${cajas * 10} viales) · ` : ''}Total: ${cop(tot)}</span>${falta ? `<span class="note">${minC - cajas === 1 ? 'Te falta 1 caja' : `Te faltan ${minC - cajas} cajas`} para el pedido mínimo de ${minC} cajas.</span>` : ''}${ls.length && !falta ? (waLink('x') ? `<a class="btn wa big" href="${esc(waLink(dPedido(ls, tot)))}" target="_blank" rel="noopener">Enviar pedido al por mayor</a>` : `<button class="btn big" data-act="dcopy">Copiar pedido</button>`) : ''}</div></div>`;
 }
 const dKit = p => { const dp = S.dprices[p.id] || {}; return Number(dp.precio_kit) || (Number(dp.precio_unidad) || 0) * 10; };
-const dPedido = (ls, tot) => [`Pedido al por mayor — ${S.dist.nombre || ''} (${S.dist.empresa || ''}, ${S.dist.ciudad || ''})`, '', ...ls.map(p => `• ${S.dcart[p.id]} ${S.dcart[p.id] === 1 ? 'caja' : 'cajas'} x10 (${S.dcart[p.id] * 10} viales) de ${p.nombre} — ${cop(S.dcart[p.id] * dKit(p))}`), '', `Total: ${cop(tot)}`].join('\n');
+const dPedido = (ls, tot) => [`Pedido al por mayor (nivel ${S.dist.nivel === 'distribuidor' ? 'Distribuidor' : 'Mayorista'}) — ${S.dist.nombre || ''} (${S.dist.empresa || ''}, ${S.dist.ciudad || ''})`, '', ...ls.map(p => `• ${S.dcart[p.id]} ${S.dcart[p.id] === 1 ? 'caja' : 'cajas'} x10 (${S.dcart[p.id] * 10} viales) de ${p.nombre} — ${cop(S.dcart[p.id] * dKit(p))}`), '', `Total: ${cop(tot)}`].join('\n');
+const MIN_DIST = 3; // cajas mínimas por pedido en el nivel Distribuidor
 const lockSvg = '<svg width="38" height="38" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>';
 async function loadDist() {
   if (!S.sb || !S.session) { S.dist = null; S.dprices = {}; renderZona(); return; }
   const uid = S.session.user.id;
-  const [{ data: d }, { data: pr }] = await Promise.all([
-    S.sb.from('distribuidores').select('nombre,empresa,ciudad,activo').eq('user_id', uid).maybeSingle(),
-    S.sb.from('precios_distribuidor').select('producto_id,precio_unidad,precio_kit,minimo')
-  ]);
-  S.dist = d && d.activo ? d : null;
+  let { data: d } = await S.sb.from('distribuidores').select('nombre,empresa,ciudad,activo,nivel').eq('user_id', uid).maybeSingle();
+  if (!d) ({ data: d } = await S.sb.from('distribuidores').select('nombre,empresa,ciudad,activo').eq('user_id', uid).maybeSingle());
+  S.dist = d && d.activo ? { ...d, nivel: d.nivel || 'mayorista' } : null;
+  let pr = [];
+  if (S.dist) { const t = S.dist.nivel === 'distribuidor' ? 'precios_distribuidor' : 'precios_mayorista';
+    let r = await S.sb.from(t).select('producto_id,precio_unidad,precio_kit,minimo');
+    if (r.error && t === 'precios_mayorista') r = await S.sb.from('precios_distribuidor').select('producto_id,precio_unidad,precio_kit,minimo');
+    pr = r.data || []; }
   S.dprices = {}; (pr || []).forEach(r => S.dprices[r.producto_id] = r);
   renderZona();
 }
@@ -533,7 +538,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261207d', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261207e', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }

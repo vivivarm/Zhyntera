@@ -152,3 +152,32 @@ create policy "admin borra visitas" on visitas for delete to authenticated using
 grant insert on visitas to anon, authenticated;
 grant select, delete on visitas to authenticated;
 grant usage, select on all sequences in schema public to anon, authenticated;
+
+-- 9) Dos niveles: MAYORISTA (desde 1 caja) y DISTRIBUIDOR (desde 3 cajas, mejor precio).
+--    precios_distribuidor = precios del nivel Distribuidor; precios_mayorista = precios del nivel Mayorista.
+--    Cada cuenta solo puede leer los precios de su propio nivel.
+alter table distribuidores add column if not exists nivel text not null default 'mayorista';
+alter table distribuidores drop constraint if exists distribuidores_nivel_chk;
+alter table distribuidores add constraint distribuidores_nivel_chk check (nivel in ('mayorista','distribuidor'));
+create table if not exists precios_mayorista (
+  producto_id   text primary key references productos_publicos(id) on delete cascade,
+  precio_unidad numeric default 0,
+  precio_kit    numeric default 0,
+  minimo        int default 1
+);
+alter table precios_mayorista enable row level security;
+drop policy if exists "solo distribuidores activos" on precios_distribuidor;
+create policy "solo distribuidores activos" on precios_distribuidor for select to authenticated
+  using (exists (select 1 from distribuidores d where d.user_id = auth.uid() and d.activo and d.nivel = 'distribuidor'));
+drop policy if exists "solo mayoristas activos" on precios_mayorista;
+create policy "solo mayoristas activos" on precios_mayorista for select to authenticated
+  using (exists (select 1 from distribuidores d where d.user_id = auth.uid() and d.activo and d.nivel = 'mayorista'));
+drop policy if exists "admin precios mayorista" on precios_mayorista;
+create policy "admin precios mayorista" on precios_mayorista for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select, insert, update, delete on precios_mayorista to authenticated;
+-- Precio Mayorista inicial (propuesta): precio Distribuidor + $50.000 por vial (agua bacteriostática + $5.000). Se cambia en el panel.
+insert into precios_mayorista (producto_id, precio_unidad, precio_kit, minimo)
+  select producto_id, precio_unidad + case when precio_unidad < 100000 then 5000 else 50000 end,
+         (precio_unidad + case when precio_unidad < 100000 then 5000 else 50000 end) * 10, 1
+  from precios_distribuidor where coalesce(precio_unidad, 0) > 0
+on conflict (producto_id) do nothing;

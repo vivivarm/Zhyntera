@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" id="css" href="assets/style.css?v=20261207d">
-<script>(function(){var t=new URLSearchParams(location.search).get("tema");if(t&&t!=="azul"&&/^[a-z]+$/.test(t))document.getElementById("css").href="assets/tema-"+t+".css?v=20261207d";})();</script>
+<link rel="stylesheet" id="css" href="assets/style.css?v=20261207e">
+<script>(function(){var t=new URLSearchParams(location.search).get("tema");if(t&&t!=="azul"&&/^[a-z]+$/.test(t))document.getElementById("css").href="assets/tema-"+t+".css?v=20261207e";})();</script>
 </head>
 <body>
 <a class="skip" href="#catalogo">Saltar al catálogo</a>
@@ -316,11 +316,12 @@
         <label>Tipo de negocio*<select name="tipo" required><option value="">Selecciona</option><option>Estética / spa</option><option>Centro médico / clínica</option><option>Gimnasio / centro deportivo</option><option>Nutricionista / entrenador</option><option>Tienda de suplementos</option><option>Distribuidor independiente</option><option>Otro</option></select></label>
         <label>Instagram o web (opcional)<input name="redes" placeholder="@tunegocio o www.tunegocio.com"></label>
       </div>
+      <label>Quiero comprar como*<select name="nivel" required><option value="">Selecciona</option><option>Mayorista (desde 1 caja por pedido)</option><option>Distribuidor (desde 3 cajas por pedido, mejor precio)</option></select></label>
       <div class="frow">
         <label>Pedido inicial*<select name="inicial" required><option value="">Selecciona</option><option>1 caja (10 viales)</option><option>2 a 4 cajas (20 a 40 viales)</option><option>5 a 9 cajas (50 a 90 viales)</option><option>10 cajas o más (100 viales o más)</option></select></label>
         <label>Compra mensual estimada*<select name="volumen" required><option value="">Selecciona</option><option>1 caja al mes (10 viales)</option><option>2 a 5 cajas al mes</option><option>6 a 20 cajas al mes</option><option>Más de 20 cajas al mes</option></select></label>
       </div>
-      <p class="note" style="margin:-4px 0 4px">El pedido mínimo es de <b>1 caja de 10 viales</b> del mismo producto.</p>
+      <p class="note" style="margin:-4px 0 4px">Las cajas son de <b>10 viales</b> del mismo producto. <b>Mayorista:</b> pedido mínimo de 1 caja. <b>Distribuidor:</b> pedido mínimo de 3 cajas y mejores precios.</p>
       <label>Cuéntanos de tu negocio<textarea name="mensaje" rows="3"></textarea></label>
       <label class="check"><input type="checkbox" name="acepto" required> <span>Autorizo el tratamiento de mis datos según la <a href="politicas.html#privacidad" target="_blank">política de privacidad</a>.</span></label>
       <button class="btn pri big w" type="submit">Enviar solicitud</button>
@@ -382,8 +383,8 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/config.js?v=20261207d"></script>
-<script src="assets/vendor/supabase.js?v=20261207d" defer></script>
-<script src="assets/app.js?v=20261207d" defer></script>
+<script src="assets/config.js?v=20261207e"></script>
+<script src="assets/vendor/supabase.js?v=20261207e" defer></script>
+<script src="assets/app.js?v=20261207e" defer></script>
 </body>
 </html>

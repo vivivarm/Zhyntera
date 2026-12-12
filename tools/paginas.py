@@ -3,7 +3,7 @@ a partir de data/productos.json. Uso: python3 tools/paginas.py"""
 import json, html, os, re, shutil, urllib.parse, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://zyntheraperformance.com'
-WA = '573203441655'
+WA_COD = 'NTczMTk0NzAwODYx'  # número de WhatsApp codificado (base64), no queda escrito en la página
 V = open(os.path.join(ROOT, 'index.html')).read(); VER = re.search(r'style\.css\?v=([0-9a-z]+)', V).group(1)
 d = json.load(open(os.path.join(ROOT, 'data/productos.json')))
 OBJ = {o[0]: o[1] for o in d['objetivos']}
@@ -45,12 +45,13 @@ TPL = '''<!DOCTYPE html>
 <div class="ppg"><div class="pimg"><img src="/{imgrel}" alt="{name}" width="720" height="900"></div>
 <div><span class="eyebrow">{cat}</span><h1>{name}</h1><p class="pres2">{pres}</p>{agua}
 {variants}
-<div class="pacts"><a class="btn pri big" href="/#p-{first}">Agregar a mi protocolo</a><a class="btn wa big" href="https://wa.me/{wa}?text={watxt}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+<div class="pacts"><a class="btn pri big" href="/#p-{first}">Agregar a mi protocolo</a><a class="btn wa big" href="/#inicio" data-wamsg="{wamsg}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
 <p class="note">Protocolo con análisis inicial clínico; la dosis se define de forma personalizada según tu objetivo, tu estado de salud y tu estilo de vida. Envíos con Inter Rapidísimo: al día hábil siguiente a la mayoría de ciudades de Colombia.</p>
 {secs}
 </div></div></div></main>
-<footer class="foot"><div class="wrap legal"><p>Zynthera Labs es una línea de negocio de <b>Zynthera Performance</b> · <a href="/politicas.html">Políticas</a> · <a href="/#rastreo">Rastrear mi pedido</a> · WhatsApp +57 320 344 1655</p>
+<footer class="foot"><div class="wrap legal"><p>Zynthera Labs es una línea de negocio de <b>Zynthera Performance</b> · <a href="/politicas.html">Políticas</a> · <a href="/#rastreo">Rastrear mi pedido</a> · <a href="/#inicio" data-wamsg="Hola, quiero información de Zynthera">Escríbenos por WhatsApp</a></p>
 <p class="note">La información de esta página es educativa y proviene de fuentes científicas públicas. No reemplaza la valoración de un profesional de la salud.</p></div></footer>
+<script>(function(){{var n=atob("{wacod}");document.querySelectorAll("[data-wamsg]").forEach(function(a){{a.href="https://wa.me/"+n+"?text="+encodeURIComponent(a.getAttribute("data-wamsg"));}});}})();</script>
 </body></html>
 '''
 
@@ -83,10 +84,10 @@ for g in d['productos']:
     url = f"{SITE}/{gid}/"
     ld = {"@context": "https://schema.org", "@type": "Product", "name": name, "description": que or name, "image": img_abs(imgrel), "brand": {"@type": "Brand", "name": "Zynthera Labs"}, "url": url}
     if precios: ld["offers"] = {"@type": "AggregateOffer", "priceCurrency": "COP", "lowPrice": min(precios), "highPrice": max(precios), "offerCount": len(precios), "availability": "https://schema.org/InStock" if g.get('disponible', True) else "https://schema.org/OutOfStock"}
-    watxt = urllib.parse.quote(f"Hola, quiero información sobre {name} ({url})")
+    wamsg = e(f"Hola, quiero información sobre {name} ({url})")
     out = TPL.format(title=e(title), desc=e(desc), url=url, img=img_abs(imgrel), ver=VER, ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), cat=e(cat), name=e(name),
                      imgrel=e(imgrel), pres=e(g.get('presentacion', '')), agua='<div class="freewater"><span><b>Incluye agua bacteriostática gratis</b></span></div>' if con_agua(g) else '',
-                     variants=variants, first=e(first), wa=WA, watxt=watxt, secs=secs)
+                     variants=variants, first=e(first), wamsg=wamsg, wacod=WA_COD, secs=secs)
     os.makedirs(os.path.join(ROOT, gid), exist_ok=True)
     open(os.path.join(ROOT, gid, 'index.html'), 'w').write(out)
     urls.append((url, '0.8')); made.append(gid)

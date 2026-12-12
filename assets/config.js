@@ -6,8 +6,9 @@ window.ZYN_CONFIG = {
   lema: "Potenciando tu evolución física",
   anioFundacion: 2024,
 
-  // WhatsApp de atención (con indicativo de país, solo números). Ej: "573001234567"
-  whatsapp: "573203441655",
+  // WhatsApp de atención. Va CODIFICADO para que el número no aparezca escrito en la página
+  // (los buscadores y robots no lo leen). Para cambiarlo, pide que lo vuelvan a codificar.
+  whatsappCod: "NTczMTk0NzAwODYx",
 
   // Correo de contacto (opcional)
   correo: "",

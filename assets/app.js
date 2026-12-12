@@ -7,7 +7,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = new Intl.NumberFormat('es-CO', {style:'currency', currency:'COP', maximumFractionDigits:0});
 const cop = n => fmt.format(Number(n) || 0);
-const tel = () => String(C.whatsapp || '').replace(/\D/g, '');
+const tel = () => { try { return String(C.whatsappCod ? atob(C.whatsappCod) : (C.whatsapp || '')).replace(/\D/g, ''); } catch (e) { return ''; } };
 const waLink = msg => tel() ? `https://wa.me/${tel()}?text=${encodeURIComponent(msg)}` : '';
 const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
 let toastT;
@@ -197,7 +197,7 @@ function renderFaq() {
   $('#lema').textContent = C.lema || '';
   $('#legal').textContent = `© ${new Date().getFullYear()} ${C.marca || 'Zynthera Labs'}, una línea de negocio de Zynthera Performance. ${C.aviso || ''}`;
   const fc = $('#fContact'); let h = '<h4>Contacto</h4>';
-  if (tel()) h += `<a href="${esc(waLink('Hola, quiero información de Zynthera'))}" target="_blank" rel="noopener">WhatsApp +${esc(tel().replace(/^(57)(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4'))}</a>`;
+  if (tel()) h += `<a href="${esc(waLink('Hola, quiero información de Zynthera'))}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>`;
   if (C.ciudad) h += `<span>${esc(C.ciudad)}</span>`;
   if (C.correo) h += `<a href="mailto:${esc(C.correo)}">${esc(C.correo)}</a>`;
   [['Instagram', C.instagram], ['Facebook', C.facebook], ['TikTok', C.tiktok]].forEach(([n, u]) => { if (safeUrl(u)) h += `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`; });
@@ -565,7 +565,7 @@ function setCatalog(list) {
 }
 async function init() {
   try {
-    const r = await fetch('data/productos.json?v=20261207g', { cache: 'no-cache' });
+    const r = await fetch('data/productos.json?v=20261211a', { cache: 'no-cache' });
     const d = await r.json(); S.niveles = d.niveles; S.secciones = d.secciones || []; S.objetivos = d.objetivos || []; S.guiaGeneral = d.guiaGeneral || null;
     setCatalog(d.productos);
   } catch (e) { $('#grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo. Recarga la página.</div>'; return; }
